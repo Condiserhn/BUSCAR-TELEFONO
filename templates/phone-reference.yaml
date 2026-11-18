@@ -1,0 +1,26 @@
+schema_version: 1
+identity:
+  brand: ""
+  commercial_name: ""
+  model_code: ""
+  variant: ""
+  region: ""
+  connectivity: ""
+  sim: ""
+  storage: ""
+  ram: ""
+colors: []
+design:
+  front: {screen_size: null, bezels: "", camera_cutout: "", source_ids: []}
+  rear: {material: "", finish: "", logo: "", logo_position: "", source_ids: []}
+  cameras: {count: null, layout: "", lens_sizes: "", flash_position: "", source_ids: []}
+  sides: {buttons: "", ports: "", thickness: "", frame: "", source_ids: []}
+references:
+  official_product_pages: []
+  official_spec_pages: []
+  official_gallery_pages: []
+  image_files: []
+verification:
+  confirmed: []
+  unconfirmed: []
+  contradictions: []

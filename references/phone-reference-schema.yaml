@@ -1,0 +1,10 @@
+schema_version: integer
+identity: {brand: string, commercial_name: string, model_code: string, variant: string, region: string, connectivity: string, sim: string, storage: string, ram: string}
+colors: list[string]
+design:
+  front: {screen_size: string|null, bezels: string, camera_cutout: string, source_ids: list[string]}
+  rear: {material: string, finish: string, logo: string, logo_position: string, source_ids: list[string]}
+  cameras: {count: integer|null, layout: string, lens_sizes: string, flash_position: string, source_ids: list[string]}
+  sides: {buttons: string, ports: string, thickness: string, frame: string, source_ids: list[string]}
+references: {official_product_pages: list[string], official_spec_pages: list[string], official_gallery_pages: list[string], image_files: list[string]}
+verification: {confirmed: list[string], unconfirmed: list[string], contradictions: list[string]}

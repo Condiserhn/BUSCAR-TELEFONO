@@ -1,0 +1,15 @@
+version: 1
+locale: es-MX
+quantity_per_color: 4
+aspect_ratio: "9:16"
+allowed_aspect_ratios: ["1:1", "4:5", "16:9", "9:16"]
+scenarios: ["technology store", "modern office", "urban exterior", "minimal studio"]
+hands: ["masculine", "feminine"]
+angles: ["front", "rear", "three-quarter", "side"]
+image_format: png
+transparent_background: ""
+photorealism: true
+no_text_on_screen: true
+no_watermark: true
+label_generated_images: true
+max_batch_size: 5
