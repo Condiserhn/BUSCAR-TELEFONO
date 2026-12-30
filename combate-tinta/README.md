@@ -11,7 +11,7 @@ Corto vertical (1080x1920, 24 fps) de peleas de monigotes, animado por código. 
 node render.mjs video v.mp4            # imagen; admite desde/hasta en fotogramas
 node render.mjs events ev.json         # tiempos de los golpes
 python3 audio.py ev.json a.wav
-ffmpeg -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -ar 48000 -c:a aac -b:a 256k final.mp4
+ffmpeg -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -af volume=-2.5dB -ar 48000 -c:a aac -b:a 320k final.mp4
 node render.mjs sheet hoja.jpg 0 336 7 # hoja de contacto
 ```
 
