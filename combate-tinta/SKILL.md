@@ -1,6 +1,6 @@
 ---
 name: combate-tinta
-description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo, con golpes, poderes, camara lenta, barras de vida, combos, efectos de sonido, gritos y locutor (ROUND, FIGHT, K.O.). Usala siempre que pidan un video de pelea, batalla o combate de monigotes o muniecos de palitos, "Azul contra Rojo", el Round 2 o Round 3 de la serie, un corto de lucha para TikTok, Reels o Shorts, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill. No sirve para video realista, para editar grabaciones ni para reels de producto.
+description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, mitologia, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
 ---
 
 # Combate de tinta
@@ -11,22 +11,25 @@ Motor propio que dibuja peleas de monigotes 1080x1920 a 24 fps y les pone sonido
 
 ## Flujo
 
-1. **Aclara lo que cambie el resultado.** Quien gana, que round es y duracion. Si no lo dicen: 80 s, un solo ganador, y propon tu el resto. Responde en el idioma del usuario y sin jerga.
+1. **Aclara lo que cambie el resultado:** quien pelea, quien gana y como termina. Si falta el resto, decide tu: 80 s, dos escenarios, un solo ganador. Responde en el idioma del usuario y sin jerga.
+   Si la pelea es de mitologia o historia, investiga antes donde ocurrio y como acabo, y basa ahi escenario y desenlace. Di que es una recreacion, no una copia exacta.
 2. **Prepara el proyecto.**
    ```sh
    node <skill>/nuevo.mjs <carpeta> --nombre round2 --round "ROUND 2" --segundos 80
    ```
-   Crea `round2.js` (una pelea completa de ejemplo que ya funciona) y `round2.html`, y copia el motor. Si la carpeta ya tiene un corto anterior, lo conserva. La plantilla tiene unos 24 s de historia: para 80 s hay que escribir mas, no estirarla.
-3. **Escribe la pelea** en `round2.js`. Lee antes `references/coreografia.md` (ordenes, poses, efectos, camara y tiempo). `duelo.js` es el Round 1 terminado de 80 s: consultalo como ejemplo de ritmo.
-4. **Mira antes de renderizar.** Exporta los eventos, corrige avisos y revisa hojas de contacto con tus propios ojos:
+   Crea `round2.js` (una pelea completa de ejemplo que ya funciona, con dos escenarios) y `round2.html`, y copia el motor. Conserva los cortos que ya hubiera. La plantilla tiene unos 26 s de historia: para 80 s escribe mas pelea, no la estires.
+3. **Personajes y escenarios.** Si hacen falta nuevos, lee `references/personajes-y-mundos.md` y miralos en una hoja de prueba antes de coreografiar.
+4. **Escribe la pelea.** Lee `references/coreografia.md`. Ejemplos terminados de 80 s: `duelo.js` (Zero contra Alacran) y `ares.js` (Ares contra Atenea; el mejor ejemplo de `C`, con ayudas `seq` y `egida`).
+5. **Mira antes de renderizar:**
    ```sh
    export FILM=round2
-   node render.mjs events ev.json                 # errores y ajuste del tramo final
-   node render.mjs sheet hoja.jpg 0 480 40 540    # desde hasta paso ancho
+   node render.mjs events ev.json                 # errores, avisos y ajuste del tramo final
+   node render.mjs sheet hoja.jpg 0 1920 40 540   # desde hasta paso ancho; reparte en varias
    ```
-   Mira el arranque, cada poder, cada camara lenta, el K.O. y el final. Corrige y repite.
-5. **Prueba y video final.** `node crear.mjs --pelicula round2 --prueba` hace 5 s; sin `--prueba`, el video completo en `salida/round2.mp4`. Tarda varios minutos: ejecutalo en segundo plano.
-6. **Comprueba** con ffprobe que mide 1080x1920, dura lo pedido y tiene audio; saca una hoja a 1 fps del MP4 y mirala. Tu no puedes oir el resultado: di lo que has medido y pide al usuario que lo escuche.
+   Mira el arranque, los dos escenarios y el momento de traspasar, cada poder, cada camara lenta, los rayos X, el K.O. y el final. Corrige y repite.
+6. **Video final.** `node crear.mjs --pelicula round2 --prueba` hace 5 s; sin `--prueba`, el video entero en `salida/round2.mp4`. Tarda de 5 a 15 minutos: ejecutalo en segundo plano.
+7. **Comprueba antes de entregar:** ffprobe debe dar 1080x1920, la duracion pedida y **24 x segundos fotogramas** (si faltan, el render se corto y el final queda congelado); saca una hoja a 1 fps del MP4 y mirala entera. Tu no puedes oirlo: di lo que has medido y pide que lo escuchen.
+8. **Entrega** el MP4 y, si va a redes, ofrece una descripcion corta con pregunta para comentar y unos 10 hashtags. No afirmes que son tendencia sin haberlo comprobado.
 
 Requisitos: Node 20+, Python con numpy y `npm install` en la carpeta (trae Playwright con Chromium y ffmpeg). Si Playwright y ffmpeg ya estan en el sistema, no reinstales.
 
@@ -35,12 +38,13 @@ Requisitos: Node 20+, Python con numpy y `npm install` en la carpeta (trae Playw
 Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pida otra cosa:
 
 - **Arranque inmediato:** en el primer segundo ya hay un golpe en marcha, en camara lenta. Los rotulos van encima, sin intro.
-- **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narrador y sin ambiente. Las voces van sin efectos.
+- **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narracion y sin ambiente. El locutor (ROUND, FIGHT, K.O.) solo en la serie de rounds. Las voces van sin efectos.
 - **Final sin jadeos.** Los jadeos sueltos en el desenlace le sonaron a gemidos. En el ultimo duelo y despues del K.O. deja solo gritos de golpe, el grito del K.O. y el locutor. En el resto, pocos y nunca varios seguidos.
 - **Huesos rotos con peso:** chasquido seco, grave que aguanta y cola de crujidos; en imagen, primerisimo plano tipo radiografia oscura, con particulas y camara lenta (ver `references/sonido.md`).
 - **Sangre solo en el instante del golpe.** Desaparece enseguida y nunca queda en cuerpos ni suelo, para reducir el riesgo de que TikTok retire el video.
 - **Dos escenarios en cada pelea, siempre.** Se empieza en uno y, hacia la mitad, un golpe hace que atraviesen algo (techo, pared, suelo) y salgan en el segundo, donde se quedan hasta el final. Ni cero cambios ni mas de uno. Tiene que verse el momento de traspasar: rotura, camara siguiendolos y llegada con escombros. Faltó en Ares contra Atenea y el usuario lo echó en falta cuando ya la habia publicado; comprueba en las hojas de contacto que ambos escenarios salen antes de entregar. Usa `C.breakTo`.
-- **Contraste de personalidades:** Azul ataca con rayo, hielo y espada; Rojo es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.
+- **Contraste de personalidades:** cada luchador con su poder, su arma y su caracter. Zero ataca con rayo, hielo y espada; Alacran es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.
+- **Voces acordes al personaje:** gritos de mujer para ellas y de hombre para ellos.
 - **Los golpes se tienen que ver:** el destello detras del punio, reaccion clara y barra que baja poco con golpes suaves y mucho con los fuertes.
 - **Camara lenta con objetos flotando** y contorno brillante. Un momento gris y en silencio por video tiene fuerza; varios lo gastan.
 - **Decorados propios.** Nada de edificios amarillos: el usuario no quiere que parezca copiado de otro canal. Si dan un video de referencia, toma ritmo y tecnica, no sus personajes ni sus fondos.
@@ -49,7 +53,7 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 
 Son los nombres definitivos que el usuario dio a Azul y Rojo (en pantalla ZERO y ALACRÁN; antes fueron Zero Asoluto y Alakram, ya no se usan): **Zero**, ninja azul de hielo y rayo; **Alacrán**, ninja oro y negro con brazos y bufanda rojos, fuego y cadena. En el codigo siguen siendo `B`/`azul` y `R`/`rojo`. El traje se activa con `F.traje='zero'` o `'alakram'` (`traje.js`). Los disenios se inspiran en ninjas clasicos de juegos de lucha que envio el usuario, pero con emblemas y mascaras propios: no los acerques mas a los originales ni uses sus nombres.
 
-Cada round es un video aparte, de 80 s, al mejor de tres. Rojo gano el Round 1. En el Round 2 arranca con esa victoria encendida: en `makeHud`, `wins:[[...],[-1]]` (primero Azul, luego Rojo). Si gana Azul hay empate y el Round 3 decide. Pregunta quien gana el Round 2; no lo decidas tu.
+Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 1. En el Round 2 arranca con esa victoria encendida: en `makeHud`, `wins:[[...],[-1]]` (primero Zero, luego Alacran). Si gana Zero hay empate y el Round 3 decide. Pregunta quien gana el Round 2; no lo decidas tu.
 
 ## Ares contra Atenea
 
@@ -58,4 +62,5 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Rojo gano el Round 1. 
 ## Que leer
 
 - `references/coreografia.md`: antes de escribir o cambiar cualquier pelea.
+- `references/personajes-y-mundos.md`: para trajes, armas, escudos y escenarios, existentes o nuevos.
 - `references/sonido.md`: para sonidos, voces nuevas, locutor o volumen.

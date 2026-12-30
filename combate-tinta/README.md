@@ -3,7 +3,8 @@
 Corto vertical (1080x1920, 24 fps) de peleas de monigotes, animado por código. Sin voz.
 
 - `engine.js`: esqueleto, cámara, estelas, rayos, fuego, fotogramas de impacto y escenarios.
-- `film.js`: coreografía. `k()` y `s()` son poses en el tiempo, `hit()` un golpe, `c()` un plano de cámara.
+- `coreo.js`: órdenes de coreografía. `duelo.js` y `ares.js`: peleas terminadas. `plantilla.js`: punto de partida.
+- `traje.js`, `dioses.js`, `hueso.js`: vestuario, dioses y roturas en rayos X.
 - `bg.js`: escenarios pintados (texturas a brocha y tinta sobre WebGL).
 - `audio.py`: efectos por capas, sin música (requiere numpy).
 
@@ -41,9 +42,8 @@ ffmpeg -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -af volume=-2.5dB -ar 48000
 node render.mjs sheet hoja.jpg 0 336 7 # hoja de contacto
 ```
 
-Abrir `index.html` lo reproduce en el navegador, sin sonido.
 
-## Duelo (70 s, una sola toma)
+## Duelo
 
 `duelo.html` + `duelo.js`. Usa `FILM=duelo` delante de los comandos de `render.mjs`.
 

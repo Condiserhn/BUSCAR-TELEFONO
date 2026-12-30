@@ -33,10 +33,10 @@ Orden del archivo: personajes → `Scene` y `Coreo` → poderes y gestos → pel
 | `float(f,fCae,[x,y,z],{n,h,s})` | escombros que flotan; ponlo donde haya camara lenta |
 | `xray(f,A,V,{kind,sub})` | rotura en primer plano. `kind`: `craneo`, `costillas`, `columna`, `pierna`. Exige `[f,f+.4,162,1]` en `C.time` (2,7 s) y `f` de 1 a 3 fotogramas despues del golpe |
 | `pant(f,F)` | jadeo con la boca abierta |
-| `breakTo(f,g,'city','forest')` | rompe el escenario en `f` y pasa al nuevo en `g`; devuelve la funcion para `world` |
+| `breakTo(f,g,null,'forest')` | un golpe rompe el escenario en `f`, atraviesan la tierra y salen en el nuevo en `g` (4 a 9 fotogramas despues); devuelve la funcion para `world`. Obligatorio en cada pelea; `null` es la ciudad |
 | `life(izq,der)` | danio total de cada uno; 1 = K.O., el ganador suele perder .7 a .9 |
 
-Opciones de `atk`: `dodge:1` (esquiva, sin danio), `pw` fuerza (1 suave, 1.5 fuerte, 2 remate), `cut:1` corte de espada, `c` color (`cy` rayo, `fi` fuego, `ice` hielo, `st` metal), `push` empuje, `spin:1` giro, `y`/`yD` altura de cada uno, `n` fotogramas de armado, `ring` onda, `sh` sacudida, `turn:0` golpe por la espalda.
+Opciones de `atk`: `q` distancia y `p` punto del destello (armas largas, escudos); `dodge:1` (esquiva, sin danio), `pw` fuerza (1 suave, 1.5 fuerte, 2 remate), `cut:1` corte de espada, `c` color (`cy` rayo, `fi` fuego, `ice` hielo, `st` metal), `push` empuje, `spin:1` giro, `y`/`yD` altura de cada uno, `n` fotogramas de armado, `ring` onda, `sh` sacudida, `turn:0` golpe por la espalda.
 
 Golpes: `jab cross upper kmid khigh knee axe sweep back fly pkick slam` y con espada `slash slashb slside slup`.
 Reacciones: `hhead hgut hup` (recibe), `block pblock pback` (para), `plean pduck phop lean duck` (esquiva).
@@ -86,14 +86,14 @@ Es una sola toma: cada clave es un punto de paso. Pon una cada 20 a 40 fotograma
 
 ## Escenarios
 
-`Scene(0,[B,R],f=>({kind:'city',mix,world:()=>'forest'}))`: `world` devuelve `'forest'`, `'desert'`, `'snow'`, `'troya'` o `null` (ciudad gris; `mix` 0 dia, 1 noche). Con cambio de escenario:
+`Scene(0,[B,R],f=>({kind:'city',mix,world:()=>'forest'}))`: `world` devuelve `'forest'`, `'desert'`, `'snow'`, `'troya'` o `null` (ciudad gris; `mix` 0 dia, 1 noche). Toda pelea lleva dos, con un unico cambio:
 
 ```js
 let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:()=>W(f)}));
 W=C.breakTo(500,509,null,'forest');
 ```
 
-Los efectos creados antes de `g` no se ven en el mundo nuevo. La ciudad tiene una casa con pared rompible; usala mirando el bloque de la pared de `duelo.js`.
+Haz que el golpe lo justifique: gancho, caida o embestida 2 a 4 fotogramas antes de `f`, y polvo, escombros y camara lenta justo despues de `g`. Los efectos creados antes de `g` no se ven en el mundo nuevo (tampoco un rio, una roca o una lanza clavada: vuelve a crearlos). La ciudad tiene una casa con pared rompible; usala mirando el bloque de la pared de `duelo.js`.
 
 ## Marcador
 
@@ -101,6 +101,9 @@ Los efectos creados antes de `g` no se ven en el mundo nuevo. La ciudad tiene un
 
 ## Fallos comunes
 
+- `AVISO: falta el cambio de escenario`: aniade `C.breakTo`.
+- `Cannot read properties of null`: algo quedo detras de la camara; comprueba que `pr()` no devuelva null antes de usarlo.
+- Un plano de rayos X que no se ve: un `S.impact` lo tapa; pon `f` despues de que termine.
 - `AVISO solape`: dos ordenes chocan en el mismo personaje. La nueva manda; separa los tiempos.
 - `key order`: orden escrita hacia atras en el tiempo.
 - `pose X`: el nombre no existe.
