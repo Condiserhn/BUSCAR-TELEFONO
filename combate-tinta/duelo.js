@@ -6,7 +6,7 @@ const E={kind:'city',sky:hex('#f6eedb'),sky2:hex('#f3e8cf'),wall:hex('#c8b793'),
 const H1=402,H2=448,CRASH1=409; // fotogramas en que se rompe cada pared
 const dark=f=>ss(1552,1582,f)*(1-ss(1611,1640,f))*.86;
 const S=Scene(1870,[B,R],f=>({...E,mix:ss(566,640,f),dark:dark(f),world,hy:f=>f>=UP?[HX,4.3,16.6,1.5]:null,holes:f=>[f>=CRASH1?[HX,1.75,12,2.15*EASE.out(clamp((f-CRASH1+1)/3))+(f>1080?.7:0)]:[0,0,0,0],f>=H2?[HX,1.75,21,2.25*EASE.out(clamp((f-H2+1)/3))+(f>1050?.6:0)]:[0,0,0,0]],inside:()=>cam.pos[2]>11}));
-S.sm=12;S.auto=1;S.gore=1;B.label='ZERO ASOLUTO';R.label='ALAKRAM';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');S.mute=(f,F)=>F===R&&f<376; // Rojo no se inmuta hasta que lo golpean
+S.sm=12;S.auto=1;S.gore=1;B.label='ZERO';R.label='ALACRÁN';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');S.mute=(f,F)=>F===R&&f<376; // Rojo no se inmuta hasta que lo golpean
 // UN SOLO cambio de escenario: Azul rompe el techo hacia arriba y sale por el suelo del bosque
 const UP=1085,GO=1094,world=f=>f>=GO?'forest':null;S.jumps=[GO];
 // tiempo elastico [desde, hasta, factor]: >1 camara lenta, <1 mas agil. El ultimo tramo cuadra los 80 s exactos
@@ -193,7 +193,7 @@ S.done();
 {const r1=S.dmg.filter(h=>h.f<540&&h.v===1&&h.blk).map(h=>({f:h.f,v:1,r:0,d:.012})),man=[[378,.17],[402,.12],[409,.03],[448,.05]].map(([f,d])=>({f,v:1,r:0,d}));
  const r2=S.dmg.filter(h=>h.f>600).map(h=>({...h,r:0,k:h.blk?.12:h.w<=1.05?h.w*.55:h.w*h.w*1.25}));for(const f of[795,804,813,822,831,840,1303,1311,1319])for(const v of[0,1])r2.push({f,v,r:0,k:.8});for(const f of[677,691,706])r2.push({f,v:0,r:0,k:3});r2.push({f:937,v:0,r:0,k:5},{f:937,v:1,r:0,k:2.5},{f:1065,v:0,r:0,k:2},{f:1085,v:0,r:0,k:2},{f:1200,v:1,r:0,k:0},{f:1269,v:1,r:0,k:4});
  const fin=r2.filter(h=>h.v===0&&h.f<1590),tot=fin.reduce((a,h)=>a+h.k,0);for(const h of fin)h.d=h.k/tot*.93;const o1=r2.filter(h=>h.v===1),t1=o1.reduce((a,h)=>a+h.k,0);for(const h of o1)h.d=h.k/t1*.42;S.dmg=[...r1,...man,...fin,...o1,...[1670,1676,1681].map(f=>({f,v:0,r:0,d:.034}))].sort((a,b)=>a.f-b.f)}
-S.hud=makeHud(S,{show:[-20,1840],wins:[[],[1686]],from:80,clock:[[91,1682]],signs:[{o:4,d:32,t:'ROUND 1',size:160},{o:38,d:24,t:'FIGHT!',fire:1},{f:1684,d:32,t:'K.O.',fire:1,size:320},{f:1736,d:92,t:'ROUND 1',size:92,y:392},{f:1740,d:88,t:'ALAKRAM GANA',size:112,c:'#e8485a',y:520}]});
+S.hud=makeHud(S,{show:[-20,1840],wins:[[],[1686]],from:80,clock:[[91,1682]],signs:[{o:4,d:32,t:'ROUND 1',size:160},{o:38,d:24,t:'FIGHT!',fire:1},{f:1684,d:32,t:'K.O.',fire:1,size:320},{f:1736,d:92,t:'ROUND 1',size:92,y:392},{f:1740,d:88,t:'ALACRÁN GANA',size:112,c:'#e8485a',y:520}]});
 S.outs=[[5,'an_r1',1],[39,'an_fight',1]];S.snd(1685,'an_ko',1);
 // rabia, esfuerzo y cansancio
 S.vox(66,B,'haah',.6);S.vox(340,B,'yaah',.9);S.vox(576,R,'aargh',1);S.snd(577,'rugido',.7);S.vox(867,B,'yaah',1);S.vox(869,R,'yaah',1);S.vox(1138,B,'yaah',.9);S.vox(1186,R,'yaah',.9);S.vox(1592,B,'yaah',1);S.vox(1593,R,'haah',1);

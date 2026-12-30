@@ -1,9 +1,9 @@
 'use strict';
 // __TITULO__. Plantilla: funciona tal cual; cambia la historia y conserva el orden de los bloques.
-const DUR=__DUR__,ROUND='__ROUND__',GANA='ZERO ASOLUTO'; // segundos exactos, rotulo y ganador
+const DUR=__DUR__,ROUND='__ROUND__',GANA='ZERO'; // segundos exactos, rotulo y ganador
 function pelea(){
 // otros personajes: luchador('VERDE','#2f9a4c','#9dffb0',{voz:'azul',bufanda:'#1c2b1e',golpe:'cy'})
-const B=mkB(),R=mkR(2);B.label='ZERO ASOLUTO';R.label='ALAKRAM';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');B.color='cy';R.color='fi';B.sword=1;B.swOn=()=>false;
+const B=mkB(),R=mkR(2);B.label='ZERO';R.label='ALACRÁN';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');B.color='cy';R.color='fi';B.sword=1;B.swOn=()=>false;
 // dos escenarios siempre: se empieza en uno y un golpe atraviesa al otro. Mundos: 'forest','desert','snow','troya' o null = ciudad gris
 let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:()=>W(f)}));
 const C=Coreo(S),{mv,hold,atk,tp,shield,chain,float,xray,pant,cam}=C;
