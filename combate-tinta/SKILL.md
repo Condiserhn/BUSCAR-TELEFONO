@@ -39,7 +39,7 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 - **Final sin jadeos.** Los jadeos sueltos en el desenlace le sonaron a gemidos. En el ultimo duelo y despues del K.O. deja solo gritos de golpe, el grito del K.O. y el locutor. En el resto, pocos y nunca varios seguidos.
 - **Huesos rotos con peso:** chasquido seco, grave que aguanta y cola de crujidos; en imagen, primerisimo plano tipo radiografia oscura, con particulas y camara lenta (ver `references/sonido.md`).
 - **Sangre solo en el instante del golpe.** Desaparece enseguida y nunca queda en cuerpos ni suelo, para reducir el riesgo de que TikTok retire el video.
-- **Un solo cambio de escenario como mucho,** y que lo cause la pelea (romper un techo o una pared).
+- **Dos escenarios en cada pelea, siempre.** Se empieza en uno y, hacia la mitad, un golpe hace que atraviesen algo (techo, pared, suelo) y salgan en el segundo, donde se quedan hasta el final. Ni cero cambios ni mas de uno. Tiene que verse el momento de traspasar: rotura, camara siguiendolos y llegada con escombros. Faltó en Ares contra Atenea y el usuario lo echó en falta cuando ya la habia publicado; comprueba en las hojas de contacto que ambos escenarios salen antes de entregar. Usa `C.breakTo`.
 - **Contraste de personalidades:** Azul ataca con rayo, hielo y espada; Rojo es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.
 - **Los golpes se tienen que ver:** el destello detras del punio, reaccion clara y barra que baja poco con golpes suaves y mucho con los fuertes.
 - **Camara lenta con objetos flotando** y contorno brillante. Un momento gris y en silencio por video tiene fuerza; varios lo gastan.

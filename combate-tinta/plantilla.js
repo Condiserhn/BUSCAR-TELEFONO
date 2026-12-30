@@ -4,7 +4,8 @@ const DUR=__DUR__,ROUND='__ROUND__',GANA='ZERO ASOLUTO'; // segundos exactos, ro
 function pelea(){
 // otros personajes: luchador('VERDE','#2f9a4c','#9dffb0',{voz:'azul',bufanda:'#1c2b1e',golpe:'cy'})
 const B=mkB(),R=mkR(2);B.label='ZERO ASOLUTO';R.label='ALAKRAM';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');B.color='cy';R.color='fi';B.sword=1;B.swOn=()=>false;
-const S=Scene(0,[B,R],f=>({kind:'city',mix:1,world:()=>'forest'})); // mundos: 'forest','desert','snow' o null = ciudad gris
+// dos escenarios siempre: se empieza en uno y un golpe atraviesa al otro. Mundos: 'forest','desert','snow','troya' o null = ciudad gris
+let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:()=>W(f)}));
 const C=Coreo(S),{mv,hold,atk,tp,shield,chain,float,xray,pant,cam}=C;
 /* ----- poderes y gestos por fotograma ----- */
 B.ice=f=>f<60||(f>150&&f<200)?1:0;B.el=f=>f>215&&f<262?1:.15;R.fire=f=>ss(96,106,f)*(1-ss(314,326,f));
@@ -15,7 +16,8 @@ atk(10,B,R,'jab','plean',{dodge:1});atk(17,B,R,'cross','block');atk(24,B,R,'khig
 mv(R,50,'land',{e:'in2'});S.snd(50,'thud',.8);mv(B,52,'guard',{e:'io'});
 /* ----- 2. contraataque de fuego y cadena ----- */
 mv(R,94,'angry',{e:'io'});mv(R,99,'roarp',{e:'xo'});S.f('rage',97,{F:R,end:128,k:1});S.snd(97,'ignite',1);S.snd(97,'boom',.6);S.vox(98,R,'aargh',1);float(98,112,[1.9,.2,0],{n:30});S.shake(97,18);
-hold(B,118);hold(R,114);chain(118,R,B,132,142);atk(141,R,B,'upper','hup',{pw:1.9,yD:1.4,sh:24});S.impact(141,3,R,'handA',{c:'fi',s:1.2});mv(B,154,'land',{e:'in2'});S.snd(154,'thud',.9);pant(158,B);
+hold(B,118);hold(R,114);chain(118,R,B,132,142);atk(141,R,B,'upper','hup',{pw:1.9,yD:1.4,sh:24});S.impact(141,3,R,'handA',{c:'fi',s:1.2});W=C.breakTo(144,149,null,'forest'); // el gancho lo lanza a traves del suelo roto y salen en el bosque
+mv(B,154,'land',{e:'in2'});S.snd(154,'thud',.9);pant(158,B);
 /* ----- 3. escudo, teletransportes y rayos X ----- */
 shield(166,170,B);atk(170,R,B,'khigh','block',{pw:1.1});atk(178,B,R,'kmid','hgut',{pw:1.2,push:.5});
 {const r=C.last(R);tp(188,B,r.x+1.3,0,r.z,'wind',{h:180});atk(192,B,R,'cross','hhead',{pw:1.3});}
