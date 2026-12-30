@@ -24,7 +24,7 @@ Medido en 30 roturas del video de referencia del usuario: el primer chasquido es
 
 ## Hielo (`freeze`, `icebreak`)
 
-Hechos solo con hielo real (`sonidos/hielo-*.mp3`): golpe, crujido grueso y trozos que caen. No vuelvas a mezclar porcelana ni cristal: sonaba a vaso roto y no a bloque de hielo.
+`icebreak` debe sonar como una lamina fina de vidrio que se quiebra (asi lo pidio el usuario): delante `vidrio-fino-*` (energia entre 4 y 8 kHz, sin graves, pedacitos cayendo casi un segundo) y debajo hielo real (`hielo-*`). Sin porcelana ni golpe grave, que lo vuelven vaso o bloque. `freeze` son grietas de hielo real que se juntan.
 
 Para buscar mas grabaciones: API de Openverse, `https://api.openverse.org/v1/audio/?q=ice+shatter&license=cc0`. Sin registro tiene un limite bajo de consultas; haz una o dos y descarga con curl. Usa solo CC0 y anota autor y enlace en el README. En Claude en la nube hay que permitir `api.openverse.org` y `cdn.freesound.org`.
 

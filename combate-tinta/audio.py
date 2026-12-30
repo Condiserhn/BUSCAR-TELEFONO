@@ -39,18 +39,18 @@ def elec(d,g):
 def loop(n,d,g,p,lo,hi,a=.12):
     x,_=L(n,1,p,lo=lo,hi=hi); i=R.integers(0,max(1,len(x)-int(d*SR))); x=x[i:i+int(d*SR)].copy(); t=np.linspace(0,1,len(x)); x*=np.minimum(1,t/a)*(1-t)**1.3; return x/np.abs(x).max()*g,int(a*len(x))
 # hielo real (Freesound CC0 via Openverse): golpe principal, bloque que cruje por dentro y trozos que caen y rebotan
-HG=S('hielo-golpe-',range(1,11));HC=S('hielo-crujido-',range(1,7));HK=S('hielo-carambano-',range(1,7));HR=S('hielo-grieta-',range(1,3))
+HG=S('hielo-golpe-',range(1,11));HC=S('hielo-crujido-',range(1,7));HK=S('hielo-carambano-',range(1,7));HR=S('hielo-grieta-',range(1,3));VF=S('vidrio-fino-',range(1,8))
 def hielo():
     P=int(.05*SR); n=int(1.7*SR); y=np.zeros(n)
     def put(l,t,g):
         x,p=l; i=P+int(t*SR)-p
         if i<0: x=x[-i:]; i=0
         x=x[:n-i]; y[i:i+len(x)]+=x*g
-    put(L(HG,1,.86,lo=90,pre=.004),0,1); put(L('hielo-trozo-1',1,.8,lo=120,pre=.004),0,.75); put(L(HC,1,.72,lo=80,hi=2500,cut=.3,pre=.01),0,.7); put(L(HR,1,.8,lo=200,cut=.12,pre=.004),.012,.5)
-    put(L(SL,1,.75,lo=45,hi=260,cut=.22),0,.5)
-    put(L(HG,1,1.05,lo=250,cut=.7,pre=.01),R.uniform(.09,.16),.5)
-    t=.2
-    while t<1.25: put(L(HK if R.random()<.7 else HG,1,R.uniform(.85,1.35),lo=500,cut=R.uniform(.08,.22),pre=.004),t,R.uniform(.12,.4)*(1-.65*t/1.25)); t+=R.uniform(.05,.15)
+    # lamina fina de vidrio delante; el hielo queda debajo y casi sin grave
+    put(L('vidrio-chasquido-1',1,R.uniform(.95,1.15),lo=900,pre=.003),0,.6); put(L(VF,1,R.uniform(.92,1.12),lo=500,pre=.02),.004,1); put(L(VF,1,R.uniform(1.1,1.35),lo=1200,pre=.01),R.uniform(.05,.11),.45)
+    put(L(HG,1,1.05,lo=350,cut=.55,pre=.004),0,.5); put(L(HC,1,.95,lo=200,hi=3000,cut=.14,pre=.008),0,.22)
+    t=.3
+    while t<1.3: put(L(HK,1,R.uniform(1.1,1.7),lo=1200,cut=R.uniform(.06,.16),pre=.003),t,R.uniform(.06,.2)*(1-.6*t/1.3)); t+=R.uniform(.07,.18)
     y=np.tanh(y*1.25); return y/np.abs(y).max(),P
 # congelar: grietas que avanzan cada vez mas juntas hasta cerrarse
 def congela():
