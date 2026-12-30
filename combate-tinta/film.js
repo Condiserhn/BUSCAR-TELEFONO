@@ -47,13 +47,13 @@ function scene1(){const B=mkB(),R=mkR(4);
   S.impact(73,3,B,'footA',{inv:1,s:1,c:'rd'});S.hit(73,B,'footA',{pw:1.6,sh:14});S.f('ring',75,{p:()=>B.joints(75).footA,s:3.4,dur:14,n:[1,.35,.3],w:.05});S.f('ring',76,{p:()=>B.joints(75).footA,s:.55,dur:10,n:[1,.2,.3]});
   S.snd(86,'grav',.8);S.f('ring',88,{p:[1.8,1.6,0],s:1.6,n:[0,1,0],dur:6});S.slam(92,()=>B.joints(92).hip,{s:2.4,rc:[146,140,130],pit:[118,111,102]});
   for(let i=0;i<4;i++)S.f('ring',101+i*4,{p:[1.45,.4+i*.55,0],s:1.1,n:[.1,1,.1],dur:12,w:.025});S.snd(100,'grav',.8);S.f('ring',119,{p:[1.9,2.2,0],s:2.2,n:[1,.1,.2],w:.05});S.hit(119,R,'handA',{c:'rd',pw:1.3});S.snd(120,'dash',.8);
-  S.f('dust',136,{p:[-10,.1,0],s:1,back:1});S.f('dust',140,{p:[-10.8,.1,0],s:.8,back:1});S.snd(138,'thud',.7);
+  S.f('dust',136,{p:[-10,.1,0],s:1,back:1});S.f('dust',140,{p:[-10.8,.1,0],s:.8,back:1});S.snd(136,'thud',.9);S.snd(140,'thud',.6);S.snd(135,'crash',.5);
   // rocas lanzadas
   S.over=f=>{const r=rng(88);for(let i=0;i<11;i++){const t0=141+i*2.1,z=(r()-.5)*2.6,y=.5+r()*2,s=.22+r()*.42,x0=1.6-r();if(f<t0-9||f>t0+15)continue;const u=f-t0;const p=u<0?[x0,lerp(-.1,y,EASE.out((u+9)/9)),z]:[x0-u*.95,y-u*.02,z];rock(p,s,f*.18+i,400+i,[158,151,141])}};
   S.snd(141,'rubble',.8);for(const[f,x,y,z]of[[153,-7.4,1.2,-.9],[158,-4.8,.8,-1.1],[163,-2.4,2,.9]]){S.f('ring',f,{p:[x+.4,y,z],s:1.8,n:[1,.1,.1],dur:9,w:.04});S.snd(f,'crash',.7);S.f('bolt',f,{a:[x-2.4,y,z],b:[x+.6,y,z],dur:5,s:.035});S.f('rocks',f,{p:[x+.8,y,z],n:6,s:.5,up:.3,dur:18});S.shake(f,9)}
   S.hit(174,B,'handA',{pw:1.6,ring:1.8,n:[0,1,0]});S.f('dust',174,{p:[2.2,.1,0],s:1.2});S.hit(186,B,'handB',{pw:.9});S.hit(191,B,'handA',{pw:.9});S.hit(196,B,'knA',{pw:1});S.hit(201,B,'footA',{pw:1.1});S.impact(208,2,B,'footA',{s:.9,c:'cy'});S.hit(208,B,'footA',{pw:1.6});
   S.slam(214,()=>[6,.1,0],{s:2.6,pit:[118,111,102]});S.f('dust',222,{p:[1.2,.1,0],s:.7});S.snd(222,'thud',.5);
-  S.snd(228,'grav',1);S.snd(230,'riser',.7);S.f('orb',227,{dur:44,r:f=>f<246?1.0*EASE.io(clamp((f-227)/18)):1.05*(1-ss(262,271,f)),at:f=>f<244?[6.5,2.9,0]:[6.5-(EASE.in2(clamp((f-244)/12)))*5.2-Math.max(0,f-256)*.12,2.9-ss(244,252,f)*1.5,0]});
+  S.snd(230,'rubble',.5);S.snd(249,'orb',1);S.snd(230,'riser',.7);S.f('orb',227,{dur:44,r:f=>f<246?1.0*EASE.io(clamp((f-227)/18)):1.05*(1-ss(262,271,f)),at:f=>f<244?[6.5,2.9,0]:[6.5-(EASE.in2(clamp((f-244)/12)))*5.2-Math.max(0,f-256)*.12,2.9-ss(244,252,f)*1.5,0]});
   S.f('rocks',232,{p:[6.5,.1,0],n:14,s:.35,up:1.1,dur:22});S.snd(248,'dash',1);S.f('bolt',249,{a:[0,.3,-.3],b:[5.4,.3,-.3],dur:7,s:.05});
   S.impact(262,4,B,'handA',{c:'cy',v:1,s:1.1});S.hit(262,B,'handA',{pw:1.9,sh:20});S.f('bolt',266,{a:[6,0,0],b:[6.1,16,0],dur:9,s:.07,br:6});S.f('dust',266,{p:[5.9,.1,0],s:1.6});
   S.f('lines',268,{dur:16,a:90,c1:[120,240,255],n:40});S.snd(268,'dash',.8);S.snd(284,'charge',1);
@@ -93,16 +93,16 @@ function scene2(){const K=mkR(2),G=new Fighter({name:'azul',col:hex(BLUE),acc:[7
   S.c(294,{cut:1,d:4.7,yaw:80,p:0,on:[.6,1.5,3.2]});S.c(336,{d:4.2,yaw:98,p:-2,on:[-1.6,1.5,3.2]});
   // golpes
   [9,18,27,36].forEach(f=>S.snd(f,'step',.5));S.snd(45,'draw',.9);S.f('slash',47,{p:()=>G.joints(47).tip,a:-20,s:.7});S.snd(56,'dash',.6);
-  [[60,65],[69,-8],[76,58]].forEach(([f,a])=>{S.snd(f-1,'slash',.9);S.f('slash',f,{p:()=>{const p=K.joints(f-6).mid;return[p[0]+.35,p[1]+.1,p[2]-.2]},a,s:1.15,dur:6});S.shake(f,7)});S.f('crack',60,{p:[-2.3,0,0],s:1.1,n:7});S.f('dust',60,{p:[-2.2,.1,0],s:.7,col:[205,190,160]});
+  [[60,65],[69,-8],[76,58]].forEach(([f,a])=>{S.f('slash',f,{p:()=>{const p=K.joints(f-6).mid;return[p[0]+.35,p[1]+.1,p[2]-.2]},a,s:1.15,dur:6});S.shake(f,7)});S.f('crack',60,{p:[-2.3,0,0],s:1.1,n:7});S.f('dust',60,{p:[-2.2,.1,0],s:.7,col:[205,190,160]});
   S.impact(86,3,K,'footA',{s:1});S.hit(86,K,'footA',{c:'ink',pw:1.6,sh:20});S.f('dust',96,{p:[2.4,.1,0],s:1,col:[205,190,160]});S.snd(98,'dash',.8);S.f('lines',99,{dur:6,a:0,n:36});
   S.hit(105,K,'footA',{c:'ink',pw:1.1});S.hit(110,K,'footA',{c:'ink',pw:1});S.hit(116,K,'footA',{c:'ink',pw:1.2});S.f('crack',116,{p:[3,0,0],s:1.4,n:9});S.hit(121,K,'footA',{c:'ink',pw:.9});S.impact(129,3,K,'footA',{inv:1,s:1.6});S.hit(129,K,'footA',{c:'ink',pw:1.8,sh:26});
   S.f('lines',132,{dur:6,rad:1,n:50});const bc=[176,158,124];S.f('hole',136,{p:[3.3,1.9,11.97],s:2.3});S.f('rocks',136,{p:[3.3,1.9,11.5],n:30,s:1.1,sz:1.6,vz:-5,col:bc,dur:40});S.f('dust',136,{p:[3.3,1.4,11],s:3.4,col:[205,188,156],dur:56,n:26});S.f('dust',140,{p:[3.3,.6,10],s:3.2,col:[212,196,166],dur:60,n:20});S.shake(136,38);S.snd(136,'boom',1);S.snd(136,'crash',1);S.snd(137,'glass',1);S.snd(141,'rubble',1);S.snd(152,'rubble',.5);
   S.snd(154,'ignite',1);S.snd(158,'charge',.6);S.f('burst',156,{p:()=>K.joints(156).footA,s:.5,c:'fi',dur:8});S.f('ring',164,{p:()=>[2.7,.05,0],s:2.6,n:[0,1,0],c:[255,140,30],g:[255,190,60],dur:14});S.snd(178,'dash',.9);S.f('dust',179,{p:[3.2,.3,8],s:2,col:[212,196,166]});
-  ex.forEach(([f],i)=>{S.hit(f,K,'footA',{c:'fi',pw:1.05,sh:10});S.snd(f,'clang',.9);S.snd(f-2,'slash',.5);S.f('burst',f,{p:()=>K.joints(f).footA,s:.45,c:'st',dur:5})});
+  ex.forEach(([f],i)=>{S.hit(f,K,'footA',{c:'fi',pw:1.05,sh:10});S.snd(f,'clang',.9);S.f('burst',f,{p:()=>K.joints(f).footA,s:.45,c:'st',dur:5})});
   S.snd(208,'fire',.8);S.hit(214,K,'footA',{c:'fi',pw:1.6,sh:18});br.forEach((f,i)=>{S.hit(f,K,i%3?'footA':'knA',{c:'fi',pw:.95+i*.05,sh:7})});S.f('lines',220,{dur:22,rad:1,n:44,c1:[255,180,60],c2:[255,240,200]});
   S.snd(243,'riser2',.5);S.impact(249,4,K,'footA',{c:'fi',s:1.2,gd:1});S.hit(249,K,'footA',{c:'fi',pw:1.9,sh:26});S.slam(249,()=>[2.7,.1,3.3],{s:2.9,rsz:.5,col:[134,116,86],dc:[212,196,166],rc:bc});
   S.snd(260,'charge',1);S.impact(273,3,K,'footA',{c:'fi',s:1.4});S.hit(273,K,'footA',{c:'fi',pw:2.1,sh:28});
-  S.f('beam',276,{dur:20,a:f=>[Math.max(2.9,G.joints(f).hip[0]-7),G.joints(f).hip[1],3.2],b:f=>G.joints(f).hip,cs:[[[236,88,18],.62],[[255,160,34],.44],[[255,226,96],.26],[[255,252,220],.1]]});S.f('lines',277,{dur:16,rad:1,n:60,c1:[255,235,200]});S.snd(277,'dash',1);
+  S.f('beam',276,{dur:20,a:f=>[Math.max(2.9,G.joints(f).hip[0]-7),G.joints(f).hip[1],3.2],b:f=>G.joints(f).hip,cs:[[[236,88,18],.62],[[255,160,34],.44],[[255,226,96],.26],[[255,252,220],.1]]});S.f('lines',277,{dur:16,rad:1,n:60,c1:[255,235,200]});S.snd(277,'dash',1);S.snd(275,'ignite',.8);S.snd(284,'fire',.8);
   S.f('pillar',295,{p:[62,0,3.2],s:7.5,dur:46,back:1});S.fla.push({f:294,d:7,a:.85,c:[255,236,190]});S.snd(294,'mega',.7);S.snd(295,'glass',.6);S.snd(300,'rubble',.6);S.shake(294,26);S.f('dome',295,{p:[60,2,3.2],s:16,dur:14,back:1});[305,315,326].forEach(f=>S.snd(f,'step',.5));
   return S.done()}
 
@@ -142,5 +142,7 @@ function scene3(){const B=mkB(),K=mkR(2);
 const SC=[scene1(),scene2(),scene3()];
 {const S=SC[2],a=222,n=44,k=1.72;S.len=336-Math.round(n*(k-1));S.map=f=>f<a?f:f<a+n?a+(f-a)*k:f+n*(k-1);S.inv=f=>f<a?f:f<a+n*k?a+(f-a)/k:f-n*(k-1)}
 const TOTAL=SC.reduce((a,s)=>a+s.len,0);
+// un tajo por cada movimiento rapido de la espada, en el fotograma de maxima velocidad de la punta
+for(const S of SC)for(const F of S.ch)if(F.sword){const v=f=>{if(F.hide&&(F.hide(f)||F.hide(f-1)))return 0;const a=F.joints(f+.5),b=F.joints(f-.5);return Math.hypot(...[0,1,2].map(i=>(a.tip[i]-a.handA[i])-(b.tip[i]-b.handA[i])))};let last=-9;for(let f=1;f<S.len-1;f++){const c=v(f);if(c>.28&&c>=v(f-1)&&c>v(f+1)&&f-last>3){S.sfx.push([f,'slash',Math.min(1,.55+c*.45)]);last=f}}}
 window.EVENTS=()=>{let o=0;const r=[];for(const s of SC){for(const[f,n,v]of s.sfx)r.push([(o+(s.inv?s.inv(f):f))/FPS,n,v]);o+=s.len}return r};
 window.seek=f=>{f=clamp(f,0,TOTAL-1);let i=0;while(f>=SC[i].len){f-=SC[i].len;i++}main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;render(SC[i],SC[i].map?SC[i].map(f):f)};

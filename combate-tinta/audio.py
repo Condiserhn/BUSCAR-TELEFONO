@@ -1,66 +1,81 @@
-# Solo efectos: golpes, estruendos y roturas (sin musica), sincronizados con events.json. Solo numpy.
-import numpy as np, json, sys, wave
-SR=44100; ev=json.load(open(sys.argv[1])); T=ev['total']; N=int((T+.5)*SR); R=np.random.default_rng(7)
-fx=np.zeros((N,2)); t_=lambda d:np.arange(int(d*SR))/SR
-def band(x,lo,hi):
-    X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); X*=1/(1+(lo/np.maximum(f,1))**4)*1/(1+(f/hi)**4); return np.fft.irfft(X,len(x))
-def nz(d): return R.standard_normal(int(d*SR))
-def norm(x): return x/(np.abs(x).max()+1e-9)
-def sweep(d,f0,f1,k): t=t_(d); f=f1+(f0-f1)*np.exp(-t*k); return np.sin(2*np.pi*np.cumsum(f)/SR)
-def env(d,a,k): t=t_(d); return np.minimum(1,t/a)*np.exp(-t*k)
-def fade(x,m=.01): n=int(m*SR); x=x.copy(); x[-n:]*=np.linspace(1,0,n); return x
-def mov(d,f0,f1,q=1.5,sh=1.):   # ruido con filtro de paso banda movil
-    x=nz(d); n=len(x); y=np.empty(n); lo=bp=0.; fr=np.geomspace(f0,f1,n)**sh if sh!=1 else np.geomspace(f0,f1,n); c=2*np.sin(np.pi*np.minimum(fr,9000)/SR)
-    for i in range(n): lo+=c[i]*bp; hp=x[i]-lo-bp/q; bp+=c[i]*hp; y[i]=bp
-    return norm(y)
-bell=lambda d,p:np.interp(np.linspace(0,1,int(d*SR)),[0,p,1],[0,1,0])**1.6
-def punch(big):
-    d=.45 if big else .28; b=norm(sweep(d,190 if big else 230,45 if big else 62,26)*env(d,.001,9 if big else 15)); s=norm(band(nz(d),500,3800)*env(d,.0008,42)); c=norm(band(nz(d),90,700)*env(d,.001,24)); return np.tanh(2.2*(b+.65*s+.6*c))
-def zap(d=.3):
-    t=t_(d); g=(R.random(int(d*70)+1)>.45).repeat(int(SR/70)+1)[:len(t)]; o=np.sign(np.sin(2*np.pi*(95+R.random()*40)*t))*(.4+R.random(len(t))); return norm(band(o*g*np.exp(-t*9),1200,9000))
-def boom(d,k,f=30): return np.tanh(2.6*(norm(sweep(d,130,f,9)*env(d,.002,k))+.55*norm(band(nz(d),40,900)*env(d,.002,k*1.6))+.25*norm(band(nz(d),900,6000)*env(d,.001,16))))
-def rubble():
-    d=1.3;y=np.zeros(int(d*SR))
-    for _ in range(46):
-        s=norm(band(nz(.07),200+R.random()*900,2600)*env(.07,.001,60)); i=int(R.random()**1.6*(len(y)-len(s))); y[i:i+len(s)]+=s*R.random()*(1-i/len(y))
-    return norm(y)
-def clang():
-    t=t_(.6); return norm(sum(np.sin(2*np.pi*f*t+f)*np.exp(-t*k) for f,k in[(2130,9),(3170,11),(4390,14),(5620,17),(7410,22),(1290,12)])+.8*norm(band(nz(.6),3000,12000)*env(.6,.0005,50)))
-def charge(d=.95):
-    t=t_(d); f=90*(1+2.4*(t/d)**2); o=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*(.6+.4*np.sin(2*np.pi*31*t)); return norm(band(o+.5*nz(d),200,5000)*(t/d)**1.4)
-G={'whoosh':lambda:mov(.22,500,2600)*bell(.22,.6),'dash':lambda:mov(.42,3400,350,1.2)*bell(.42,.22),'punch':lambda:punch(0),'heavy':lambda:punch(1),'zap':zap,'clang':clang,
- 'fire':lambda:norm(band(nz(.55),120,1700)*bell(.55,.15)*(1+.5*np.repeat(R.random(60),500)[:int(.55*SR)])),'boom':lambda:boom(1.6,2.6),'rubble':rubble,'hum':lambda:norm(np.sin(2*np.pi*55*t_(1.2))+.4*np.sign(np.sin(2*np.pi*110.7*t_(1.2)))*.4)*bell(1.2,.4),
- 'thud':lambda:norm(sweep(.3,120,48,20)*env(.3,.002,14)+.3*band(nz(.3),100,900)*env(.3,.002,22)),'grav':lambda:norm(sweep(.9,38,82,3)*(1+.7*np.sin(2*np.pi*13*t_(.9)))*bell(.9,.5)+.25*mov(.9,900,160)*bell(.9,.5)),
- 'riser':lambda:mov(.8,300,6000,3)*np.linspace(0,1,int(.8*SR))**2,'riser2':lambda:mov(.25,500,5000,3)*np.linspace(0,1,int(.25*SR))**2,'charge':charge,'step':lambda:norm(band(nz(.09),90,900)*env(.09,.002,50)),
- 'draw':lambda:norm(mov(.4,2500,8500,6)*bell(.4,.7)+.4*np.sin(2*np.pi*3900*t_(.4))*bell(.4,.85)),'slash':lambda:norm(mov(.2,7500,1800,3)*bell(.2,.25)+.25*np.sin(2*np.pi*4700*t_(.2))*env(.2,.002,22)),
- 'ignite':lambda:norm(mov(.9,160,1500,.9)*bell(.9,.18)+.6*boom(.9,7)),'thunder':lambda:norm(.7*band(nz(2.4),35,1200)*env(2.4,.003,1.7)*(1+.7*np.interp(np.arange(int(2.4*SR)),np.linspace(0,2.4*SR,30),R.random(30)))/1.2+norm(band(nz(2.4),1500,9000)*env(2.4,.001,13))),
- 'mega':lambda:boom(4,1.05,24)}
-def glass():
-    d=1.1;y=.7*np.pad(band(nz(.25),2500,14000)*env(.25,.0005,18),(0,int(d*SR)-int(.25*SR)))
-    for _ in range(44):
-        t=t_(.22); f=2200+R.random()*6500; s=np.sin(2*np.pi*f*t)*np.exp(-t*(22+R.random()*40)); i=int(R.random()**2*(len(y)-len(s))); y[i:i+len(s)]+=s*R.random()*.5
-    return norm(y)
-def crash():
-    d=.8;y=np.tanh(2.5*norm(band(nz(d),70,1400)*env(d,.001,10)))
-    for _ in range(16):
-        s=norm(band(nz(.09),300+R.random()*700,4200)*env(.09,.0008,45)); i=int(R.random()**1.4*(len(y)-len(s))); y[i:i+len(s)]+=s*R.random()*.8*(1-i/len(y))
-    return norm(y)
-G['glass']=glass; G['crash']=crash
-KEEP={'punch','heavy','boom','mega','thunder','rubble','thud','clang','crash','glass','ignite'}
-HIT=sorted(t for t,n,v in ev['ev'] if n in KEEP)
-# rayo y fuego suenan solo cuando acompanan a un impacto
-ev['ev']=[e for e in ev['ev'] if e[1] in KEEP or(e[1] in('zap','fire') and any(abs(e[0]-h)<.03 for h in HIT))]
-G={k:g for k,g in G.items() if k in KEEP|{'zap','fire'}}
-C={k:[fade(norm(g())) for _ in range(2 if k in('mega','thunder') else 6)] for k,g in G.items()}
-LV={'punch':.55,'heavy':.72,'whoosh':.22,'dash':.36,'zap':.24,'clang':.3,'fire':.34,'boom':.85,'rubble':.35,'hum':.3,'grav':.6,'riser':.35,'riser2':.3,'charge':.3,'step':.3,'draw':.35,'slash':.36,'ignite':.55,'thunder':.75,'mega':1.,'thud':.6,'crash':.5,'glass':.42}
-def add(b,t,x,v=1,p=0):
-    i=int(t*SR)
-    if i<0: x=x[-i:]; i=0
-    x=x[:max(0,N-i)]; b[i:i+len(x),0]+=x*v*np.cos((p+1)*np.pi/4)*1.2; b[i:i+len(x),1]+=x*v*np.sin((p+1)*np.pi/4)*1.2
-for t,n,v in ev['ev']:
-    add(fx,t,C[n][R.integers(len(C[n]))],v*LV[n],0 if n in('boom','mega','thunder','heavy') else R.uniform(-.35,.35))
-# reverb sencilla de los efectos
-ir=nz(1.5)*np.exp(-t_(1.5)*4.2); ir=norm(band(ir,200,5000)); L=1<<int(np.ceil(np.log2(N+len(ir))))
-for c in(0,1): w=np.fft.irfft(np.fft.rfft(fx[:,c],L)*np.fft.rfft(np.roll(ir,c*331),L),L)[:N]; fx[:,c]+=w*.022
-mix=np.tanh(fx*1.25); e=np.ones(N); n=int(.35*SR); T1=int(T*SR); e[T1-n:T1]=np.linspace(1,0,n); e[T1:]=0; mix*=e[:,None]; mix=mix[:T1]/np.abs(mix).max()*.88
-w=wave.open(sys.argv[2],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype('<i2').tobytes()); w.close(); print('audio',T,'s')
+# Efectos por capas con grabaciones CC0 (carpeta sonidos/), sincronizados con events.json. Sin musica ni reverberacion.
+import numpy as np, json, sys, wave, subprocess, os
+SR=44100; D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'sonidos'); ev=json.load(open(sys.argv[1])); T=ev['total']; N=int(T*SR); R=np.random.default_rng(11)
+FN={os.path.splitext(f)[0]:os.path.join(D,f) for f in os.listdir(D) if f.endswith(('.mp3','.flac'))}; _c={}
+def smp(n):
+    if n not in _c:
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',FN[n],'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'<f4').astype(float); _c[n]=x/np.abs(x).max()
+    return _c[n]
+def dip(x,f0=215,q=.75,db=-9):  # quita la resonancia 'hueca'
+    X=np.fft.rfft(x,len(x)+2048); f=np.maximum(np.fft.rfftfreq(len(x)+2048,1/SR),1); return np.fft.irfft(X*10**(db/20*np.exp(-(np.log2(f/f0)/q)**2)))[:len(x)]
+def eq(x,lo=0,hi=0):
+    X=np.fft.rfft(x,len(x)+2048); f=np.maximum(np.fft.rfftfreq(len(x)+2048,1/SR),1)
+    if lo:X=X/np.sqrt(1+(lo/f)**6)
+    if hi:X=X/np.sqrt(1+(f/hi)**6)
+    return np.fft.irfft(X)[:len(x)]
+# capa: muestra, ganancia, tono, filtros, corte (s) y caida; devuelve (senal, indice del pico)
+def L(names,g=1,p=1,lo=0,hi=0,cut=None,dec=None,pre=.025,var=.06):
+    n=names if isinstance(names,str) else names[R.integers(len(names))]; x=smp(n); p=p*(1+R.uniform(-var,var)); x=np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x)
+    if lo or hi:x=eq(x,lo,hi)
+    e=np.sqrt(np.convolve(x**2,np.ones(180)/180,'same')); pk=int(e.argmax())
+    if cut:
+        k=max(0,pk-int(pre*SR)); x=x[k:].copy(); pk-=k; q=min(pk,int(pre*SR))+1; x[:q]*=np.linspace(0,1,q)**.5
+        x=x[:pk+int(cut*SR)].copy(); m=min(len(x)-pk,int(cut*SR*.6)); x[len(x)-m:]*=np.linspace(1,0,m)**1.5
+    if dec: t=np.maximum(0,np.arange(len(x))-pk)/SR; x=x*np.exp(-t*dec)
+    return x/(np.abs(x).max()+1e-9)*g,pk
+def mixl(ls,drive=1.4):  # alinea las capas por su pico
+    P=max(p for _,p in ls); n=max(P-p+len(x) for x,p in ls); y=np.zeros(n)
+    for x,p in ls: y[P-p:P-p+len(x)]+=x
+    y=np.tanh(y*drive/ (np.abs(y).max()+1e-9)*1.2); return y/np.abs(y).max(),P
+S=lambda b,k:[f'{b}{i}' for i in k]
+PM=S('impactPunch_medium_00',range(5));PH=S('impactPunch_heavy_00',range(5));EX=['explosionCrunch_000','explosionCrunch_001','explosionCrunch_003'];SL=S('ground_slam-',range(1,6));ML=S('impactMetal_light_00',range(5));PO=S('porcelain-',range(1,6));GL=S('impactGlass_light_00',range(5))
+def grains(names,n,d,g,p0,p1,lo,cut=.09,sp=1.5):
+    y=np.zeros(int((d+.5)*SR))
+    for _ in range(n):
+        x,_p=L(names,1,R.uniform(p0,p1),lo=lo,cut=R.uniform(.4,1)*cut); i=int(R.random()**sp*d*SR); x=x[:len(y)-i]; y[i:i+len(x)]+=x*R.uniform(.25,1)*(1-.75*i/(d*SR))
+    return y/np.abs(y).max()*g,0
+def elec(d,g):
+    i=R.uniform(.2,4.2); x=smp('electric-1')[int(i*SR):int((i+d)*SR)]; x=x*np.exp(-np.linspace(0,3.2,len(x))); return eq(x/np.abs(x).max(),500)*g,0
+def loop(n,d,g,p,lo,hi,a=.12):
+    x,_=L(n,1,p,lo=lo,hi=hi); i=R.integers(0,max(1,len(x)-int(d*SR))); x=x[i:i+int(d*SR)].copy(); t=np.linspace(0,1,len(x)); x*=np.minimum(1,t/a)*(1-t)**1.3; return x/np.abs(x).max()*g,int(a*len(x))
+RK=['hammer-2','ground_slam-3','ground_slam-5','chop','twig_snap-1','twig_snap-2','ground_slam-2','ice-2']
+def hol(a,db=-10): x=dip(a[0],db=db); return x/np.abs(x).max()*np.abs(a[0]).max(),a[1]
+G={
+ 'punch':lambda:mixl([hol(L(PH,.34,1.15,lo=85,cut=.09)),hol(L(PM,.3,1.2,lo=95,cut=.09)),L('slap-1',1,R.uniform(.72,1.05),lo=350,cut=.085,dec=15),L('gunshot-3',.5,1.05,lo=350,cut=.07,dec=26),L(['ground_slam-5','ground_slam-2'],.6,1.1,lo=400,cut=.09),L(['cloth2','cloth4'],.16,1.2,lo=300,cut=.1)],1.8),
+ 'heavy':lambda:mixl([hol(L(PH,.5,1,lo=65,cut=.15),-6),L('slap-1',.85,.68,lo=300,cut=.12,dec=11),L('gunshot-3',.85,.8,lo=220,cut=.15,dec=12),L(['ground_slam-5','ground_slam-2','ground_slam-3'],.65,.85,lo=250,cut=.16)],2.1),
+ 'boom':lambda:mixl([L(EX,.9,.95,lo=45,cut=.95),L(SL,.6,.8,lo=150,cut=.25),L('gunshot-3',.55,.7,lo=300,cut=.2,dec=9),L(['car_crash-1','car_crash-2'],.3,.75,lo=500,cut=.5)],1.7),
+ 'mega':lambda:mixl([L('explosionCrunch_001',1,.62,lo=35),L('explosionCrunch_003',.7,.8,lo=60),L('lowFrequency_explosion_000',.45,.9,lo=45),L('gunshot-3',.6,.55,lo=250,cut=.35,dec=6),L('explosionCrunch_002',.4,.6,lo=300)],1.9),
+ 'thunder':lambda:mixl([L('gunshot-3',.7,.6,lo=300,cut=.3,dec=7),(lambda e:(e[0],0))(elec(.5,.65)),L('thunder-1',.7,1.05,lo=60,cut=2.3),L('explosionCrunch_002',.35,.8,lo=400)],1.6),
+ 'crash':lambda:mixl([L(SL,.8,.75,lo=130,cut=.3),L(['ice-2','ice-3','ice-4'],.55,.8,lo=300,cut=.4),L(['explosionCrunch_002','explosionCrunch_000'],.5,1.1,lo=180,cut=.4),grains(RK,10,.35,.45,.7,1.2,250)],1.5),
+ 'rubble':lambda:mixl([grains(RK,38,1.15,.9,.55,1.15,220),grains(['chop','twig_snap-1','twig_snap-2','porcelain-5'],22,1.3,.4,.8,1.5,700,.05,1.1)]),
+ 'glass':lambda:mixl([L(['porcelain-1','porcelain-5'],.8,1.1,cut=.3),grains(PO,16,.55,.8,1.2,1.9,1200,.22),grains(GL,26,.9,.5,1.3,2.3,1500,.16,1.3)]),
+ 'clang':lambda:mixl([L(ML,.8,.9,lo=300,cut=.4),L(['hammer-3','hammer-5'],.55,.85,lo=1200,cut=.22),L('clang-4',.4,.95,lo=2000),L('drawKnife1',.35,1.3,lo=2500,cut=.3),L('slap-1',.35,1,lo=500,cut=.05)]),
+ 'slash':lambda:mixl([L(['knifeSlice','knifeSlice2'],.75,R.uniform(.85,1.05),lo=900,cut=.17,pre=.1),L(['whoosh-fast-hard','whoosh-fast-medium'],.8,.95,lo=250),L('swish-hard',.35,.9)]),
+ 'draw':lambda:mixl([L('drawKnife1',.9,.8,lo=900),L('drawKnife2',.6,.95,lo=900),L('knifeSlice2',.35,.8,lo=2000,cut=.25,pre=.1)]),
+ 'whoosh':lambda:mixl([L(['whoosh-fast-medium','whoosh-fast-soft'],.8,1,lo=200),L(['cloth2','cloth4'],.25,1.3,lo=300,cut=.08)]),
+ 'dash':lambda:mixl([L(['whoosh-medium-hard','whoosh-medium-medium'],.9,1.05,lo=150),L('whoosh-fast-hard',.5,.8,lo=300)]),
+ 'zap':lambda:elec(R.uniform(.16,.3),1),
+ 'fire':lambda:mixl([loop('campfire-2',.5,.7,1.2,250,7000,.06),loop('thrusterFire_000',.45,.55,1.6,90,2500,.08),L('whoosh-fast-hard',.6,.7,lo=150)]),
+ 'ignite':lambda:mixl([L('matchstick-1',.6,.7,lo=200,cut=.6,pre=.05),L('whoosh-medium-hard',.9,.65,lo=90),loop('campfire-3',1.3,.6,1,200,7000,.12),loop('thrusterFire_000',1.0,.4,1.4,90,2000,.15)]),
+ 'step':lambda:L(S('footstep_concrete_00',range(5)),1,.95,lo=90),
+ 'thud':lambda:mixl([hol(L(PM,.35,.85,lo=60,cut=.1)),L(S('footstep_concrete_00',range(5)),.7,.8,lo=150),L(['ground_slam-5','ground_slam-2'],.8,.8,lo=300,cut=.12)],1.7),
+ 'orb':lambda:mixl([L('whoosh-slow-hard',.9,.7,lo=80),loop('thrusterFire_000',1.1,.5,.8,60,900,.3)])}
+C={k:[g() for _ in range(2 if k in('mega','thunder') else 7)] for k,g in G.items()}
+LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.26,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5}
+out=np.zeros((N,2)); last={}
+for t,n,v in sorted(ev['ev']):
+    if n not in C: continue
+    j=(last.get(n,-1)+1+R.integers(2))%len(C[n]); last[n]=j; x,p=C[n][j]; i=int(t*SR)-p  # el pico cae justo en el fotograma
+    if i<0:x=x[-i:];i=0
+    x=x[:max(0,N-i)]; a=0 if n in('boom','mega','thunder','heavy') else R.uniform(-.25,.25); out[i:i+len(x),0]+=x*v*LV[n]*(1-max(0,a)); out[i:i+len(x),1]+=x*v*LV[n]*(1+min(0,a))
+# limitador suave: baja el volumen en los picos en vez de aplastarlos
+out*=1.25; e=np.abs(out).max(1); k=220; pad=np.pad(e,(k,k)); m=np.lib.stride_tricks.sliding_window_view(pad[:len(pad)//k*k].reshape(-1,k).max(1),3).max(1); m=np.repeat(m,k); m=np.pad(m,(0,max(0,N-len(m))),'edge')[:N]; g=np.minimum(1,.9/np.maximum(m,1e-6)); g=np.convolve(np.pad(g,(k//2,k-1-k//2),'edge'),np.ones(k)/k,'valid'); out=np.clip(out*g[:,None],-.94,.94)
+n=int(.3*SR); out[-n:]*=np.linspace(1,0,n)[:,None]
+w=wave.open(sys.argv[2],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype('<i2').tobytes()); w.close(); print('audio',round(T,2),'s')
+if len(sys.argv)>3:
+    B=[(20,120),(120,300),(300,1000),(1000,3000),(3000,7000),(7000,18000)]
+    for k in C:
+        r=[]
+        for x,p in C[k]:
+            X=np.abs(np.fft.rfft(x))**2;q=np.fft.rfftfreq(len(x),1/SR);b=np.array([X[(q>=a)&(q<c)].sum() for a,c in B]);h=220;e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1));m_=e.argmax();d=np.where(e[m_:]<e[m_]*.316)[0];r.append(np.r_[b/b.sum()*100,(d[0] if len(d) else 0)*5])
+        print(f'{k:8s}',np.median(r,0).round().astype(int))
