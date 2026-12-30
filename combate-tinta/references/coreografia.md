@@ -55,6 +55,7 @@ Funciones del fotograma, de 0 a 1 o un poco mas:
 
 - `F.ice=f=>...` punios de hielo; `F.el=f=>...` electricidad; `F.fire=f=>...` pierna en llamas.
 - `F.sword=1; F.swOn=f=>...` espada: los tajos y silbidos salen solos.
+- `F.traje='zero'|'alakram'` vestuario ninja completo; para otro personaje aniade su paleta a `TRAJES` en `traje.js`. Sin `traje` queda el monigote liso.
 - `F.cig=f=>...` cigarro (Rojo). `F.scarf=hex('#2b1c2c')` bufanda.
 - `F.face=f=>'calm'|'smirk'|'frown'|'grit'|'shout'|'pain'|'pant'` boca de base; los gritos la abren solos.
 

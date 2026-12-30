@@ -1,7 +1,7 @@
 'use strict';
 // Ordenes de coreografia reutilizables. const C=Coreo(S); S.ch[0] va a la izquierda del marcador, S.ch[1] a la derecha.
 // luchador nuevo. voz: 'azul' o 'rojo' (grabaciones incluidas) o un nombre definido en voces.json
-function luchador(rotulo,color,brillo,o={}){const F=new Fighter({name:rotulo.toLowerCase().replace(/\W/g,'_'),col:hex(color),acc:hex(brillo),seed:o.semilla||rotulo.length});F.label=rotulo;F.voice=o.voz||'azul';if(o.bufanda)F.scarf=hex(o.bufanda);F.color=o.golpe||'cy';return F}
+function luchador(rotulo,color,brillo,o={}){const F=new Fighter({name:rotulo.toLowerCase().replace(/\W/g,'_'),col:hex(color),acc:hex(brillo),seed:o.semilla||rotulo.length});F.label=rotulo;F.voice=o.voz||'azul';if(o.bufanda)F.scarf=hex(o.bufanda);F.color=o.golpe||'cy';if(o.traje)F.traje=o.traje;return F}
 function Coreo(S){
 for(const F of S.ch){F.hid=F.hid||[];F.cuts=F.cuts||[];F.mouths=F.mouths||[]}
 S.sm=12;S.auto=1;S.gore=1; // camara de plano secuencia, sonido automatico de rayos/fuego, sangre y voces

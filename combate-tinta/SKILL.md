@@ -45,7 +45,9 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 - **Camara lenta con objetos flotando** y contorno brillante. Un momento gris y en silencio por video tiene fuerza; varios lo gastan.
 - **Decorados propios.** Nada de edificios amarillos: el usuario no quiere que parezca copiado de otro canal. Si dan un video de referencia, toma ritmo y tecnica, no sus personajes ni sus fondos.
 
-## Serie Azul contra Rojo
+## Serie Zero Asoluto contra Alakram
+
+Son los nombres que el usuario dio a Azul y Rojo (escritos asi, sin corregir): **Zero Asoluto**, ninja azul de hielo y rayo; **Alakram**, ninja oro y negro con brazos y bufanda rojos, fuego y cadena. En el codigo siguen siendo `B`/`azul` y `R`/`rojo`. El traje se activa con `F.traje='zero'` o `'alakram'` (`traje.js`). Los disenios se inspiran en ninjas clasicos de juegos de lucha que envio el usuario, pero con emblemas y mascaras propios: no los acerques mas a los originales ni uses sus nombres.
 
 Cada round es un video aparte, de 80 s, al mejor de tres. Rojo gano el Round 1. En el Round 2 arranca con esa victoria encendida: en `makeHud`, `wins:[[...],[-1]]` (primero Azul, luego Rojo). Si gana Azul hay empate y el Round 3 decide. Pregunta quien gana el Round 2; no lo decidas tu.
 

@@ -1,9 +1,9 @@
 'use strict';
 // __TITULO__. Plantilla: funciona tal cual; cambia la historia y conserva el orden de los bloques.
-const DUR=__DUR__,ROUND='__ROUND__',GANA='AZUL'; // segundos exactos, rotulo y ganador
+const DUR=__DUR__,ROUND='__ROUND__',GANA='ZERO ASOLUTO'; // segundos exactos, rotulo y ganador
 function pelea(){
 // otros personajes: luchador('VERDE','#2f9a4c','#9dffb0',{voz:'azul',bufanda:'#1c2b1e',golpe:'cy'})
-const B=mkB(),R=mkR(2);B.label='AZUL';R.label='ROJO';B.color='cy';R.color='fi';B.sword=1;B.swOn=()=>false;
+const B=mkB(),R=mkR(2);B.label='ZERO ASOLUTO';R.label='ALAKRAM';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');B.color='cy';R.color='fi';B.sword=1;B.swOn=()=>false;
 const S=Scene(0,[B,R],f=>({kind:'city',mix:1,world:()=>'forest'})); // mundos: 'forest','desert','snow' o null = ciudad gris
 const C=Coreo(S),{mv,hold,atk,tp,shield,chain,float,xray,pant,cam}=C;
 /* ----- poderes y gestos por fotograma ----- */
@@ -31,7 +31,7 @@ cam(0,{on:'mid',d:4.2,yaw:30,p:-3,dy:.35,roll:4});cam(14,{on:'mid',d:3.6,yaw:4,p
 /* ----- tiempo, vida y marcador ----- */
 C.time(DUR,[[6,11,8,{y:18}],[99,106,5,{y:14}],[259.4,259.8,162,1],[312.5,317,7,{y:-14}],[318,319.4,18,{g:1}],[350,430,1]]);
 C.life(.72,1); // danio total de [izquierda, derecha]; 1 = pierde
-const KO=328;S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:32,t:ROUND,size:160},{o:38,d:24,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:KO+34,d:50,t:ROUND,size:92,y:392},{f:KO+37,d:46,t:GANA+' GANA',size:132,c:GANA===B.label?'#6fb0f0':'#f0606c',y:520}]});
+const KO=328;S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:32,t:ROUND,size:160},{o:38,d:24,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:KO+34,d:50,t:ROUND,size:92,y:392},{f:KO+37,d:46,t:GANA+' GANA',size:GANA.length>9?96:120,c:GANA===B.label?'#6fb0f0':'#f0606c',y:520}]});
 S.outs=[[5,'__VOZ__',1],[39,'an_fight',1]];S.snd(KO+1,'an_ko',1);
 S.done();S.len=S.total;return S}
 build([pelea()]);
