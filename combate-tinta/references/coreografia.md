@@ -31,7 +31,7 @@ Orden del archivo: personajes → `Scene` y `Coreo` → poderes y gestos → pel
 | `shield(f,fRompe,F)` | escudo de hielo que estalla; haz coincidir `fRompe` con un `atk` y reaccion `block` |
 | `arc(F,f0,f1,cx,cy,cz,radio,a0,a1)` | balancea a F en arco, por ejemplo colgado de la cadena |
 | `float(f,fCae,[x,y,z],{n,h,s})` | escombros que flotan; ponlo donde haya camara lenta |
-| `xray(f,A,V,{skull,fw})` | rayos X; exige `[f,f+.4,60,1]` en `C.time`, y `f` unos 3 fotogramas despues del golpe. Encuadra a la victima (`on:` su indice) o el craneo se sale |
+| `xray(f,A,V,{kind,sub})` | rotura en primer plano. `kind`: `craneo`, `costillas`, `columna`, `pierna`. Exige `[f,f+.4,162,1]` en `C.time` (2,7 s) y `f` de 1 a 3 fotogramas despues del golpe |
 | `pant(f,F)` | jadeo con la boca abierta |
 | `breakTo(f,g,'city','forest')` | rompe el escenario en `f` y pasa al nuevo en `g`; devuelve la funcion para `world` |
 | `life(izq,der)` | danio total de cada uno; 1 = K.O., el ganador suele perder .7 a .9 |
@@ -72,6 +72,10 @@ Funciones del fotograma, de 0 a 1 o un poco mas:
 Para los que no aparecen en `plantilla.js`, copia una llamada real: `grep -o "S.f('spear'.*" duelo.js`. Sus parametros estan en `engine.js`.
 
 `S.slam(f,p,{s,col,rc,dc})` golpe contra el suelo; `S.impact(f,n,F,articulacion,{c,s,inv})` fotograma de impacto en blanco y negro (2 a 5 por video); `S.shake(f,fuerza)`; `S.snd(f,nombre,volumen)`.
+
+## Roturas de hueso (`hueso.js`)
+
+Al usuario le importa que se vea bien la parte que se quiebra. La camara entra en el cuerpo, el hueso llena la pantalla y se ve entero un instante; cruje a 0.30 del tramo y se rompe del todo a 0.56, con astillas, polvo y trozos flotando en camara lenta. Pon 2 a 4 por video de 80 s, cada una con un hueso distinto, y solo tras golpes muy fuertes. El estilo es de radiografia: fondo negro azulado, hueso translucido con borde luminoso, grano de placa y sin sangre; el usuario pidio colores oscuros, no hueso color crema. El lado del golpe se calcula solo; `sub` negativo hace que el brazo venga desde arriba.
 
 ## Camara
 

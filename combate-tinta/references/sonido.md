@@ -20,7 +20,7 @@ FILM=round2 node render.mjs events ev.json && python3 audio.py ev.json a.wav
 
 ## Huesos rotos (`bone`)
 
-Medido en los videos de referencia del usuario: por debajo de 150 Hz el golpe aguanta unos 300 ms; a la vez suena un chasquido seco (600-1500 Hz) y le siguen 5 a 7 crujidos irregulares cada 20-55 ms, cada vez mas flojos. Lo que pasa de 4 kHz queda 10-15 dB por debajo. La version anterior llevaba porcelana y chapoteo, sonaba aguda y no gusto. Se construye en `hueso()` de `audio.py`.
+Medido en 30 roturas del video de referencia del usuario: el primer chasquido es seco y brillante en todas las bandas; el grave (<150 Hz) aguanta unos 200 ms y despues cae; siguen de 9 a 14 crujidos irregulares hasta 0.65 s, cada vez mas flojos. Sin porcelana, chapoteo ni voces encima. Se construye en `hueso()` de `audio.py` y suena dos veces por rotura, en cada crujido de la imagen.
 
 ## Voces nuevas
 

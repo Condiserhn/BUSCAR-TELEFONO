@@ -37,7 +37,7 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 - **Arranque inmediato:** en el primer segundo ya hay un golpe en marcha, en camara lenta. Los rotulos van encima, sin intro.
 - **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narrador y sin ambiente. Las voces van sin efectos.
 - **Final sin jadeos.** Los jadeos sueltos en el desenlace le sonaron a gemidos. En el ultimo duelo y despues del K.O. deja solo gritos de golpe, el grito del K.O. y el locutor. En el resto, pocos y nunca varios seguidos.
-- **Huesos rotos con peso:** grave que aguanta y crujidos secos, sin brillo ni chapoteo (ver `references/sonido.md`).
+- **Huesos rotos con peso:** chasquido seco, grave que aguanta y cola de crujidos; en imagen, primerisimo plano tipo radiografia oscura, con particulas y camara lenta (ver `references/sonido.md`).
 - **Sangre solo en el instante del golpe.** Desaparece enseguida y nunca queda en cuerpos ni suelo, para reducir el riesgo de que TikTok retire el video.
 - **Un solo cambio de escenario como mucho,** y que lo cause la pelea (romper un techo o una pared).
 - **Contraste de personalidades:** Azul ataca con rayo, hielo y espada; Rojo es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.

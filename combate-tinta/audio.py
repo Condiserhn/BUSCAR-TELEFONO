@@ -38,20 +38,20 @@ def elec(d,g):
     i=R.uniform(.2,4.2); x=smp('electric-1')[int(i*SR):int((i+d)*SR)]; x=x*np.exp(-np.linspace(0,3.2,len(x))); return eq(x/np.abs(x).max(),500)*g,0
 def loop(n,d,g,p,lo,hi,a=.12):
     x,_=L(n,1,p,lo=lo,hi=hi); i=R.integers(0,max(1,len(x)-int(d*SR))); x=x[i:i+int(d*SR)].copy(); t=np.linspace(0,1,len(x)); x*=np.minimum(1,t/a)*(1-t)**1.3; return x/np.abs(x).max()*g,int(a*len(x))
-# hueso roto, medido en las referencias: peso grave que aguanta ~0.3 s, chasquido seco principal y 5-7 crujidos irregulares que bajan; agudos 10-15 dB por debajo
+# hueso roto, medido en 30 roturas de la referencia: primer chasquido seco y brillante, grave que aguanta 0.2 s y cola de 9-14 crujidos hasta 0.65 s
 def hueso():
-    CR=['twig_snap-1','twig_snap-2']+S('wood_chop-',range(1,6)); CF=S('chop_food-',range(1,8)); n=int(.75*SR); y=np.zeros(n); P=int(.05*SR)
+    TW=['twig_snap-1','twig_snap-2']; CR=TW+S('wood_chop-',range(1,6)); CF=S('chop_food-',range(1,8)); n=int(1.15*SR); y=np.zeros(n); P=int(.05*SR)
     def put(l,t,g):
         x,p=l; i=P+int(t*SR)-p
         if i<0: x=x[-i:]; i=0
         x=x[:n-i]; y[i:i+len(x)]+=x*g
-    put(L(['explosionCrunch_000','explosionCrunch_001'],1,.6,hi=150,lo=38,cut=.42),0,.95); put(L(SL,1,.62,lo=50,hi=420,cut=.2),0,.55)
-    put(L(['twig_snap-1','twig_snap-2'],1,.72,lo=250,hi=3600,cut=.07,pre=.004),0,.8); put(L(S('wood_chop-',range(1,6)),1,.8,lo=350,hi=3000,cut=.07,pre=.004),.006,.6)
-    t=.045
-    for k in range(int(R.integers(5,8))):
-        put(L(CR if k%2 else CF,1,R.uniform(.62,.9),lo=300,hi=3200,cut=.045,pre=.004),t,R.uniform(.38,.62)*(1-.09*k)); t+=R.uniform(.022,.055)
-    put(L(['twig_snap-1','twig_snap-2'],1,.6,lo=250,hi=2800,cut=.08,pre=.004),t+.03,.5)
-    y=np.tanh(y*1.5); return y/np.abs(y).max(),P
+    put(L(['explosionCrunch_000','explosionCrunch_001'],1,.62,hi=140,lo=36,cut=.62),0,.8); put(L(SL,1,.7,lo=60,hi=600,cut=.16),0,.5)
+    put(L(TW,1,.95,lo=250,cut=.06,pre=.003),0,1.1); put(L('slap-1',1,.9,lo=900,cut=.03,dec=60,pre=.003),0,.6); put(L(S('wood_chop-',range(1,6)),1,1,lo=400,cut=.06,pre=.003),.004,.7)
+    t=.04
+    while t<.66:
+        put(L(CR if R.random()<.55 else CF,1,R.uniform(.75,1.25),lo=350,cut=R.uniform(.025,.05),pre=.003),t,R.uniform(.2,.6)*(1-.55*t/.66)); t+=R.choice([.018,.025,.035,.05,.075,.095])
+    put(L(TW,1,.8,lo=300,cut=.07,pre=.003),R.uniform(.19,.28),.7)
+    y=np.tanh(y*1.4); return y/np.abs(y).max(),P
 RK=['hammer-2','ground_slam-3','ground_slam-5','chop','twig_snap-1','twig_snap-2','ground_slam-2','ice-2']
 def hol(a,db=-10): x=dip(a[0],db=db); return x/np.abs(x).max()*np.abs(a[0]).max(),a[1]
 G={
