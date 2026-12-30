@@ -1,6 +1,6 @@
 ---
 name: combate-tinta
-description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, mitologia, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
+description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
 ---
 
 # Combate de tinta
@@ -19,7 +19,7 @@ Motor propio que dibuja peleas de monigotes 1080x1920 a 24 fps y les pone sonido
    ```
    Crea `round2.js` (una pelea completa de ejemplo que ya funciona, con dos escenarios) y `round2.html`, y copia el motor. Conserva los cortos que ya hubiera. La plantilla tiene unos 26 s de historia: para 80 s escribe mas pelea, no la estires.
 3. **Personajes y escenarios.** Si hacen falta nuevos, lee `references/personajes-y-mundos.md` y miralos en una hoja de prueba antes de coreografiar.
-4. **Escribe la pelea.** Lee `references/coreografia.md`. Ejemplos terminados de 80 s: `duelo.js` (Zero contra Alacran) y `ares.js` (Ares contra Atenea; el mejor ejemplo de `C`, con ayudas `seq` y `egida`).
+4. **Escribe la pelea.** Lee `references/coreografia.md`. Ejemplos terminados de 80 s: `duelo.js` (Zero contra Alacran), `kitanna.js` (Kitanna contra la bestia Montaru, con cola, laser y abanicos lanzados) y `ares.js` (Ares contra Atenea; el mejor ejemplo de `C`, con ayudas `seq` y `egida`).
 5. **Mira antes de renderizar:**
    ```sh
    export FILM=round2
@@ -58,6 +58,10 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 
 ## Ares contra Atenea
 
 `ares.js` + `ares.html`: batalla de 80 s en la llanura de Troya (mundo `troya`), basada en el canto XXI de la Iliada. Personajes en `dioses.js` (`F.vest=ARES|ATENEA`), con cresta, capa, pelo, vestido, lanza, espada y escudo. `B.esc` levanta la egida, que nunca se rompe; `FX.piedra` es la roca, `FX.lanza` una lanza suelta y `FX.egida` el destello del escudo. En esta serie no hay locutor: solo gritos, de mujer para ella y de hombre para el. Voces en `voces.json`. Atenea lleva coraza y vestido largo; mantenla como guerrera, sin sexualizarla.
+
+## Kitanna contra Montaru
+
+`kitanna.js` + `kitanna.html`: 80 s. Piramides de noche (`egipto`) y, cuando la bestia la estrella y hunde el suelo, tumba con sarcofagos y momias (`tumba`). Personajes en `bestias.js` (`F.vest=KITANNA|MONTARU`). El usuario pidio ella azul con abanicos de cuchillas, el naranja con cola y laser rojo por los ojos, y fondos de terror. Los nombres se escriben asi. Gana Kitanna (propuesta de Claude; el usuario no eligio). Las imagenes de referencia eran de personajes conocidos: se conservan mascara, emblemas y armadura propios, y ella va cubierta. Sin locutor.
 
 ## Que leer
 

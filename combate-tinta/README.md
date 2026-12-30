@@ -3,7 +3,7 @@
 Corto vertical (1080x1920, 24 fps) de peleas de monigotes, animado por código. Sin voz.
 
 - `engine.js`: esqueleto, cámara, estelas, rayos, fuego, fotogramas de impacto y escenarios.
-- `coreo.js`: órdenes de coreografía. `duelo.js` y `ares.js`: peleas terminadas. `plantilla.js`: punto de partida.
+- `coreo.js`: órdenes de coreografía. `duelo.js`, `ares.js` y `kitanna.js`: peleas terminadas. `plantilla.js`: punto de partida.
 - `traje.js`, `dioses.js`, `hueso.js`: vestuario, dioses y roturas en rayos X.
 - `bg.js`: escenarios pintados (texturas a brocha y tinta sobre WebGL).
 - `audio.py`: efectos por capas, sin música (requiere numpy).
@@ -59,4 +59,4 @@ Hielo (`hielo-*.mp3`): recortes de grabaciones CC0 de Freesound halladas con Ope
 
 Vidrio fino (`vidrio-*.mp3`), CC0 de Freesound: Glass Shatter 2-7 de [Greg_Surr](https://freesound.org/people/Greg_Surr/) (554563, 554564, 554566, 554568, 554569, 554570), [Breaking-Glass](https://freesound.org/people/wjl/sounds/267889) (wjl) y [Glass Shatter 2](https://freesound.org/people/lurpsis/sounds/444135) (lurpsis).
 
-`grito-mujer.mp3`: `scream-1` del paquete `game-sound-effects` (CC0). `voz-atenea.mp3` y `voz-ares.mp3` son transformaciones de tono y timbre de `voz-azul.mp3` y `voz-rojo.mp3` (ElevenLabs).
+`voz-bestia.mp3`: `voz-rojo.mp3` mas grave. `grito-mujer.mp3`: `scream-1` del paquete `game-sound-effects` (CC0). `voz-atenea.mp3` y `voz-ares.mp3` son transformaciones de tono y timbre de `voz-azul.mp3` y `voz-rojo.mp3` (ElevenLabs).

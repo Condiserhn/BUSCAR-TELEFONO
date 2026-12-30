@@ -89,7 +89,7 @@ Es una sola toma: cada clave es un punto de paso. Pon una cada 20 a 40 fotograma
 `Scene(0,[B,R],f=>({kind:'city',mix,world:()=>'forest'}))`: `world` devuelve `'forest'`, `'desert'`, `'snow'`, `'troya'` o `null` (ciudad gris; `mix` 0 dia, 1 noche). Toda pelea lleva dos, con un unico cambio:
 
 ```js
-let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:()=>W(f)}));
+let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:(q=f)=>W(q)}));  // el parametro q es necesario: separa los efectos de cada mundo
 W=C.breakTo(500,509,null,'forest');
 ```
 

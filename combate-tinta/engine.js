@@ -108,7 +108,7 @@ class Fighter{
     const cr=Math.cos(s.rot*D2R),sr=Math.sin(s.rot*D2R);let mn=9;
     for(const n in J){const p=J[n],u=p[0]*cr+p[1]*sr,v=-p[0]*sr+p[1]*cr;p[0]=u;p[1]=v;if(n!='tip'&&n!='butt')mn=Math.min(mn,v-(n=='head'?L.head:L.w/2))}
     const ch=Math.cos(s.h*D2R),sn=Math.sin(s.h*D2R),O={};
-    for(const n in J){const p=J[n];O[n]=[s.x+p[0]*ch-p[2]*sn,p[1]-mn+s.y,s.z+p[0]*sn+p[2]*ch]}
+    const K=this.tam||1;for(const n in J){const p=J[n];O[n]=[s.x+(p[0]*ch-p[2]*sn)*K,(p[1]-mn)*K+s.y,s.z+(p[0]*sn+p[2]*ch)*K]}
     if(c.size>4000)c.clear();c.set(kk,O);return O}
 }
 /* ---------- CAMARA ---------- */
@@ -119,7 +119,7 @@ function pchip(K,i,get,f){const a=K[i],b=K[i+1];if(!b||b.cut)return get(a);const
 function camAt(S,f,shake=true){const K=S.cam;let i=0;while(i<K.length-1&&K[i+1].f<=f)i++;
   const side=ff=>{if(S.jumps)for(const J of S.jumps)if((f>=J)!==(ff>=J))return f>=J?J:J-.02;return ff};
   const tg=k=>{const w=k.sm??S.sm??3,o=[0,0,0],M=S.sm?Math.max(2,Math.round(w/2)):2;let n=0;for(let j=-M;j<=M;j++){let p;const ff=side(S.sm?f+j:f+j*w/2),wt=S.sm?1+Math.cos(j/(M+1)*Math.PI):1;
-    if(Array.isArray(k.on))p=k.on;else if(k.on=='mid'){const a=S.ch[0].joints(ff).mid,b=S.ch[1].joints(ff).mid;p=a.map((v,q)=>(v+b[q])/2)}else p=S.ch[k.on].joints(ff).mid;
+    if(Array.isArray(k.on))p=k.on;else if(k.on=='mid'){const mm=F=>{const m=F.joints(ff).mid;if(!F.tras)return m;const h=F.state(ff).h*D2R;return[m[0]-Math.cos(h)*F.tras,m[1],m[2]-Math.sin(h)*F.tras]},a=mm(S.ch[0]),b=mm(S.ch[1]);p=a.map((v,q)=>(v+b[q])/2)}else p=S.ch[k.on].joints(ff).mid;
     p.forEach((v,q)=>o[q]+=v*wt);n+=wt}return[o[0]/n+(k.dx||0),o[1]/n+(k.dy||0),o[2]/n]};
   const a=K[i],b=K[i+1],G=n=>pchip(K,i,k=>k[n]||0,f);let T=tg(a);
   if(b&&!b.cut){const p=ss(a.f,b.f,f),U=tg(b);T=T.map((v,q)=>lerp(v,U[q],p))}
@@ -127,7 +127,7 @@ function camAt(S,f,shake=true){const K=S.cam;let i=0;while(i<K.length-1&&K[i+1].
   yaw+=S.bump||0;let sx=0,sy=0;if(shake)for(const e of S.shk){const u=f-e.f;if(u>=0&&u<20){const A=e.a*Math.exp(-u*.24);sx+=A*(h1(Math.floor(f)*3.1+e.f)*2-1);sy+=A*(h1(Math.floor(f)*7.7+e.f)*2-1);roll+=A*.035*(h1(Math.floor(f)*1.7)*2-1);d*=1-.0011*A*Math.exp(-u*.35)}}
   // encuadre automatico: ambos luchadores siempre dentro
   const fw=k=>k.on=='mid'?(k.fit??1):0,w=b&&!b.cut?lerp(fw(a),fw(b),ss(a.f,b.f,f)):fw(a);
-  if(w>0){let sep=0,dz=0,vy=0;const M=S.sm?9:2,st=S.sm?1:1.5,sw=S.sm?2*(M+1):5;for(let j=-M;j<=M;j++){const wt=(S.sm?1+Math.cos(j/(M+1)*Math.PI):1)/sw,A=S.ch[0].joints(side(f+j*st)).mid,B=S.ch[1].joints(side(f+j*st)).mid,c=Math.cos(yaw*D2R),q=Math.sin(yaw*D2R);sep+=Math.abs((A[0]-B[0])*c-(A[2]-B[2])*q)*wt;dz+=Math.abs((A[0]-B[0])*q+(A[2]-B[2])*c)*wt;vy+=Math.abs(A[1]-B[1])*wt}
+  if(w>0){let sep=0,dz=0,vy=0;const M=S.sm?9:2,st=S.sm?1:1.5,sw=S.sm?2*(M+1):5;for(let j=-M;j<=M;j++){const wt=(S.sm?1+Math.cos(j/(M+1)*Math.PI):1)/sw,A=S.ch[0].joints(side(f+j*st)).mid,B=S.ch[1].joints(side(f+j*st)).mid,c=Math.cos(yaw*D2R),q=Math.sin(yaw*D2R);sep+=Math.abs((A[0]-B[0])*c-(A[2]-B[2])*q)*wt;dz+=Math.abs((A[0]-B[0])*q+(A[2]-B[2])*c)*wt;vy+=Math.abs(A[1]-B[1])*wt}for(const F of S.ch)if(F.tras)sep+=F.tras*(F.margen??1.5);
     const need=Math.max((sep+(S.sm?2.3:2.4))*1450*lens/W+dz*.5,(vy+2.6)*1450*lens/H*1.25+dz*.3);if(need>d)d=lerp(d,need,w);if(S.sm)d=Math.min(d,9.8)}if(S.hp>0)d*=1-.55*ss(0,.1,S.hp)*(1-ss(.94,1,S.hp));
   const y=yaw*D2R,p=pi*D2R;let pos=[T[0]-d*Math.sin(y)*Math.cos(p),T[1]+d*Math.sin(p),T[2]-d*Math.cos(y)*Math.cos(p)];if(pos[1]<.18)pos[1]=.18;
   let F=[T[0]-pos[0],T[1]-pos[1],T[2]-pos[2]];const l=Math.hypot(...F);F=F.map(v=>v/l);const R=[Math.cos(y),0,-Math.sin(y)];
@@ -143,18 +143,18 @@ function line3(ps,col,w,al=1){g.strokeStyle=rgb(col,al);g.lineCap=g.lineJoin='ro
 
 /* ---------- FIGURA ---------- */
 function drawFig(F,f,o={}){if(F.vest&&toC(F.joints(f).mid)[2]<1.3)return; // pegado a la camara: no se dibuja
-  const J=F.joints(f),col=o.col||F.col,al=o.al??1;const pts={};for(const n in J){const q=pr(J[n]);if(!q)return;pts[n]=q}
+  const J=F.joints(f),col=o.col||F.col,al=o.al??1;const pts={};for(const n in J){const q=pr(J[n]);if(!q)return;if(F.tam)q[2]*=F.tam;pts[n]=q}
   g.save();g.globalAlpha=al;g.lineCap=g.lineJoin='round';const W0=L.w*(o.fat||1)+2*(o.pad||0);
-  const limb=(ns,w,st)=>{const s=ns.reduce((a,n)=>a+pts[n][2],0)/ns.length;g.strokeStyle=st||rgb(col);g.lineWidth=w*s;g.beginPath();ns.forEach((n,i)=>i?g.lineTo(pts[n][0],pts[n][1]):g.moveTo(pts[n][0],pts[n][1]));g.stroke()};
+  const limb=(ns,w,st)=>{if(F.vest&&F.vest.sinBase)return;const s=ns.reduce((a,n)=>a+pts[n][2],0)/ns.length;g.strokeStyle=st||rgb(col);g.lineWidth=w*s;g.beginPath();ns.forEach((n,i)=>i?g.lineTo(pts[n][0],pts[n][1]):g.moveTo(pts[n][0],pts[n][1]));g.stroke()};
   const fire=o.flat?0:(F.fire?F.fire(f):0);
-  const leg=(n)=>{if(n=='A'&&fire>.01){const a=pts.hpA,b=pts.footA,gr=g.createLinearGradient(a[0],a[1],b[0]+.01,b[1]);const k=1-fire*.85;gr.addColorStop(0,rgb(col));gr.addColorStop(clamp(k*.55),rgb(col));gr.addColorStop(clamp(k*.55+.2),'#f0561c');gr.addColorStop(clamp(k*.55+.36),'#ff8a1e');gr.addColorStop(1,'#ffe75a');limb(['hpA','knA','anA','footA'],W0,gr)}
+  const nada=F.vest&&F.vest.sinBase;const leg=(n)=>{if(nada)return;if(n=='A'&&fire>.01){const a=pts.hpA,b=pts.footA,gr=g.createLinearGradient(a[0],a[1],b[0]+.01,b[1]);const k=1-fire*.85;gr.addColorStop(0,rgb(col));gr.addColorStop(clamp(k*.55),rgb(col));gr.addColorStop(clamp(k*.55+.2),'#f0561c');gr.addColorStop(clamp(k*.55+.36),'#ff8a1e');gr.addColorStop(1,'#ffe75a');limb(['hpA','knA','anA','footA'],W0,gr)}
     else limb(['hp'+n,'kn'+n,'an'+n,'foot'+n],W0)};
   const VT=F.vest||(typeof TR!='undefined'?TR:null),tr=(F.traje||F.vest)&&!o.flat&&!o.gh&&!o.col&&!!VT;const aF=toC(J.knA)[2]<toC(J.knB)[2],ns=aF?['B','A']:['A','B'];
   const sword=()=>{if(!F.armed(f))return;if(F.vest&&F.vest.arma){F.vest.arma(F,f,J,pts,o.flat||o.gh?{col:rgb(col),pad:o.pad||0}:null);return}const a=pts.handA,b=pts.tip,c=pts.butt,s=a[2];if(o.flat){g.strokeStyle=rgb(col);g.lineWidth=.045*s;g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(b[0],b[1]);g.stroke();return}
     const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,bw=.034*s,cv=.05*s;g.fillStyle='#fdfcf8';g.strokeStyle='#6d7276';g.lineWidth=.012*s;g.beginPath();g.moveTo(a[0]+nx*bw,a[1]+ny*bw);g.quadraticCurveTo((a[0]+b[0])/2+nx*(bw+cv),(a[1]+b[1])/2+ny*(bw+cv),b[0],b[1]);g.quadraticCurveTo((a[0]+b[0])/2+nx*(cv-bw),(a[1]+b[1])/2+ny*(cv-bw),a[0]-nx*bw,a[1]-ny*bw);g.closePath();g.fill();g.stroke();
     g.strokeStyle='#3c4247';g.lineWidth=.06*s;g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(a[0],a[1]);g.stroke();g.lineWidth=.035*s;g.beginPath();g.moveTo(a[0]+nx*.09*s,a[1]+ny*.09*s);g.lineTo(a[0]-nx*.09*s,a[1]-ny*.09*s);g.stroke()};
   if(tr)VT.faldon(F,f,J,pts,0);limb(['sh'+ns[0],'el'+ns[0],'hand'+ns[0]],W0*.92);if(tr)VT.brazo(F,f,J,pts,ns[0]);leg(ns[0]);if(tr)VT.pierna(F,f,J,pts,ns[0],ns[0]=='A'?fire:0);if(ns[0]=='A')sword();
-  g.strokeStyle=rgb(col);g.lineWidth=W0*1.12*pts.mid[2];g.beginPath();g.moveTo(pts.hip[0],pts.hip[1]);g.quadraticCurveTo(pts.mid[0]*2-(pts.hip[0]+pts.neck[0])/2,pts.mid[1]*2-(pts.hip[1]+pts.neck[1])/2,pts.neck[0],pts.neck[1]);g.lineTo(pts.head[0],pts.head[1]);g.stroke();
+  if(!nada){g.strokeStyle=rgb(col);g.lineWidth=W0*1.12*pts.mid[2];g.beginPath();g.moveTo(pts.hip[0],pts.hip[1]);g.quadraticCurveTo(pts.mid[0]*2-(pts.hip[0]+pts.neck[0])/2,pts.mid[1]*2-(pts.hip[1]+pts.neck[1])/2,pts.neck[0],pts.neck[1]);g.lineTo(pts.head[0],pts.head[1]);g.stroke()}
   limb(['shA','shB'],W0);if(tr){VT.torso(F,f,J,pts);if(VT.de_frente(F,f,J))VT.hombrera(F,pts,ns[0])}else if((F.traje||F.vest)&&o.flat&&!o.gh&&VT)VT.silueta(F,f,J,pts,rgb(col),o.pad||0);
   if(F.scarf)scarf(F,f,o.flat?col:F.scarf,pts);
   g.fillStyle=rgb(col);g.beginPath();g.arc(pts.head[0],pts.head[1],(L.head+(o.pad||0))*pts.head[2],0,7);g.fill();if(tr)VT.cabeza(F,f,J,pts);if(F.mouths&&!(F.vest&&F.vest.sinBoca)&&!o.flat&&!o.gh&&!o.col)mouth(F,f,J,pts);
