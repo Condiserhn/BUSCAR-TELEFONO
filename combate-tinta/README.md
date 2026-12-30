@@ -54,3 +54,5 @@ El marcador, los rótulos y las voces del duelo están en `hud.js` y al final de
 Las grabaciones de `sonidos/` son CC0 1.0: Kenney (kenney.nl), autores de OpenGameArt y Freesound recopilados en el paquete `game-sound-effects`, y SFX Kit by Wyzowl (`@fastmotion/sfx`).
 
 Las voces (`voz-*.mp3`) se generaron con ElevenLabs. Fuentes de `fuentes/`: Cinzel y Metal Mania, licencia OFL 1.1.
+
+Hielo (`hielo-*.mp3`): recortes de grabaciones CC0 de Freesound halladas con Openverse: [Break Ice](https://freesound.org/people/davilca/sounds/677230) (davilca), [pool-cover-ice](https://freesound.org/people/alienistcog/sounds/258354) (alienistcog), [Breaking icicles](https://freesound.org/people/AugustSandberg/sounds/677719) (AugustSandberg), [ice break on ice](https://freesound.org/people/itinerantmonk108/sounds/668786) (itinerantmonk108) y [Icicles breaking](https://freesound.org/people/GodofPH/sounds/114253) (GodofPH).

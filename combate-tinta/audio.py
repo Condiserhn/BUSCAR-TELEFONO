@@ -38,6 +38,27 @@ def elec(d,g):
     i=R.uniform(.2,4.2); x=smp('electric-1')[int(i*SR):int((i+d)*SR)]; x=x*np.exp(-np.linspace(0,3.2,len(x))); return eq(x/np.abs(x).max(),500)*g,0
 def loop(n,d,g,p,lo,hi,a=.12):
     x,_=L(n,1,p,lo=lo,hi=hi); i=R.integers(0,max(1,len(x)-int(d*SR))); x=x[i:i+int(d*SR)].copy(); t=np.linspace(0,1,len(x)); x*=np.minimum(1,t/a)*(1-t)**1.3; return x/np.abs(x).max()*g,int(a*len(x))
+# hielo real (Freesound CC0 via Openverse): golpe principal, bloque que cruje por dentro y trozos que caen y rebotan
+HG=S('hielo-golpe-',range(1,11));HC=S('hielo-crujido-',range(1,7));HK=S('hielo-carambano-',range(1,7));HR=S('hielo-grieta-',range(1,3))
+def hielo():
+    P=int(.05*SR); n=int(1.7*SR); y=np.zeros(n)
+    def put(l,t,g):
+        x,p=l; i=P+int(t*SR)-p
+        if i<0: x=x[-i:]; i=0
+        x=x[:n-i]; y[i:i+len(x)]+=x*g
+    put(L(HG,1,.86,lo=90,pre=.004),0,1); put(L('hielo-trozo-1',1,.8,lo=120,pre=.004),0,.75); put(L(HC,1,.72,lo=80,hi=2500,cut=.3,pre=.01),0,.7); put(L(HR,1,.8,lo=200,cut=.12,pre=.004),.012,.5)
+    put(L(SL,1,.75,lo=45,hi=260,cut=.22),0,.5)
+    put(L(HG,1,1.05,lo=250,cut=.7,pre=.01),R.uniform(.09,.16),.5)
+    t=.2
+    while t<1.25: put(L(HK if R.random()<.7 else HG,1,R.uniform(.85,1.35),lo=500,cut=R.uniform(.08,.22),pre=.004),t,R.uniform(.12,.4)*(1-.65*t/1.25)); t+=R.uniform(.05,.15)
+    y=np.tanh(y*1.25); return y/np.abs(y).max(),P
+# congelar: grietas que avanzan cada vez mas juntas hasta cerrarse
+def congela():
+    n=int(1.15*SR); y=np.zeros(n); T=.62
+    for k in range(26):
+        t=T*(k/25)**.75+R.uniform(-.01,.01); x,p=L(HR+HK if k%3 else HC,1,R.uniform(.9,1.5),lo=350,cut=.09,pre=.004); i=max(0,int((.02+t)*SR)-p); x=x[:n-i]; y[i:i+len(x)]+=x*(.2+.5*k/25)*R.uniform(.6,1)
+    x,p=L(HC,1,.8,lo=110,cut=.3,pre=.01); i=int((.02+T)*SR)-p; x=x[:n-i]; y[i:i+len(x)]+=x*.9
+    y=np.tanh(y*1.3); return y/np.abs(y).max(),int(.05*SR)
 # hueso roto, medido en 30 roturas de la referencia: primer chasquido seco y brillante, grave que aguanta 0.2 s y cola de 9-14 crujidos hasta 0.65 s
 def hueso():
     TW=['twig_snap-1','twig_snap-2']; CR=TW+S('wood_chop-',range(1,6)); CF=S('chop_food-',range(1,8)); n=int(1.15*SR); y=np.zeros(n); P=int(.05*SR)
@@ -78,8 +99,8 @@ CH=['chain-1','chain-2','chain-3','chain-4']
 G.update({
  'bolt':lambda:mixl([(lambda e:(e[0],0))(elec(.75,1)),L('gunshot-3',.75,1.25,lo=700,cut=.09,dec=18),(lambda e:(np.r_[np.zeros(int(.09*SR)),e[0]],0))(elec(.4,.6)),L('explosionCrunch_002',.35,1.2,lo=300,cut=.35)],1.7),
  'blink':lambda:mixl([L('zip-out-hard',.7,R.uniform(.8,1.1),lo=600),L('swish-hard',.6,1.2,lo=500),(lambda e:(e[0],0))(elec(.09,.35))]),
- 'freeze':lambda:mixl([L(['ice-2','ice-3','ice-4'],.8,1.15,lo=250),grains(GL,30,.8,.6,1.5,2.6,1800,.1,.9),grains(['ice-1','ice-3','twig_snap-1'],16,.7,.7,1,1.7,500,.1,1)]),
- 'icebreak':lambda:mixl([L(['porcelain-1','porcelain-5'],.8,.9,cut=.3),grains(PO,30,.9,1,.9,1.8,800,.24),grains(GL,40,1.1,.55,1.2,2.4,1500,.18,1.3),L('ice-4',.6,.9,lo=200),L('gunshot-3',.4,1,lo=400,cut=.1,dec=15)],1.6),
+ 'freeze':lambda:congela(),
+ 'icebreak':lambda:hielo(),
  'chain':lambda:mixl([L(CH,.9,1.05,lo=250,cut=.7,pre=.06),L(CH,.6,1.35,lo=600,cut=.45,pre=.05),L('whoosh-fast-hard',.35,.9,lo=250)]),
  'chaintug':lambda:mixl([L(CH,1,.85,lo=200,cut=.4),L(ML,.5,.7,lo=300,cut=.25),L('slap-1',.3,.8,lo=400,cut=.06)]),
  'bigcut':lambda:mixl([L(['knifeSlice','knifeSlice2'],.9,.7,lo=600,cut=.3,pre=.12),L('drawKnife2',.55,1.2,lo=1500),L('whoosh-medium-hard',.7,1.1,lo=200)],1.6),

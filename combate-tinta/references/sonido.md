@@ -22,6 +22,12 @@ FILM=round2 node render.mjs events ev.json && python3 audio.py ev.json a.wav
 
 Medido en 30 roturas del video de referencia del usuario: el primer chasquido es seco y brillante en todas las bandas; el grave (<150 Hz) aguanta unos 200 ms y despues cae; siguen de 9 a 14 crujidos irregulares hasta 0.65 s, cada vez mas flojos. Sin porcelana, chapoteo ni voces encima. Se construye en `hueso()` de `audio.py` y suena dos veces por rotura, en cada crujido de la imagen.
 
+## Hielo (`freeze`, `icebreak`)
+
+Hechos solo con hielo real (`sonidos/hielo-*.mp3`): golpe, crujido grueso y trozos que caen. No vuelvas a mezclar porcelana ni cristal: sonaba a vaso roto y no a bloque de hielo.
+
+Para buscar mas grabaciones: API de Openverse, `https://api.openverse.org/v1/audio/?q=ice+shatter&license=cc0`. Sin registro tiene un limite bajo de consultas; haz una o dos y descarga con curl. Usa solo CC0 y anota autor y enlace en el README. En Claude en la nube hay que permitir `api.openverse.org` y `cdn.freesound.org`.
+
 ## Voces nuevas
 
 Hay voces para Azul, Rojo y el locutor (Round 1, Round 2, Fight, K.O.). Para "Round 3", "Final Round" u otro personaje:
