@@ -58,3 +58,5 @@ Las voces (`voz-*.mp3`) se generaron con ElevenLabs. Fuentes de `fuentes/`: Cinz
 Hielo (`hielo-*.mp3`): recortes de grabaciones CC0 de Freesound halladas con Openverse: [Break Ice](https://freesound.org/people/davilca/sounds/677230) (davilca), [pool-cover-ice](https://freesound.org/people/alienistcog/sounds/258354) (alienistcog), [Breaking icicles](https://freesound.org/people/AugustSandberg/sounds/677719) (AugustSandberg), [ice break on ice](https://freesound.org/people/itinerantmonk108/sounds/668786) (itinerantmonk108) y [Icicles breaking](https://freesound.org/people/GodofPH/sounds/114253) (GodofPH).
 
 Vidrio fino (`vidrio-*.mp3`), CC0 de Freesound: Glass Shatter 2-7 de [Greg_Surr](https://freesound.org/people/Greg_Surr/) (554563, 554564, 554566, 554568, 554569, 554570), [Breaking-Glass](https://freesound.org/people/wjl/sounds/267889) (wjl) y [Glass Shatter 2](https://freesound.org/people/lurpsis/sounds/444135) (lurpsis).
+
+`grito-mujer.mp3`: `scream-1` del paquete `game-sound-effects` (CC0). `voz-atenea.mp3` y `voz-ares.mp3` son transformaciones de tono y timbre de `voz-azul.mp3` y `voz-rojo.mp3` (ElevenLabs).

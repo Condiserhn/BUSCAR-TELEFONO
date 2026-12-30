@@ -5,8 +5,8 @@ function Scene(len,ch,env){const S={len,ch,env,cam:[],fx:[],imp:[],shk:[],fla:[]
   S.f=(t,f,o)=>S.late.push(()=>{for(const k of['p','a','b'])if(typeof o[k]=='function'&&t!='beam'&&t!='chain')o[k]=o[k]();S.fx.push({t,f,seed:SEED++*37%9973,...o})});
   S.snd=(f,n,v=1,d=0)=>S.sfx.push([f,n,v,d]);S.shake=(f,a)=>S.shk.push({f,a});
   // golpe completo: estallido + sacudida + sonido
-  S.hit=(f,F,j,o={})=>{const p=()=>F.joints(f)[j],w=o.pw??1;{const z=w<=1.15?.42*w:.56*w;S.f('burst',f,{p,s:z,c:o.c||'cy',dur:5+3*w});S.f('spark',f,{p,s:z*.8,c:o.c||'cy'});if(o.c=='ice')S.snd(f,'icebreak',.34)}S.shake(f,(o.sh??12)*w);if(S.gore){const V=j==='mid'?F:S.ch[0]===F?S.ch[1]:S.ch[0],st=j==='mid',vi=S.ch.indexOf(V),A=st?S.ch[1-vi]:F,blk=!!o.blk;S.dmg.push({f,v:vi,w:blk?.12:o.cut||st?w*1.5:w,blk});
-      if(!blk){S.late.push(()=>{const P=F.joints(f)[j],a=A.joints(f).hip,b=V.joints(f).hip,l=Math.hypot(b[0]-a[0],b[2]-a[2])||1,d=[(b[0]-a[0])/l,0,(b[2]-a[2])/l],k=Math.min(1.5,Math.max(.25,(w-.55)*(o.cut||st?1.25:.9)));S.fx.push({t:'blood',f:f+.4,p:P,d,k,fan:o.cut?2.3:1.4,seed:SEED++*37%9973})});
+  S.hit=(f,F,j,o={})=>{const p=o.p||(()=>F.joints(f)[j]),w=o.pw??1;{const z=w<=1.15?.42*w:.56*w;S.f('burst',f,{p,s:z,c:o.c||'cy',dur:5+3*w});S.f('spark',f,{p,s:z*.8,c:o.c||'cy'});if(o.c=='ice')S.snd(f,'icebreak',.34)}S.shake(f,(o.sh??12)*w);if(S.gore){const V=j==='mid'?F:S.ch[0]===F?S.ch[1]:S.ch[0],st=j==='mid',vi=S.ch.indexOf(V),A=st?S.ch[1-vi]:F,blk=!!o.blk;S.dmg.push({f,v:vi,w:blk?.12:o.cut||st?w*1.5:w,blk});
+      if(!blk){S.late.push(()=>{const P=p(),a=A.joints(f).hip,b=V.joints(f).hip,l=Math.hypot(b[0]-a[0],b[2]-a[2])||1,d=[(b[0]-a[0])/l,0,(b[2]-a[2])/l],k=Math.min(1.5,Math.max(.25,(w-.55)*(o.cut||st?1.25:.9)));S.fx.push({t:'blood',f:f+.4,p:P,d,k,fan:o.cut?2.3:1.4,seed:SEED++*37%9973})});
       if(w>1.25||o.cut||st)S.snd(f,o.cut||st?'stab':'squish',Math.min(1,.4+.35*w))}
       // voces: grito del que ataca y quejido del que recibe
       S.vox(f-2,A,w>1.7?'yaah':h1(f)>.5?'hyah':'haah',.55+.25*w);if(!blk)S.vox(f+1,V,w>1.55?'aargh':'ugh',.5+.3*w)}

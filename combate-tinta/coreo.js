@@ -15,11 +15,11 @@ const RE={jab:.98,cross:1,upper:.78,kmid:1.14,khigh:1.02,knee:.7,axe:1,sweep:1.0
 const WI={jab:'wind',cross:'wind',upper:'upwind',kmid:'kwind',khigh:'kwind',knee:'upwind',axe:'axeup',sweep:'duck',back:'kwind',slash:'slup',slashb:'slup',slside:'slash',slup:'slashb',fly:'tuck',pkick:'phop',slam:'raise'};
 const JT={jab:'handA',cross:'handB',upper:'handA',knee:'knA',slash:'tip',slashb:'tip',slside:'tip',slup:'tip',slam:'handA'};
 // golpe completo de A a D que impacta en f: armado, distancia, reaccion, estallido, sonido, voz, danio, sangre y boca
-const atk=(f,A,D,st,re,o={})=>{if(!RE[st])throw Error('golpe desconocido: '+st);const a=last(A),d=last(D),h=face(A,D)+(o.spin||0)*360,c=Math.cos(h*D2R),s=Math.sin(h*D2R),q=RE[st],n=o.n||3,ya=o.y||0,x=d.x-c*q,z=d.z-s*q;
+const atk=(f,A,D,st,re,o={})=>{if(!RE[st])throw Error('golpe desconocido: '+st);const a=last(A),d=last(D),h=face(A,D)+(o.spin||0)*360,c=Math.cos(h*D2R),s=Math.sin(h*D2R),q=o.q||(A.alc&&A.alc[st])||RE[st],n=o.n||3,ya=o.y||0,x=d.x-c*q,z=d.z-s*q;
   if(f-n>a.f+.2)mv(A,f-n,WI[st],{x:lerp(a.x,x,.55)-c*.12,z:lerp(a.z,z,.55)-s*.12,h:lerp(a.h,h,.5),y:o.y0??ya,e:'out'});mv(A,f,st,{x,z,h,y:ya,rot:o.rot,e:'in2'});
   const hd=o.turn===0?d.h:near(h+180,d.h),pu=o.push??.16;
   if(o.dodge){hold(D,Math.max(f-4,d.f+.1));mv(D,f-.8,re,{x:d.x+c*pu+(o.dx||0),z:d.z+s*pu+(o.dz||0),h:hd,y:o.yD||0,e:'out'});S.snd(f-1,'whoosh',.75);S.shake(f,3)}
-  else{hold(D,f-.1);mv(D,f+2,re,{x:d.x+c*pu,z:d.z+s*pu,h:hd,y:o.yD||0,rot:o.rD||0});const ice=A.ice&&A.ice(f)>.3;S.hit(f,A,JT[st]||'footA',{blk:/block|pback/.test(re),cut:o.cut,c:o.c||(ice?'ice':A.color||'cy'),pw:o.pw||1,sh:o.sh,snd:o.snd,ring:o.ring})}};
+  else{hold(D,f-.1);mv(D,f+2,re,{x:d.x+c*pu,z:d.z+s*pu,h:hd,y:o.yD||0,rot:o.rD||0});const ice=A.ice&&A.ice(f)>.3;S.hit(f,A,o.j||(A.punta&&A.punta[st])||JT[st]||'footA',{p:o.p||(A.lanza&&/slash|slup|slside|jab/.test(st)?()=>{const v=D.joints(f);return/head|hup/.test(re)?v.head:v.mid}:undefined),blk:/block|pback/.test(re),cut:o.cut,c:o.c||(ice?'ice':A.color||'cy'),pw:o.pw||1,sh:o.sh,snd:o.snd,ring:o.ring})}};
 const tp=(f,F,x,y,z,pose,o={})=>{const n=o.n||4,l=last(F);hold(F,f-n);F.hid.push([f-n,f]);F.cuts.push(f);S.f('blink',f-n,{F,at:f-n});hold(F,f-.2);F.k(f,x,pose,{y,z,h:o.h??l.h,rot:o.rot||0,e:'step'});S.f('appear',f,{F});S.snd(f-n,'blink',.8);S.snd(f,'blink',.6)};
 const arc=(F,f0,f1,cx,cy,cz,rad,a0,a1,pose='grabbed')=>{for(let f=f0;f<=f1;f++){const p=(f-f0)/(f1-f0),a=lerp(a0,a1,p*p*.6+p*.4)*D2R;mv(F,f,pose,{x:cx+Math.cos(a)*rad,y:Math.max(0,cy+Math.sin(a)*rad),z:cz,rot:-lerp(a0,a1,p)+90,e:'lin'})}};
 const J=(F,j,f)=>()=>F.joints(f)[j];

@@ -86,7 +86,7 @@ Es una sola toma: cada clave es un punto de paso. Pon una cada 20 a 40 fotograma
 
 ## Escenarios
 
-`Scene(0,[B,R],f=>({kind:'city',mix,world:()=>'forest'}))`: `world` devuelve `'forest'`, `'desert'`, `'snow'` o `null` (ciudad gris; `mix` 0 dia, 1 noche). Con cambio de escenario:
+`Scene(0,[B,R],f=>({kind:'city',mix,world:()=>'forest'}))`: `world` devuelve `'forest'`, `'desert'`, `'snow'`, `'troya'` o `null` (ciudad gris; `mix` 0 dia, 1 noche). Con cambio de escenario:
 
 ```js
 let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:()=>W(f)}));

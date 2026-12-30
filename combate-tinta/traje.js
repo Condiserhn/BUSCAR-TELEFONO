@@ -7,7 +7,7 @@ zero:{tela:'#141d33',tela2:'#2b4066',color:'#2f86e6',luz:'#79bdff',sombra:'#1a4d
 const TINTA='#0c0d14';
 const TR=(()=>{
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],add=(p,...m)=>p.map((v,i)=>m.reduce((s,[u,k])=>s+u[i]*k,v));
-const base=(F,f,J)=>{const s=F.state(f),h=s.h*D2R,up=nrm(sub(J.neck,J.hip)),c=nrm(sub(cam.pos,J.mid)),inv=Math.cos(s.rot*D2R)<0?-1:1;let fw=[Math.cos(h)*inv,0,Math.sin(h)*inv];fw=nrm(add(fw,[up,-dot(fw,up)]));const rt=crs(up,fw);return{s,up,c,fw,rt,C:TRAJES[F.traje]}};
+const base=(F,f,J)=>{const s=F.state(f),h=s.h*D2R,up=nrm(sub(J.neck,J.hip)),c=nrm(sub(cam.pos,J.mid)),inv=Math.cos(s.rot*D2R)<0?-1:1;let fw=[Math.cos(h)*inv,0,Math.sin(h)*inv];fw=nrm(add(fw,[up,-dot(fw,up)]));const rt=crs(up,fw);return{s,up,c,fw,rt,C:TRAJES[F.traje]||{}}};
 const path=(o,cl)=>{g.beginPath();o.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(cl)g.closePath()};
 // centro del tronco a la altura u (0 cadera, 1 cuello), curvado como el cuerpo
 const axis=(J,u)=>{const m=J.mid.map((v,i)=>v*2-(J.hip[i]+J.neck[i])/2);return[0,1,2].map(i=>(1-u)*(1-u)*J.hip[i]+2*u*(1-u)*m[i]+u*u*J.neck[i])};
@@ -20,7 +20,7 @@ const fillP=(o,c,lw,s,ink=TINTA)=>{if(!o)return;path(o,1);g.fillStyle=c;g.fill()
 const seg=(a,b,t0,t1,w,c,s)=>{g.lineCap='butt';g.strokeStyle=c;g.lineWidth=w*s;g.beginPath();g.moveTo(lerp(a[0],b[0],t0),lerp(a[1],b[1],t0));g.lineTo(lerp(a[0],b[0],t1),lerp(a[1],b[1],t1));g.stroke();g.lineCap='round'};
 const cuff=(a,b,t0,t1,w,s,C,rows)=>{const d=.012/Math.max(.05,Math.hypot(a[0]-b[0],a[1]-b[1])/s);seg(a,b,t0-d,t1+d,w+.026,TINTA,s);seg(a,b,t0,t1,w,C.color,s);
   const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,sg=nx>0||(nx==0&&ny<0)?1:-1,off=(k)=>[[a[0]+nx*k*s*sg,a[1]+ny*k*s*sg],[b[0]+nx*k*s*sg,b[1]+ny*k*s*sg]];let q=off(-w*.33);seg(q[0],q[1],t0,t1,w*.34,C.sombra,s);q=off(w*.27);seg(q[0],q[1],t0+.03,t1-.03,w*.16,C.luz,s);for(let i=1;i<rows;i++){const t=lerp(t0,t1,i/rows);seg(a,b,t-d*.55,t+d*.55,w,TINTA,s)}};
-return{
+return{U:{sub,dot,nrm,crs,add,path,axis,fillP,seg,cuff},base,
 silueta(F,f,J,pts,col,pad){const B=base(F,f,J),o=sil(J,B,0,1.03,.004+pad);if(o){path(o,1);g.fillStyle=col;g.fill()}},
 pierna(F,f,J,p,n,fire){const C=TRAJES[F.traje],s=p['kn'+n][2],k=1-clamp(fire*1.4),W=L.w;const H=p['hp'+n],K=p['kn'+n],A=p['an'+n],T=p['foot'+n];g.save();const a0=g.globalAlpha;
   const line=(q,w,c)=>{g.strokeStyle=c;g.lineWidth=w*s;path(q);g.stroke()};g.globalAlpha=a0*(n=='A'?Math.max(k,0):1);if(g.globalAlpha>.02){line([H,K,A,T],W*1.03,C.tela);const nx=.034*s;line([[H[0]-nx,H[1]],[K[0]-nx,K[1]],[A[0]-nx,A[1]]],W*.16,C.tela2);cuff(K,A,.2,.93,W*1.12,s,C,F.traje=='zero'?4:2);

@@ -51,6 +51,10 @@ Son los nombres que el usuario dio a Azul y Rojo (escritos asi, sin corregir): *
 
 Cada round es un video aparte, de 80 s, al mejor de tres. Rojo gano el Round 1. En el Round 2 arranca con esa victoria encendida: en `makeHud`, `wins:[[...],[-1]]` (primero Azul, luego Rojo). Si gana Azul hay empate y el Round 3 decide. Pregunta quien gana el Round 2; no lo decidas tu.
 
+## Ares contra Atenea
+
+`ares.js` + `ares.html`: batalla de 80 s en la llanura de Troya (mundo `troya`), basada en el canto XXI de la Iliada. Personajes en `dioses.js` (`F.vest=ARES|ATENEA`), con cresta, capa, pelo, vestido, lanza, espada y escudo. `B.esc` levanta la egida, que nunca se rompe; `FX.piedra` es la roca, `FX.lanza` una lanza suelta y `FX.egida` el destello del escudo. En esta serie no hay locutor: solo gritos, de mujer para ella y de hombre para el. Voces en `voces.json`. Atenea lleva coraza y vestido largo; mantenla como guerrera, sin sexualizarla.
+
 ## Que leer
 
 - `references/coreografia.md`: antes de escribir o cambiar cualquier pelea.
