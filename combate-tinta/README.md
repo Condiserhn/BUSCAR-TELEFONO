@@ -4,13 +4,14 @@ Corto vertical (1080x1920, 24 fps) de peleas de monigotes, animado por código. 
 
 - `engine.js`: esqueleto, cámara, estelas, rayos, fuego, fotogramas de impacto y escenarios.
 - `film.js`: coreografía. `k()` y `s()` son poses en el tiempo, `hit()` un golpe, `c()` un plano de cámara.
-- `audio.py`: música y efectos sintetizados (requiere numpy).
+- `bg.js`: escenarios pintados (texturas a brocha y tinta sobre WebGL).
+- `audio.py`: golpes, estruendos y roturas, sin música (requiere numpy).
 
 ```sh
 node render.mjs video v.mp4            # imagen; admite desde/hasta en fotogramas
 node render.mjs events ev.json         # tiempos de los golpes
 python3 audio.py ev.json a.wav
-ffmpeg -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1 -ar 48000 -c:a aac -b:a 256k final.mp4
+ffmpeg -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -ar 48000 -c:a aac -b:a 256k final.mp4
 node render.mjs sheet hoja.jpg 0 336 7 # hoja de contacto
 ```
 
