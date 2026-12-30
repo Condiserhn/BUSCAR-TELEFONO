@@ -21,6 +21,10 @@ Requiere Playwright con Chromium y ffmpeg. Abrir `index.html` lo reproduce en el
 
 `duelo.html` + `duelo.js`. Usa `FILM=duelo` delante de los comandos de `render.mjs`.
 
+El marcador, los rótulos y las voces del duelo están en `hud.js` y al final de `duelo.js`.
+
 ## Créditos de sonido
 
 Las grabaciones de `sonidos/` son CC0 1.0: Kenney (kenney.nl), autores de OpenGameArt y Freesound recopilados en el paquete `game-sound-effects`, y SFX Kit by Wyzowl (`@fastmotion/sfx`).
+
+Las voces (`voz-*.mp3`) se generaron con ElevenLabs. Fuentes de `fuentes/`: Cinzel y Metal Mania, licencia OFL 1.1.

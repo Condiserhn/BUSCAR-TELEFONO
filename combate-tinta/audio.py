@@ -73,6 +73,21 @@ G.update({
  'lighter':lambda:mixl([L([k for k in FN if k.startswith('lighter')],.9,1,lo=300,cut=.5,pre=.2),L('matchstick-1',.5,.9,lo=400,cut=.5)]),
  'charge2':lambda:mixl([(lambda e:(e[0]*np.linspace(.15,1,len(e[0]))/np.exp(-np.linspace(0,3.2,len(e[0]))),len(e[0])//2))(elec(.6,.12)),L('whoosh-slow-hard',.9,.8,lo=120)]),
  'heart':lambda:L('heartbeat-1',1,.9,lo=45,cut=.9,pre=.05)})
+# voces: cada grito es un trozo de la toma original, con variacion de tono
+VO={'azul':('voz-azul',{'hyah':(.17,.66),'haah':(.92,1.6),'yaah':(1.86,2.56),'ugh':(2.74,3.3),'aargh':(3.46,4.72)}),'rojo':('voz-rojo',{'hyah':(.12,.74),'haah':(1.0,1.7),'yaah':(1.94,2.64),'ugh':(2.82,3.5),'aargh':(3.54,4.64)})}
+def vo(n,a,b,p=1,lo=110,var=.055):
+    x=smp(n)[int(a*SR):int(b*SR)].copy(); e=np.abs(x); k=np.where(e>.06*e.max())[0]; x=x[max(0,k[0]-300):k[-1]+900]; p=p*(1+R.uniform(-var,var)); x=np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x); x=eq(x,lo); q=min(500,len(x)//4); x[:q]*=np.linspace(0,1,q); x[-q*2:]*=np.linspace(1,0,q*2)
+    x=np.tanh(1.8*x/np.abs(x).max()); return x/np.abs(x).max(),0
+for w,(fn,sg) in VO.items():
+    for n,(a,b) in sg.items(): G[f'v_{w}_{n}']=(lambda fn=fn,a=a,b=b,w=w:vo(fn,a,b,1.0 if w=='azul' else .93))
+for n,(a,b) in {'an_r1':(0,1.2),'an_fight':(1.24,2.24),'an_r2':(2.26,3.5),'an_ko':(3.6,4.96)}.items(): G[n]=(lambda a=a,b=b:mixl([vo('voz-locutor',a,b,.86,70,0),(lambda v:(v[0]*.35,0))(vo('voz-locutor',a,b,.66,60,0))],1.3))
+BR=[k for k in FN if k.startswith(('breath-','gasp-'))]
+G.update({
+ 'jadeo_azul':lambda:L(BR,1,1.06,lo=180),'jadeo_rojo':lambda:L(BR,1,.86,lo=150),
+ 'rugido':lambda:mixl([vo('voz-rojo',3.54,4.64,.72,80,0),L('roar-5',.5,.9,lo=80)],1.6),
+ 'squish':lambda:mixl([L(S('squish-',range(1,6)),.8,.95,lo=180,cut=.22),L(S('splash-',range(1,6)),.35,1.3,lo=500,cut=.16)]),
+ 'stab':lambda:mixl([L(['knifeSlice','knifeSlice2'],.8,.8,lo=700,cut=.14,pre=.05),L(S('squish-',range(1,6)),.9,.85,lo=140,cut=.28),L([k for k in FN if k.startswith('chop_food')],.5,.9,lo=300,cut=.14),L(S('splash-',range(1,6)),.4,1.2,lo=500,cut=.2)],1.7),
+ 'bone':lambda:mixl([L(['twig_snap-1','twig_snap-2'],1,.55,lo=120,cut=.3),L(['porcelain-1','porcelain-5'],.4,.6,lo=300,cut=.2),L(SL,.8,.7,lo=90,cut=.3),grains(['twig_snap-1','twig_snap-2'],9,.4,.6,.5,1.1,250,.1),L(S('squish-',range(1,6)),.5,.8,lo=150,cut=.3)],2)})
 def bed(n,d,lo,hi,p=1):  # fondo continuo con fundidos, del largo exacto que pide la escena
     x=eq(smp(n),lo,hi); x=np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x); k=int(.25*SR); w=int(d*SR); y=np.zeros(w+k); i=0
     e=np.convolve(np.abs(x),np.ones(4000)/4000,'same'); x=x/(e+.25*e.mean()+1e-6)  # nivel parejo
@@ -80,8 +95,10 @@ def bed(n,d,lo,hi,p=1):  # fondo continuo con fundidos, del largo exacto que pid
         a=R.integers(0,max(1,len(x)-2*SR)); s=x[a:a+int(2*SR)].copy(); s[:k]*=np.linspace(0,1,k); s[-k:]*=np.linspace(1,0,k); s=s[:len(y)-i]; y[i:i+len(s)]+=s; i+=int(1.75*SR)
     y=y[:w]; f=min(int(.06*SR),w//3); y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f); return y/np.abs(y).max()
 BED={'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
-C={k:[g() for _ in range(2 if k in('mega','thunder') else 7)] for k,g in G.items()}
-LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6}
+C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
+LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
+for w in VO:
+    for n,v in {'hyah':.5,'haah':.5,'yaah':.62,'ugh':.5,'aargh':.62}.items(): LV[f'v_{w}_{n}']=v
 LB={'elecloop':.42,'fireloop':.5,'grind':.4}
 out=np.zeros((N,2)); last={}
 for t,n,v,*d in sorted(ev['ev']):

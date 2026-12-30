@@ -2,7 +2,7 @@
 import {createRequire} from 'module';import {spawn} from 'child_process';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
 const {chromium}=createRequire(import.meta.url)('playwright');const D=path.dirname(fileURLToPath(import.meta.url));
 const [mode,out,a,b,st,sc]=process.argv.slice(2);const br=await chromium.launch();
-const page=async()=>{const p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>/GPU stall/.test(m.text())||console.log(m.text()));await p.goto('file://'+D+'/'+(process.env.FILM||'index')+'.html');return p};
+const page=async()=>{const p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>/GPU stall/.test(m.text())||console.log(m.text()));await p.goto('file://'+D+'/'+(process.env.FILM||'index')+'.html');await p.evaluate(()=>Promise.all([...document.fonts].map(f=>f.load())));return p};
 const grab=(p,f,q=.95)=>p.evaluate(([f,q])=>{seek(f);return document.getElementById('c').toDataURL('image/jpeg',q).slice(23)},[f,q]).then(s=>Buffer.from(s,'base64'));
 const p0=await page(),TOTAL=await p0.evaluate('TOTAL');
 if(mode=='events')fs.writeFileSync(out,JSON.stringify({total:TOTAL/24,ev:await p0.evaluate('EVENTS()')}));

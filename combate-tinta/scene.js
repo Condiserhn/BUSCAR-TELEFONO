@@ -5,8 +5,14 @@ function Scene(len,ch,env){const S={len,ch,env,cam:[],fx:[],imp:[],shk:[],fla:[]
   S.f=(t,f,o)=>S.late.push(()=>{for(const k of['p','a','b'])if(typeof o[k]=='function'&&t!='beam'&&t!='chain')o[k]=o[k]();S.fx.push({t,f,seed:SEED++*37%9973,...o})});
   S.snd=(f,n,v=1,d=0)=>S.sfx.push([f,n,v,d]);S.shake=(f,a)=>S.shk.push({f,a});
   // golpe completo: estallido + sacudida + sonido
-  S.hit=(f,F,j,o={})=>{const p=()=>F.joints(f)[j],w=o.pw??1;S.f('burst',f,{p,s:.62*w,c:o.c||'cy',dur:5+3*w});S.shake(f,(o.sh??12)*w);S.snd(f-3,'whoosh',.35+.2*w);S.snd(f,o.snd||(w>1.3?'heavy':'punch'),Math.min(1,.5+.3*w));if(o.c=='fi')S.snd(f,'fire',.5*w);if(o.c=='cy')S.snd(f,'zap',.4*w);if(o.c=='st')S.snd(f,'clang',.8);
+  S.hit=(f,F,j,o={})=>{const p=()=>F.joints(f)[j],w=o.pw??1;S.f('burst',f,{p,s:.62*w,c:o.c||'cy',dur:5+3*w});S.shake(f,(o.sh??12)*w);if(S.gore){const V=j==='mid'?F:S.ch[0]===F?S.ch[1]:S.ch[0],st=j==='mid',vi=S.ch.indexOf(V),A=st?S.ch[1-vi]:F,blk=!!o.blk;S.dmg.push({f,v:vi,w:blk?.12:o.cut||st?w*1.5:w,blk});
+      if(!blk){S.late.push(()=>{const P=F.joints(f)[j],a=A.joints(f).hip,b=V.joints(f).hip,l=Math.hypot(b[0]-a[0],b[2]-a[2])||1,d=[(b[0]-a[0])/l,0,(b[2]-a[2])/l],k=Math.min(1.5,Math.max(.25,(w-.55)*(o.cut||st?1.25:.9)));S.fx.push({t:'blood',f:f+.4,p:P,d,k,fan:o.cut?2.3:1.4,seed:SEED++*37%9973});if(b[1]<4.5)S.fx.push({t:'stain',f:f+9,p:[b[0]+d[0]*.7,0,b[2]+d[2]*.7],s:.3+.45*k,n:Math.round(3+8*k),seed:SEED++*37%9973});
+        if(w>1.05||o.cut||st){const r=rng(SEED*7),S1=[['hip','mid'],['mid','neck'],['shA','elA'],['elA','handA'],['shB','elB'],['hpA','knA'],['hpB','knB'],['neck','head'],['neck','head']],q=S1[Math.floor(r()*S1.length)];(V.wounds||(V.wounds=[])).push({f,a:st?'mid':q[0],b:st?'neck':q[1],t:st?.1:r(),o:(r()-.5)*.05,l:(o.cut?.13:.05)+r()*.04,g:(r()<.5?-1:1)*(.35+r()*.8),k:.5+r()})}});if(w>1.25||o.cut||st)S.snd(f,o.cut||st?'stab':'squish',Math.min(1,.4+.35*w))}
+      // voces: grito del que ataca y quejido del que recibe
+      S.vox(f-2,A,w>1.7?'yaah':h1(f)>.5?'hyah':'haah',.55+.25*w);if(!blk)S.vox(f+1,V,w>1.55?'aargh':'ugh',.5+.3*w)}
+    S.snd(f-3,'whoosh',.35+.2*w);S.snd(f,o.snd||(w>1.3?'heavy':'punch'),Math.min(1,.5+.3*w));if(o.c=='fi')S.snd(f,'fire',.5*w);if(o.c=='cy')S.snd(f,'zap',.4*w);if(o.c=='st')S.snd(f,'clang',.8);
     if(o.ring)S.f('ring',f,{p,s:o.ring,n:o.n||[1,.25,.15],...(o.rc||{})})};
+  S.dmg=[];const lv=new Map();S.vox=(f,F,n,v=1)=>{const k=F.name+(n=='ugh'||n=='aargh'?'d':'a'),gap=n=='aargh'?14:n=='ugh'?9:15;if(S.mute&&S.mute(f,F))return;if(f-(lv.get(k)??-99)<gap)return;lv.set(k,f);S.snd(f,'v_'+F.name+'_'+n,Math.min(1,v))};
   S.impact=(f,n,F,j,o={})=>S.late.push(()=>{S.imp.push({f,n,p:Array.isArray(F)?F:F.joints(f)[j],s:o.s||1.1,seed:SEED++*37%9973,...o});});
   S.slam=(f,p,o={})=>{const s=o.s||2.2;S.f('crack',f,{p:()=>{const q=typeof p=='function'?p():p;return[q[0],0,q[2]]},s,pit:o.pit,rings:o.rings??1,col:o.col});S.f('dust',f,{p,s:s*.75,col:o.dc,n:20,back:1});S.f('rocks',f,{p,n:o.n||14,s:.55+s*.16,sz:(.5+s*.2)*(o.rsz||1),col:o.rc});S.shake(f,o.sh||30);S.snd(f,'boom',.9);S.snd(f,'crash',.6);S.snd(f+3,'rubble',.7)};
   S.done=()=>{S.late.forEach(x=>x());return S};return S}
