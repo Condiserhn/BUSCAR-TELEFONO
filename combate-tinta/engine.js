@@ -154,7 +154,7 @@ function drawFig(F,f,o={}){const J=F.joints(f),col=o.col||F.col,al=o.al??1;const
     g.strokeStyle='#3c4247';g.lineWidth=.06*s;g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(a[0],a[1]);g.stroke();g.lineWidth=.035*s;g.beginPath();g.moveTo(a[0]+nx*.09*s,a[1]+ny*.09*s);g.lineTo(a[0]-nx*.09*s,a[1]-ny*.09*s);g.stroke()};
   if(tr)TR.faldon(F,f,J,pts,0);limb(['sh'+ns[0],'el'+ns[0],'hand'+ns[0]],W0*.92);if(tr)TR.brazo(F,f,J,pts,ns[0]);leg(ns[0]);if(tr)TR.pierna(F,f,J,pts,ns[0],ns[0]=='A'?fire:0);if(ns[0]=='A')sword();
   g.strokeStyle=rgb(col);g.lineWidth=W0*1.12*pts.mid[2];g.beginPath();g.moveTo(pts.hip[0],pts.hip[1]);g.quadraticCurveTo(pts.mid[0]*2-(pts.hip[0]+pts.neck[0])/2,pts.mid[1]*2-(pts.hip[1]+pts.neck[1])/2,pts.neck[0],pts.neck[1]);g.lineTo(pts.head[0],pts.head[1]);g.stroke();
-  limb(['shA','shB'],W0);if(tr)TR.torso(F,f,J,pts);else if(F.traje&&o.flat&&!o.gh&&typeof TR!='undefined')TR.silueta(F,f,J,pts,rgb(col),o.pad||0);
+  limb(['shA','shB'],W0);if(tr){TR.torso(F,f,J,pts);if(TR.de_frente(F,f,J))TR.hombrera(F,pts,ns[0])}else if(F.traje&&o.flat&&!o.gh&&typeof TR!='undefined')TR.silueta(F,f,J,pts,rgb(col),o.pad||0);
   if(F.scarf)scarf(F,f,o.flat?col:F.scarf,pts);
   g.fillStyle=rgb(col);g.beginPath();g.arc(pts.head[0],pts.head[1],(L.head+(o.pad||0))*pts.head[2],0,7);g.fill();if(tr)TR.cabeza(F,f,J,pts);if(F.mouths&&!o.flat&&!o.gh&&!o.col)mouth(F,f,J,pts);
   if(F.cig&&F.cig(f)&&!o.flat&&!o.gh)cigar(F,f,J,pts);
