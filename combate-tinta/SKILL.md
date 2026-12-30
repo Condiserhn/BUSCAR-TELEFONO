@@ -1,0 +1,53 @@
+---
+name: combate-tinta
+description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo, con golpes, poderes, camara lenta, barras de vida, combos, efectos de sonido, gritos y locutor (ROUND, FIGHT, K.O.). Usala siempre que pidan un video de pelea, batalla o combate de monigotes o muniecos de palitos, "Azul contra Rojo", el Round 2 o Round 3 de la serie, un corto de lucha para TikTok, Reels o Shorts, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill. No sirve para video realista, para editar grabaciones ni para reels de producto.
+---
+
+# Combate de tinta
+
+Motor propio que dibuja peleas de monigotes 1080x1920 a 24 fps y les pone sonido. Cada fotograma es una funcion pura de su numero: no uses `Math.random`, relojes ni estado entre fotogramas, porque varias paginas renderizan a la vez y desordenadas.
+
+`<skill>` es la carpeta de este archivo. Trabaja en una copia, no dentro de la skill instalada.
+
+## Flujo
+
+1. **Aclara lo que cambie el resultado.** Quien gana, que round es y duracion. Si no lo dicen: 80 s, un solo ganador, y propon tu el resto. Responde en el idioma del usuario y sin jerga.
+2. **Prepara el proyecto.**
+   ```sh
+   node <skill>/nuevo.mjs <carpeta> --nombre round2 --round "ROUND 2" --segundos 80
+   ```
+   Crea `round2.js` (una pelea completa de ejemplo que ya funciona) y `round2.html`, y copia el motor. Si la carpeta ya tiene un corto anterior, lo conserva. La plantilla tiene unos 24 s de historia: para 80 s hay que escribir mas, no estirarla.
+3. **Escribe la pelea** en `round2.js`. Lee antes `references/coreografia.md` (ordenes, poses, efectos, camara y tiempo). `duelo.js` es el Round 1 terminado de 80 s: consultalo como ejemplo de ritmo.
+4. **Mira antes de renderizar.** Exporta los eventos, corrige avisos y revisa hojas de contacto con tus propios ojos:
+   ```sh
+   export FILM=round2
+   node render.mjs events ev.json                 # errores y ajuste del tramo final
+   node render.mjs sheet hoja.jpg 0 480 40 540    # desde hasta paso ancho
+   ```
+   Mira el arranque, cada poder, cada camara lenta, el K.O. y el final. Corrige y repite.
+5. **Prueba y video final.** `node crear.mjs --pelicula round2 --prueba` hace 5 s; sin `--prueba`, el video completo en `salida/round2.mp4`. Tarda varios minutos: ejecutalo en segundo plano.
+6. **Comprueba** con ffprobe que mide 1080x1920, dura lo pedido y tiene audio; saca una hoja a 1 fps del MP4 y mirala. Tu no puedes oir el resultado: di lo que has medido y pide al usuario que lo escuche.
+
+Requisitos: Node 20+, Python con numpy y `npm install` en la carpeta (trae Playwright con Chromium y ffmpeg). Si Playwright y ffmpeg ya estan en el sistema, no reinstales.
+
+## Gustos ya aprendidos
+
+Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pida otra cosa:
+
+- **Arranque inmediato:** en el primer segundo ya hay un golpe en marcha, en camara lenta. Los rotulos van encima, sin intro.
+- **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narrador y sin ambiente. Las voces van sin efectos.
+- **Sangre solo en el instante del golpe.** Desaparece enseguida y nunca queda en cuerpos ni suelo, para reducir el riesgo de que TikTok retire el video.
+- **Un solo cambio de escenario como mucho,** y que lo cause la pelea (romper un techo o una pared).
+- **Contraste de personalidades:** Azul ataca con rayo, hielo y espada; Rojo es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.
+- **Los golpes se tienen que ver:** el destello detras del punio, reaccion clara y barra que baja poco con golpes suaves y mucho con los fuertes.
+- **Camara lenta con objetos flotando** y contorno brillante. Un momento gris y en silencio por video tiene fuerza; varios lo gastan.
+- **Decorados propios.** Nada de edificios amarillos: el usuario no quiere que parezca copiado de otro canal. Si dan un video de referencia, toma ritmo y tecnica, no sus personajes ni sus fondos.
+
+## Serie Azul contra Rojo
+
+Cada round es un video aparte, de 80 s, al mejor de tres. Rojo gano el Round 1. En el Round 2 arranca con esa victoria encendida: en `makeHud`, `wins:[[...],[-1]]` (primero Azul, luego Rojo). Si gana Azul hay empate y el Round 3 decide. Pregunta quien gana el Round 2; no lo decidas tu.
+
+## Que leer
+
+- `references/coreografia.md`: antes de escribir o cambiar cualquier pelea.
+- `references/sonido.md`: para sonidos, voces nuevas, locutor o volumen.

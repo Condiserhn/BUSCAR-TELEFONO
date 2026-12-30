@@ -1,0 +1,103 @@
+# Coreografia
+
+Indice: esquema · tiempo · ordenes · poses · poderes · efectos · camara · escenarios · marcador · fallos comunes
+
+## Esquema
+
+`f` es el fotograma de la **historia** (24 por segundo). El tiempo elastico (`C.time`) lo convierte en tiempo de video. Unidades en metros: un luchador mide algo menos de 2. `x` es izquierda-derecha, `y` altura, `z` profundidad, `h` rumbo en grados (0 mira a la derecha, 180 a la izquierda).
+
+Orden del archivo: personajes → `Scene` y `Coreo` → poderes y gestos → pelea en orden de tiempo → camara → `C.time` → `C.life` → marcador → `S.done()` → `build`. `C.life` necesita que ya existan los golpes, y las ordenes de cada personaje deben ir hacia delante en el tiempo.
+
+`S.ch[0]` ocupa la barra izquierda y `S.ch[1]` la derecha. Personaje nuevo: `luchador('VERDE','#2f9a4c','#9dffb0',{voz:'azul',bufanda:'#1c2b1e',golpe:'cy'})`.
+
+## Tiempo
+
+`C.time(segundos,[[desde,hasta,factor,opciones],...],inicio)`
+
+- Factor mayor que 1 = lento; menor que 1 = agil. Entre tramos el tiempo es normal. Los tramos van ordenados y sin solaparse.
+- `{y:16}` hace girar la camara durante la lentitud; `{g:1}` la deja gris y en silencio total; `1` en vez de opciones marca un plano de rayos X.
+- El **ultimo tramo** se ajusta solo para clavar la duracion. Su factor deberia quedar entre 0.6 y 1.7. Si avisa "faltan N fotogramas", escribe mas pelea; si "sobran", recorta.
+- Tramos de 1 a 5 fotogramas con factor 5 a 18 dan camara lenta de 1 a 2 s. Lo normal son 4 a 6 en 80 s.
+
+## Ordenes de `C=Coreo(S)`
+
+| Orden | Hace |
+|---|---|
+| `mv(F,f,pose,{x,y,z,h,rot,e})` | lleva a F a una pose en `f`. Ritmo `e`: `in2` golpe, `out` frenada, `io` suave, `xo` latigazo, `lin` |
+| `hold(F,f)` | mantiene la pose hasta `f` |
+| `atk(f,A,D,golpe,reaccion,{...})` | golpe completo que impacta en `f`: armado, distancia, destello, sonido, voz, danio y sangre |
+| `tp(f,F,x,y,z,pose,{h})` | teletransporte que aparece en `f` |
+| `chain(f,A,D,fTira,fSuelta)` | cadena con kunai: clava en `f+6`, tira y acerca al rival |
+| `shield(f,fRompe,F)` | escudo de hielo que estalla; haz coincidir `fRompe` con un `atk` y reaccion `block` |
+| `arc(F,f0,f1,cx,cy,cz,radio,a0,a1)` | balancea a F en arco, por ejemplo colgado de la cadena |
+| `float(f,fCae,[x,y,z],{n,h,s})` | escombros que flotan; ponlo donde haya camara lenta |
+| `xray(f,A,V,{skull,fw})` | rayos X; exige `[f,f+.4,60,1]` en `C.time`, y `f` unos 3 fotogramas despues del golpe. Encuadra a la victima (`on:` su indice) o el craneo se sale |
+| `pant(f,F)` | jadeo con la boca abierta |
+| `breakTo(f,g,'city','forest')` | rompe el escenario en `f` y pasa al nuevo en `g`; devuelve la funcion para `world` |
+| `life(izq,der)` | danio total de cada uno; 1 = K.O., el ganador suele perder .7 a .9 |
+
+Opciones de `atk`: `dodge:1` (esquiva, sin danio), `pw` fuerza (1 suave, 1.5 fuerte, 2 remate), `cut:1` corte de espada, `c` color (`cy` rayo, `fi` fuego, `ice` hielo, `st` metal), `push` empuje, `spin:1` giro, `y`/`yD` altura de cada uno, `n` fotogramas de armado, `ring` onda, `sh` sacudida, `turn:0` golpe por la espalda.
+
+Golpes: `jab cross upper kmid khigh knee axe sweep back fly pkick slam` y con espada `slash slashb slside slup`.
+Reacciones: `hhead hgut hup` (recibe), `block pblock pback` (para), `plean pduck phop lean duck` (esquiva).
+
+Deja 4 a 5 fotogramas entre golpes de un combo rapido y 7 a 10 entre golpes sueltos. Los combos se cuentan solos. Tras un golpe fuerte da 15 a 30 fotogramas para que se lea la caida.
+
+## Poses
+
+`stand pocket guard start dash wind jab cross upwind upper kwind kmid khigh knee fly axeup axe sweep back slam land kneel hhead hgut hup limp fall tuck block palm wide raise push power lean duck slash slup slside lie hover pblock pkick pback pduck plean phop pstomp smoke exhale angry roarp throwc pullc swing grabbed slashb iai passp chamber walkA walkB`
+
+Caida al suelo: `fall` con `rot` de unos -70 u 88 y despues `lie` con `rot:-88` (cae hacia atras) u `88` (hacia delante).
+
+## Poderes y gestos
+
+Funciones del fotograma, de 0 a 1 o un poco mas:
+
+- `F.ice=f=>...` punios de hielo; `F.el=f=>...` electricidad; `F.fire=f=>...` pierna en llamas.
+- `F.sword=1; F.swOn=f=>...` espada: los tajos y silbidos salen solos.
+- `F.cig=f=>...` cigarro (Rojo). `F.scarf=hex('#2b1c2c')` bufanda.
+- `F.face=f=>'calm'|'smirk'|'frown'|'grit'|'shout'|'pain'|'pant'` boca de base; los gritos la abren solos.
+
+`ss(a,b,f)` es una rampa suave de 0 a 1, `lerp(a,b,p)` mezcla, `C.J(F,'handA',f)` da la posicion de una articulacion (`head neck hip mid handA handB footA footB knA tip`).
+
+## Efectos
+
+`S.f(tipo,f,{...})`. `p` puede ser un punto o una funcion que lo calcule.
+
+- `bolt {a,b,dur,s,br}` rayo; `rage {F,end,k}` furia de fuego; `orb`, `beam`, `pillar`, `dome` energia
+- `spear`, `frost`, `spikes`, `iceblock`, `shards` hielo
+- `dust {p,s,col}`, `rocks {p,n,s,col}`, `crack {p,s}`, `leaves`, `tree`
+- `ring`, `burst`, `star`, `lines`, `clone`, `whirl`, `puff`, `cigfly`
+
+Para los que no aparecen en `plantilla.js`, copia una llamada real: `grep -o "S.f('spear'.*" duelo.js`. Sus parametros estan en `engine.js`.
+
+`S.slam(f,p,{s,col,rc,dc})` golpe contra el suelo; `S.impact(f,n,F,articulacion,{c,s,inv})` fotograma de impacto en blanco y negro (2 a 5 por video); `S.shake(f,fuerza)`; `S.snd(f,nombre,volumen)`.
+
+## Camara
+
+`C.cam(f,{on,d,yaw,p,roll,dy})`: `on` es `'mid'` (los dos), 0 o 1 (un luchador); `d` distancia; `yaw` giro; `p` picado positivo o contrapicado negativo; `roll` inclinacion; `dy` sube el encuadre.
+
+Es una sola toma: cada clave es un punto de paso. Pon una cada 20 a 40 fotogramas, d de 3.6 a 4.6 para el cuerpo a cuerpo y 5 a 8 para poderes y planos generales. Manten `yaw` entre -45 y 45 cuando pelean sobre el eje x; cerca de 90 uno tapa al otro.
+
+## Escenarios
+
+`Scene(0,[B,R],f=>({kind:'city',mix,world:()=>'forest'}))`: `world` devuelve `'forest'`, `'desert'`, `'snow'` o `null` (ciudad gris; `mix` 0 dia, 1 noche). Con cambio de escenario:
+
+```js
+let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:()=>W(f)}));
+W=C.breakTo(500,509,null,'forest');
+```
+
+Los efectos creados antes de `g` no se ven en el mundo nuevo. La ciudad tiene una casa con pared rompible; usala mirando el bloque de la pared de `duelo.js`.
+
+## Marcador
+
+`makeHud(S,{show,wins,from,clock,signs})`. `from` es el numero inicial del reloj y `clock:[[0,KO]]` el tramo en que corre. En `signs`, `o` es fotograma de video y `f` de historia; usa `o` en el arranque para que la camara lenta no los alargue. `S.outs` hace lo mismo con los sonidos. `wins:[[KO+2],[]]` enciende la victoria de la izquierda en ese fotograma; `[-1]` la deja encendida desde el principio. `c` en un rotulo es su color: ponlo del ganador, con un tono claro.
+
+## Fallos comunes
+
+- `AVISO solape`: dos ordenes chocan en el mismo personaje. La nueva manda; separa los tiempos.
+- `key order`: orden escrita hacia atras en el tiempo.
+- `pose X`: el nombre no existe.
+- Uno tapa al otro: cambia `yaw` o separa a los luchadores.
+- Un luchador minusculo: el encuadre se abre para meter a los dos; acercalos o usa `on:0`.

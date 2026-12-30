@@ -96,7 +96,13 @@ def bed(n,d,lo,hi,p=1):  # fondo continuo con fundidos, del largo exacto que pid
     while i<w:
         a=R.integers(0,max(1,len(x)-2*SR)); s=x[a:a+int(2*SR)].copy(); s[:k]*=np.linspace(0,1,k); s[-k:]*=np.linspace(1,0,k); s=s[:len(y)-i]; y[i:i+len(s)]+=s; i+=int(1.75*SR)
     y=y[:w]; f=min(int(.06*SR),w//3); y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f); return y/np.abs(y).max()
+# voces propias: voces.json = {"an_r3":["voz-r3",0,1.2], "v_verde_hyah":["voz-verde",0.1,0.7]}
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces.json')):
+    for n,(fn,a,b) in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces.json'))).items():
+        if fn not in FN: sys.exit(f'voces.json: falta sonidos/{fn}.mp3')
+        G[n]=(lambda fn=fn,a=a,b=b:raw(fn,a,b))
 BED={'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
+AV=set()
 C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
 LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
 for w in VO:
@@ -108,10 +114,12 @@ for t,n,v,*d in sorted(ev['ev']):
     if n=='mute': MUTE.append((t,d[0])); continue
     if n in BED:
         x=BED[n](d[0]); i=int(t*SR); x=x[:N-i]; out[i:i+len(x)]+=(x*v*LB[n])[:,None]; continue
-    if n not in C: continue
+    if n not in C:
+        if n not in AV: AV.add(n); print('AVISO sin sonido:',n)
+        continue
     j=(last.get(n,-1)+1+R.integers(2))%len(C[n]); last[n]=j; x,p=C[n][j]; i=int(t*SR)-p  # el pico cae justo en el fotograma
     if i<0:x=x[-i:];i=0
-    x=x[:max(0,N-i)]; a=0 if n in('boom','mega','thunder','heavy') else R.uniform(-.25,.25); out[i:i+len(x),0]+=x*v*LV[n]*(1-max(0,a)); out[i:i+len(x),1]+=x*v*LV[n]*(1+min(0,a))
+    x=x[:max(0,N-i)]; a=0 if n in('boom','mega','thunder','heavy') else R.uniform(-.25,.25); out[i:i+len(x),0]+=x*v*LV.get(n,.62)*(1-max(0,a)); out[i:i+len(x),1]+=x*v*LV.get(n,.62)*(1+min(0,a))
 # limitador suave: baja el volumen en los picos en vez de aplastarlos
 out*=1.25; e=np.abs(out).max(1); k=220; pad=np.pad(e,(k,k)); m=np.lib.stride_tricks.sliding_window_view(pad[:len(pad)//k*k].reshape(-1,k).max(1),3).max(1); m=np.repeat(m,k); m=np.pad(m,(0,max(0,N-len(m))),'edge')[:N]; g=np.minimum(1,.9/np.maximum(m,1e-6)); g=np.convolve(np.pad(g,(k//2,k-1-k//2),'edge'),np.ones(k)/k,'valid'); out=np.clip(out*g[:,None],-.94,.94)
 for t,d in MUTE:  # silencio absoluto mientras el tiempo esta congelado

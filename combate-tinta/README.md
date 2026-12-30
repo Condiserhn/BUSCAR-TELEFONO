@@ -27,6 +27,10 @@ npm run video
 El resultado queda en `salida/`. Opciones: `node crear.mjs --gpu` (usa la tarjeta grafica), `--nucleos 4` (deja libre parte del equipo), `--salida round1.mp4`.
 Para ver la animacion al instante, sin sonido, abre `duelo.html` en Chrome.
 
+## Crear otra pelea
+
+`node nuevo.mjs . --nombre round2 --round "ROUND 2"` y despues `node crear.mjs --pelicula round2`. Guia completa en `SKILL.md`.
+
 ## Comandos sueltos
 
 ```sh
