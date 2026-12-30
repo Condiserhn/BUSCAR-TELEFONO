@@ -142,7 +142,8 @@ function poly(ps){const c=ps.map(toC),o=[];for(let i=0;i<c.length;i++){const a=c
 function line3(ps,col,w,al=1){g.strokeStyle=rgb(col,al);g.lineCap=g.lineJoin='round';let on=false;g.beginPath();let sc=0;for(const p of ps){const q=pr(p);if(!q){on=false;continue}sc=Math.max(sc,Math.min(q[2],400));on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=true}g.lineWidth=Math.max(.8,w*sc);g.stroke()}
 
 /* ---------- FIGURA ---------- */
-function drawFig(F,f,o={}){const J=F.joints(f),col=o.col||F.col,al=o.al??1;const pts={};for(const n in J){const q=pr(J[n]);if(!q)return;pts[n]=q}
+function drawFig(F,f,o={}){if(F.vest&&toC(F.joints(f).mid)[2]<1.3)return; // pegado a la camara: no se dibuja
+  const J=F.joints(f),col=o.col||F.col,al=o.al??1;const pts={};for(const n in J){const q=pr(J[n]);if(!q)return;pts[n]=q}
   g.save();g.globalAlpha=al;g.lineCap=g.lineJoin='round';const W0=L.w*(o.fat||1)+2*(o.pad||0);
   const limb=(ns,w,st)=>{const s=ns.reduce((a,n)=>a+pts[n][2],0)/ns.length;g.strokeStyle=st||rgb(col);g.lineWidth=w*s;g.beginPath();ns.forEach((n,i)=>i?g.lineTo(pts[n][0],pts[n][1]):g.moveTo(pts[n][0],pts[n][1]));g.stroke()};
   const fire=o.flat?0:(F.fire?F.fire(f):0);
