@@ -4,7 +4,7 @@ SR=44100; D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'sonidos'); 
 FN={os.path.splitext(f)[0]:os.path.join(D,f) for f in os.listdir(D) if f.endswith(('.mp3','.flac'))}; _c={}
 def smp(n):
     if n not in _c:
-        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',FN[n],'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'<f4').astype(float); _c[n]=x/np.abs(x).max()
+        x=np.frombuffer(subprocess.run([os.environ.get('FFMPEG','ffmpeg'),'-v','error','-i',FN[n],'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'<f4').astype(float); _c[n]=x/np.abs(x).max()
     return _c[n]
 def dip(x,f0=215,q=.75,db=-9):  # quita la resonancia 'hueca'
     X=np.fft.rfft(x,len(x)+2048); f=np.maximum(np.fft.rfftfreq(len(x)+2048,1/SR),1); return np.fft.irfft(X*10**(db/20*np.exp(-(np.log2(f/f0)/q)**2)))[:len(x)]
@@ -74,20 +74,14 @@ G.update({
  'charge2':lambda:mixl([(lambda e:(e[0]*np.linspace(.15,1,len(e[0]))/np.exp(-np.linspace(0,3.2,len(e[0]))),len(e[0])//2))(elec(.6,.12)),L('whoosh-slow-hard',.9,.8,lo=120)]),
  'heart':lambda:L('heartbeat-1',1,.9,lo=45,cut=.9,pre=.05)})
 # voces: cada grito es un trozo de la toma original, con variacion de tono
-ANN=.56  # 217-290 Hz -> 120-160 Hz, como el locutor del juego
 VO={'azul':('voz-azul',{'hyah':(.17,.66),'haah':(.92,1.6),'yaah':(1.86,2.56),'ugh':(2.74,3.3),'aargh':(3.46,4.72)}),'rojo':('voz-rojo',{'hyah':(.12,.74),'haah':(1.0,1.7),'yaah':(1.94,2.64),'ugh':(2.82,3.5),'aargh':(3.54,4.64)})}
-# gritos: tal como salieron de la grabacion, sin efectos. El locutor solo baja de tono, limpio (rubberband)
-def raw(n,a,b,pitch=None):
-    if pitch:
-        k=n+str(pitch)
-        if k not in _c:
-            y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',FN[n],'-af',f'rubberband=pitch={pitch}:formant=shifted:transients=smooth','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'<f4').astype(float); _c[k]=y/np.abs(y).max()
-        x=_c[k]
-    else: x=smp(n)
+# gritos: tal como salieron de la grabacion, sin efectos. El locutor ya viene bajado de tono en voz-locutor-grave.mp3
+def raw(n,a,b):
+    x=smp(n)
     x=x[int(a*SR):int(b*SR)].copy(); e=np.abs(x); k=np.where(e>.05*e.max())[0]; x=x[max(0,k[0]-500):k[-1]+1400]; q=min(400,len(x)//4); x[:q]*=np.linspace(0,1,q); x[-q*3:]*=np.linspace(1,0,q*3); return x/np.abs(x).max(),0
 for w,(fn,sg) in VO.items():
     for n,(a,b) in sg.items(): G[f'v_{w}_{n}']=(lambda fn=fn,a=a,b=b,w=w:raw(fn,a,b))
-for n,(a,b) in {'an_r1':(0,1.2),'an_fight':(1.24,2.24),'an_r2':(2.26,3.5),'an_ko':(3.6,4.96)}.items(): G[n]=(lambda a=a,b=b:raw('voz-locutor',a,b,ANN))
+for n,(a,b) in {'an_r1':(0,1.2),'an_fight':(1.24,2.24),'an_r2':(2.26,3.5),'an_ko':(3.6,4.96)}.items(): G[n]=(lambda a=a,b=b:raw('voz-locutor-grave',a,b))
 BR=[k for k in FN if k.startswith(('breath-','gasp-'))]
 G.update({
  'jadeo_azul':lambda:L(BR,1,1.06,lo=180),'jadeo_rojo':lambda:L(BR,1,.86,lo=150),

@@ -1,0 +1,15 @@
+{
+  "name": "combate-tinta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "video": "node crear.mjs",
+    "prueba": "node crear.mjs --prueba"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "1.63.0"
+  }
+}

@@ -7,6 +7,28 @@ Corto vertical (1080x1920, 24 fps) de peleas de monigotes, animado por código. 
 - `bg.js`: escenarios pintados (texturas a brocha y tinta sobre WebGL).
 - `audio.py`: efectos por capas, sin música (requiere numpy).
 
+## Usarlo en tu ordenador
+
+1. Instala [Node.js](https://nodejs.org) (20 o superior) y [Python](https://www.python.org). En Windows marca "Add Python to PATH".
+2. Abre una terminal en esta carpeta y ejecuta una sola vez:
+
+```sh
+npm install
+python -m pip install numpy
+```
+
+3. Prueba de 5 segundos y, si va bien, el video completo:
+
+```sh
+npm run prueba
+npm run video
+```
+
+El resultado queda en `salida/`. Opciones: `node crear.mjs --gpu` (usa la tarjeta grafica), `--nucleos 4` (deja libre parte del equipo), `--salida round1.mp4`.
+Para ver la animacion al instante, sin sonido, abre `duelo.html` en Chrome.
+
+## Comandos sueltos
+
 ```sh
 node render.mjs video v.mp4            # imagen; admite desde/hasta en fotogramas
 node render.mjs events ev.json         # tiempos de los golpes
@@ -15,7 +37,7 @@ ffmpeg -i v.mp4 -i a.wav -map 0:v -map 1:a -c:v copy -af volume=-2.5dB -ar 48000
 node render.mjs sheet hoja.jpg 0 336 7 # hoja de contacto
 ```
 
-Requiere Playwright con Chromium y ffmpeg. Abrir `index.html` lo reproduce en el navegador, sin sonido.
+Abrir `index.html` lo reproduce en el navegador, sin sonido.
 
 ## Duelo (70 s, una sola toma)
 
