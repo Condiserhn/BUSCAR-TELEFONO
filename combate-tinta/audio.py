@@ -60,10 +60,33 @@ G={
  'step':lambda:L(S('footstep_concrete_00',range(5)),1,.95,lo=90),
  'thud':lambda:mixl([hol(L(PM,.35,.85,lo=60,cut=.1)),L(S('footstep_concrete_00',range(5)),.7,.8,lo=150),L(['ground_slam-5','ground_slam-2'],.8,.8,lo=300,cut=.12)],1.7),
  'orb':lambda:mixl([L('whoosh-slow-hard',.9,.7,lo=80),loop('thrusterFire_000',1.1,.5,.8,60,900,.3)])}
+CH=['chain-1','chain-2','chain-3','chain-4']
+G.update({
+ 'bolt':lambda:mixl([(lambda e:(e[0],0))(elec(.75,1)),L('gunshot-3',.75,1.25,lo=700,cut=.09,dec=18),(lambda e:(np.r_[np.zeros(int(.09*SR)),e[0]],0))(elec(.4,.6)),L('explosionCrunch_002',.35,1.2,lo=300,cut=.35)],1.7),
+ 'blink':lambda:mixl([L('zip-out-hard',.7,R.uniform(.8,1.1),lo=600),L('swish-hard',.6,1.2,lo=500),(lambda e:(e[0],0))(elec(.09,.35))]),
+ 'freeze':lambda:mixl([L(['ice-2','ice-3','ice-4'],.8,1.15,lo=250),grains(GL,30,.8,.6,1.5,2.6,1800,.1,.9),grains(['ice-1','ice-3','twig_snap-1'],16,.7,.7,1,1.7,500,.1,1)]),
+ 'icebreak':lambda:mixl([L(['porcelain-1','porcelain-5'],.8,.9,cut=.3),grains(PO,30,.9,1,.9,1.8,800,.24),grains(GL,40,1.1,.55,1.2,2.4,1500,.18,1.3),L('ice-4',.6,.9,lo=200),L('gunshot-3',.4,1,lo=400,cut=.1,dec=15)],1.6),
+ 'chain':lambda:mixl([L(CH,.9,1.05,lo=250,cut=.7,pre=.06),L(CH,.6,1.35,lo=600,cut=.45,pre=.05),L('whoosh-fast-hard',.35,.9,lo=250)]),
+ 'chaintug':lambda:mixl([L(CH,1,.85,lo=200,cut=.4),L(ML,.5,.7,lo=300,cut=.25),L('slap-1',.3,.8,lo=400,cut=.06)]),
+ 'bigcut':lambda:mixl([L(['knifeSlice','knifeSlice2'],.9,.7,lo=600,cut=.3,pre=.12),L('drawKnife2',.55,1.2,lo=1500),L('whoosh-medium-hard',.7,1.1,lo=200)],1.6),
+ 'sizzle':lambda:loop('frying_sizzle-1' if 'frying_sizzle-1' in FN else [k for k in FN if 'sizzle' in k][0],.7,1,1.2,900,12000,.05),
+ 'lighter':lambda:mixl([L([k for k in FN if k.startswith('lighter')],.9,1,lo=300,cut=.5,pre=.2),L('matchstick-1',.5,.9,lo=400,cut=.5)]),
+ 'charge2':lambda:mixl([(lambda e:(e[0]*np.linspace(.15,1,len(e[0]))/np.exp(-np.linspace(0,3.2,len(e[0]))),len(e[0])//2))(elec(.6,.12)),L('whoosh-slow-hard',.9,.8,lo=120)]),
+ 'heart':lambda:L('heartbeat-1',1,.9,lo=45,cut=.9,pre=.05)})
+def bed(n,d,lo,hi,p=1):  # fondo continuo con fundidos, del largo exacto que pide la escena
+    x=eq(smp(n),lo,hi); x=np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x); k=int(.25*SR); w=int(d*SR); y=np.zeros(w+k); i=0
+    e=np.convolve(np.abs(x),np.ones(4000)/4000,'same'); x=x/(e+.25*e.mean()+1e-6)  # nivel parejo
+    while i<w:
+        a=R.integers(0,max(1,len(x)-2*SR)); s=x[a:a+int(2*SR)].copy(); s[:k]*=np.linspace(0,1,k); s[-k:]*=np.linspace(1,0,k); s=s[:len(y)-i]; y[i:i+len(s)]+=s; i+=int(1.75*SR)
+    y=y[:w]; f=min(int(.06*SR),w//3); y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f); return y/np.abs(y).max()
+BED={'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
 C={k:[g() for _ in range(2 if k in('mega','thunder') else 7)] for k,g in G.items()}
-LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.26,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5}
+LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6}
+LB={'elecloop':.42,'fireloop':.5,'grind':.4}
 out=np.zeros((N,2)); last={}
-for t,n,v in sorted(ev['ev']):
+for t,n,v,*d in sorted(ev['ev']):
+    if n in BED:
+        x=BED[n](d[0]); i=int(t*SR); x=x[:N-i]; out[i:i+len(x)]+=(x*v*LB[n])[:,None]; continue
     if n not in C: continue
     j=(last.get(n,-1)+1+R.integers(2))%len(C[n]); last[n]=j; x,p=C[n][j]; i=int(t*SR)-p  # el pico cae justo en el fotograma
     if i<0:x=x[-i:];i=0

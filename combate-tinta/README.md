@@ -17,6 +17,10 @@ node render.mjs sheet hoja.jpg 0 336 7 # hoja de contacto
 
 Requiere Playwright con Chromium y ffmpeg. Abrir `index.html` lo reproduce en el navegador, sin sonido.
 
+## Duelo (70 s, una sola toma)
+
+`duelo.html` + `duelo.js`. Usa `FILM=duelo` delante de los comandos de `render.mjs`.
+
 ## Créditos de sonido
 
 Las grabaciones de `sonidos/` son CC0 1.0: Kenney (kenney.nl), autores de OpenGameArt y Freesound recopilados en el paquete `game-sound-effects`, y SFX Kit by Wyzowl (`@fastmotion/sfx`).

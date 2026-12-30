@@ -1,21 +1,4 @@
 'use strict';
-let SEED=1;
-function Scene(len,ch,env){const S={len,ch,env,cam:[],fx:[],imp:[],shk:[],fla:[],sfx:[],late:[]};
-  S.c=(f,o)=>{const p=S.cam[S.cam.length-1]||{};S.cam.push({f,d:o.d??p.d,yaw:o.yaw??p.yaw??0,p:o.p??p.p??3,roll:o.roll??0,lens:o.lens??1,on:o.on??p.on??'mid',dx:o.dx,dy:o.dy,sm:o.sm,cut:o.cut})};
-  S.f=(t,f,o)=>S.late.push(()=>{for(const k of['p','a','b'])if(typeof o[k]=='function'&&t!='beam')o[k]=o[k]();S.fx.push({t,f,seed:SEED++*37%9973,...o})});
-  S.snd=(f,n,v=1)=>S.sfx.push([f,n,v]);S.shake=(f,a)=>S.shk.push({f,a});
-  // golpe completo: estallido + sacudida + sonido
-  S.hit=(f,F,j,o={})=>{const p=()=>F.joints(f)[j],w=o.pw??1;S.f('burst',f,{p,s:.62*w,c:o.c||'cy',dur:5+3*w});S.shake(f,(o.sh??12)*w);S.snd(f-3,'whoosh',.35+.2*w);S.snd(f,o.snd||(w>1.3?'heavy':'punch'),Math.min(1,.5+.3*w));if(o.c=='fi')S.snd(f,'fire',.5*w);if(o.c=='cy')S.snd(f,'zap',.4*w);if(o.c=='st')S.snd(f,'clang',.8);
-    if(o.ring)S.f('ring',f,{p,s:o.ring,n:o.n||[1,.25,.15],...(o.rc||{})})};
-  S.impact=(f,n,F,j,o={})=>S.late.push(()=>{S.imp.push({f,n,p:Array.isArray(F)?F:F.joints(f)[j],s:o.s||1.1,seed:SEED++*37%9973,...o});});
-  S.slam=(f,p,o={})=>{const s=o.s||2.2;S.f('crack',f,{p:()=>{const q=typeof p=='function'?p():p;return[q[0],0,q[2]]},s,pit:o.pit,rings:o.rings??1,col:o.col});S.f('dust',f,{p,s:s*.75,col:o.dc,n:20,back:1});S.f('rocks',f,{p,n:o.n||14,s:.55+s*.16,sz:(.5+s*.2)*(o.rsz||1),col:o.rc});S.shake(f,o.sh||30);S.snd(f,'boom',.9);S.snd(f,'crash',.6);S.snd(f+3,'rubble',.7)};
-  S.done=()=>{S.late.forEach(x=>x());return S};return S}
-
-const BLUE='#2a6cb4',RED='#d01f38';
-const mkR=n=>new Fighter({name:'rojo',col:hex(RED),acc:[255,120,96],scarf:hex('#2b1c2c'),seed:n});
-const mkB=()=>new Fighter({name:'azul',col:hex(BLUE),acc:[70,225,255],seed:1});
-const pulse=(f,a)=>a.reduce((m,[x,k,d])=>Math.max(m,f>=x&&f<x+d?k*(1-(f-x)/d):0),0);
-
 /* ===================== I. RAYO vs GRAVEDAD ===================== */
 function scene1(){const B=mkB(),R=mkR(4);
   const S=Scene(336,[B,R],()=>({kind:'void'}));
@@ -139,10 +122,5 @@ function scene3(){const B=mkB(),K=mkR(2);
   S.f('dust',207,{p:[0,.1,3],s:2.8,dur:60,n:14,back:1,col:[200,184,150],up:.4});S.snd(250,'hum',.6);S.snd(268,'ignite',.8);S.snd(268,'zap',.6);S.snd(272,'riser',1);S.f('ring',276,{p:[2.95,.05,0],s:2.6,n:[0,1,0],c:[255,130,30],g:[255,190,60],dur:14});S.f('ring',276,{p:[-2.95,.05,0],s:2.6,n:[0,1,0],c:[60,220,255],g:[120,240,255],dur:14});
   S.snd(300,'dash',1);S.f('lines',301,{dur:12,a:0,n:50});S.impact(313,3,B,'handA',{c:'cy',s:1.4});S.snd(313,'heavy',1);S.snd(313,'boom',1);return S.done()}
 
-const SC=[scene1(),scene2(),scene3()];
-{const S=SC[2],a=222,n=44,k=1.72;S.len=336-Math.round(n*(k-1));S.map=f=>f<a?f:f<a+n?a+(f-a)*k:f+n*(k-1);S.inv=f=>f<a?f:f<a+n*k?a+(f-a)/k:f-n*(k-1)}
-const TOTAL=SC.reduce((a,s)=>a+s.len,0);
-// un tajo por cada movimiento rapido de la espada, en el fotograma de maxima velocidad de la punta
-for(const S of SC)for(const F of S.ch)if(F.sword){const v=f=>{if(F.hide&&(F.hide(f)||F.hide(f-1)))return 0;const a=F.joints(f+.5),b=F.joints(f-.5);return Math.hypot(...[0,1,2].map(i=>(a.tip[i]-a.handA[i])-(b.tip[i]-b.handA[i])))};let last=-9;for(let f=1;f<S.len-1;f++){const c=v(f);if(c>.28&&c>=v(f-1)&&c>v(f+1)&&f-last>3){S.sfx.push([f,'slash',Math.min(1,.55+c*.45)]);last=f}}}
-window.EVENTS=()=>{let o=0;const r=[];for(const s of SC){for(const[f,n,v]of s.sfx)r.push([(o+(s.inv?s.inv(f):f))/FPS,n,v]);o+=s.len}return r};
-window.seek=f=>{f=clamp(f,0,TOTAL-1);let i=0;while(f>=SC[i].len){f-=SC[i].len;i++}main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;render(SC[i],SC[i].map?SC[i].map(f):f)};
+{const L=[scene1(),scene2(),scene3()];{const S=L[2],a=222,n=44,k=1.72;S.len=336-Math.round(n*(k-1));S.map=f=>f<a?f:f<a+n?a+(f-a)*k:f+n*(k-1);S.inv=f=>f<a?f:f<a+n*k?a+(f-a)/k:f-n*(k-1)}
+build(L)}
