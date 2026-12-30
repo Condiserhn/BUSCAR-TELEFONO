@@ -38,6 +38,20 @@ def elec(d,g):
     i=R.uniform(.2,4.2); x=smp('electric-1')[int(i*SR):int((i+d)*SR)]; x=x*np.exp(-np.linspace(0,3.2,len(x))); return eq(x/np.abs(x).max(),500)*g,0
 def loop(n,d,g,p,lo,hi,a=.12):
     x,_=L(n,1,p,lo=lo,hi=hi); i=R.integers(0,max(1,len(x)-int(d*SR))); x=x[i:i+int(d*SR)].copy(); t=np.linspace(0,1,len(x)); x*=np.minimum(1,t/a)*(1-t)**1.3; return x/np.abs(x).max()*g,int(a*len(x))
+# hueso roto, medido en las referencias: peso grave que aguanta ~0.3 s, chasquido seco principal y 5-7 crujidos irregulares que bajan; agudos 10-15 dB por debajo
+def hueso():
+    CR=['twig_snap-1','twig_snap-2']+S('wood_chop-',range(1,6)); CF=S('chop_food-',range(1,8)); n=int(.75*SR); y=np.zeros(n); P=int(.05*SR)
+    def put(l,t,g):
+        x,p=l; i=P+int(t*SR)-p
+        if i<0: x=x[-i:]; i=0
+        x=x[:n-i]; y[i:i+len(x)]+=x*g
+    put(L(['explosionCrunch_000','explosionCrunch_001'],1,.6,hi=150,lo=38,cut=.42),0,.95); put(L(SL,1,.62,lo=50,hi=420,cut=.2),0,.55)
+    put(L(['twig_snap-1','twig_snap-2'],1,.72,lo=250,hi=3600,cut=.07,pre=.004),0,.8); put(L(S('wood_chop-',range(1,6)),1,.8,lo=350,hi=3000,cut=.07,pre=.004),.006,.6)
+    t=.045
+    for k in range(int(R.integers(5,8))):
+        put(L(CR if k%2 else CF,1,R.uniform(.62,.9),lo=300,hi=3200,cut=.045,pre=.004),t,R.uniform(.38,.62)*(1-.09*k)); t+=R.uniform(.022,.055)
+    put(L(['twig_snap-1','twig_snap-2'],1,.6,lo=250,hi=2800,cut=.08,pre=.004),t+.03,.5)
+    y=np.tanh(y*1.5); return y/np.abs(y).max(),P
 RK=['hammer-2','ground_slam-3','ground_slam-5','chop','twig_snap-1','twig_snap-2','ground_slam-2','ice-2']
 def hol(a,db=-10): x=dip(a[0],db=db); return x/np.abs(x).max()*np.abs(a[0]).max(),a[1]
 G={
@@ -89,7 +103,7 @@ G.update({
  'slowin':lambda:mixl([L('whoosh-slow-hard',.9,.5,lo=40,hi=1400),L('heartbeat-1',.6,.7,lo=35,cut=.8,pre=.04)],1.2),'slowout':lambda:mixl([L('whoosh-fast-hard',.9,.8,lo=120),L('whoosh-medium-hard',.5,1.2,lo=200)],1.2),
  'squish':lambda:mixl([L(S('squish-',range(1,6)),.8,.95,lo=180,cut=.22),L(S('splash-',range(1,6)),.35,1.3,lo=500,cut=.16)]),
  'stab':lambda:mixl([L(['knifeSlice','knifeSlice2'],.8,.8,lo=700,cut=.14,pre=.05),L(S('squish-',range(1,6)),.9,.85,lo=140,cut=.28),L([k for k in FN if k.startswith('chop_food')],.5,.9,lo=300,cut=.14),L(S('splash-',range(1,6)),.4,1.2,lo=500,cut=.2)],1.7),
- 'bone':lambda:mixl([L(['twig_snap-1','twig_snap-2'],1,.55,lo=120,cut=.3),L(['porcelain-1','porcelain-5'],.4,.6,lo=300,cut=.2),L(SL,.8,.7,lo=90,cut=.3),grains(['twig_snap-1','twig_snap-2'],9,.4,.6,.5,1.1,250,.1),L(S('squish-',range(1,6)),.5,.8,lo=150,cut=.3)],2)})
+ 'bone':lambda:hueso()})
 def bed(n,d,lo,hi,p=1):  # fondo continuo con fundidos, del largo exacto que pide la escena
     x=eq(smp(n),lo,hi); x=np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x); k=int(.25*SR); w=int(d*SR); y=np.zeros(w+k); i=0
     e=np.convolve(np.abs(x),np.ones(4000)/4000,'same'); x=x/(e+.25*e.mean()+1e-6)  # nivel parejo

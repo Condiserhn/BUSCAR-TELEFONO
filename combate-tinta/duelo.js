@@ -163,7 +163,7 @@ mv(R,1495,'throwc',{e:'in2'});S.snd(1495,'chain',1);const PV=[HX-.3,5.6,.1];cons
 S.f('chain',1503,{F:R,out:1,to:f=>PV,end:1527,wave:0,noTip:1});S.f('chain',1503,{F:R,o:f=>PV,out:1,to:f=>B.joints(f).neck,end:1527,wave:0});mv(R,1504,'pullc',{h:near(180,last(R).h),e:'out'});mv(R,1510,[40,-20,30,-20,50,20,50,4,-40,-54,40],{e:'in2'});S.snd(1505,'chaintug',1);S.snd(1507,'chain',1);
 mv(B,1511,'limp',{x:PV[0]-.15,y:2.5,rot:8,e:'in2'});mv(B,1517,'limp',{x:PV[0]+.12,y:2.4,rot:-9,e:'io'});mv(B,1523,'limp',{x:PV[0]-.05,y:2.45,rot:5,e:'io'});S.snd(1513,'chaintug',.7);S.snd(1516,'jadeo_azul',1);
 mv(R,1517,'start',{x:PV[0]+2.6,e:'out'});mv(R,1523,'tuck',{x:PV[0]+1.9,y:1.7,e:'out'});S.vox(1521,R,'yaah',1);atk(1527,R,B,'fly','hup',{y:2.3,yD:2.4,pw:2,sh:28,push:.6});S.impact(1527,3,R,'footA',{c:'fi',s:1.3});S.snd(1527,'chain',.8);
-mv(B,1536,'fall',{x:HX-2.6,y:.05,rot:-70,e:'in2'});S.snd(1536,'thud',1);S.f('dust',1536,{p:[HX-2.6,.1,0],s:1.2,col:[150,168,174],back:1});S.shake(1536,14);mv(R,1534,'land',{x:HX+1.4,e:'in2'});mv(B,1545,'kneel',{rot:0,e:'io'});mv(R,1545,'angry',{e:'io'});S.snd(1539,'jadeo_azul',1);S.snd(1541,'jadeo_rojo',1);
+mv(B,1536,'fall',{x:HX-2.6,y:.05,rot:-70,e:'in2'});S.snd(1536,'thud',1);S.f('dust',1536,{p:[HX-2.6,.1,0],s:1.2,col:[150,168,174],back:1});S.shake(1536,14);mv(R,1534,'land',{x:HX+1.4,e:'in2'});mv(B,1545,'kneel',{rot:0,e:'io'});mv(R,1545,'angry',{e:'io'});
 tp(1549,B,HX-3,0,0,'land',{n:3.5});tp(1549,R,HX+3,0,0,'land',{n:3.5});S.snd(1547,'blink',1);
 /* ===== 14. Un solo cruce ===== */
 mv(B,1566,'iai',{e:'io'});mv(R,1566,'start',{e:'io'});S.snd(1554,'charge2',.9);for(let i=0;i<6;i++)S.f('bolt',1558+i*6,{a:J(B,'mid',1560+i*6),b:[HX-3+(h1(i)-.5)*4,h1(i+9)*3.4,(h1(i+5)-.5)*2],dur:5,s:.035,br:2});S.f('rage',1556,{F:R,end:1599,k:1});S.snd(1556,'fireloop',.8,40);S.snd(1556,'elecloop',.7,40);hold(B,1592);hold(R,1592);
@@ -197,7 +197,7 @@ S.hud=makeHud(S,{show:[-20,1840],wins:[[],[1686]],from:80,clock:[[91,1682]],sign
 S.outs=[[5,'an_r1',1],[39,'an_fight',1]];S.snd(1685,'an_ko',1);
 // rabia, esfuerzo y cansancio
 S.vox(66,B,'haah',.6);S.vox(340,B,'yaah',.9);S.vox(576,R,'aargh',1);S.snd(577,'rugido',.7);S.vox(867,B,'yaah',1);S.vox(869,R,'yaah',1);S.vox(1138,B,'yaah',.9);S.vox(1186,R,'yaah',.9);S.vox(1592,B,'yaah',1);S.vox(1593,R,'haah',1);
-S.vox(410,R,'aargh',.9);S.vox(1066,B,'aargh',.9);S.vox(1671,B,'aargh',1);for(const[f,n]of[[196,'azul'],[300,'azul'],[322,'azul'],[514,'rojo'],[534,'rojo'],[552,'rojo'],[709,'azul'],[944,'azul'],[1108,'azul'],[1122,'azul'],[1346,'azul'],[1552,'rojo'],[1564,'azul'],[1626,'azul'],[1642,'rojo'],[1654,'azul'],[1690,'azul']]){S.snd(f,'jadeo_'+n,.8);(n=='azul'?B:R).mouths.push({f,d:14,t:'pant'})}
+S.vox(410,R,'aargh',.9);S.vox(1066,B,'aargh',.9);S.vox(1671,B,'aargh',1);for(const[f,n]of[[196,'azul'],[300,'azul'],[322,'azul'],[514,'rojo'],[534,'rojo'],[552,'rojo'],[709,'azul'],[944,'azul'],[1108,'azul'],[1122,'azul'],[1346,'azul'],[1552,'rojo'],[1564,'azul'],[1626,'azul'],[1642,'rojo'],[1654,'azul'],[1690,'azul']]){if(f<1539)S.snd(f,'jadeo_'+n,.8); /* final sin jadeos: solo gritos */(n=='azul'?B:R).mouths.push({f,d:14,t:'pant'})}
 for(const h of[[1670,1],[1676,1.2],[1681,1.4]])S.fx.push({t:'blood',f:h[0]+.4,p:B.joints(h[0]).mid,d:[1,0,.2],k:h[1]*.8,fan:2.2,seed:h[0]%997});for(const f of[1670,1676,1681])S.snd(f,'stab',1);
 S.len=1920;return S}
 build([duelo()]);

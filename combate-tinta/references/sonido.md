@@ -18,6 +18,10 @@ FILM=round2 node render.mjs events ev.json && python3 audio.py ev.json a.wav
 - `S.vox(f,F,'hyah'|'haah'|'yaah'|'ugh'|'aargh',vol)` grita con su voz y abre la boca; evita que se pisen.
 - Locutor: `an_r1 an_r2 an_fight an_ko`
 
+## Huesos rotos (`bone`)
+
+Medido en los videos de referencia del usuario: por debajo de 150 Hz el golpe aguanta unos 300 ms; a la vez suena un chasquido seco (600-1500 Hz) y le siguen 5 a 7 crujidos irregulares cada 20-55 ms, cada vez mas flojos. Lo que pasa de 4 kHz queda 10-15 dB por debajo. La version anterior llevaba porcelana y chapoteo, sonaba aguda y no gusto. Se construye en `hueso()` de `audio.py`.
+
 ## Voces nuevas
 
 Hay voces para Azul, Rojo y el locutor (Round 1, Round 2, Fight, K.O.). Para "Round 3", "Final Round" u otro personaje:
