@@ -345,7 +345,7 @@ function world(S,f){camAt(S,f);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
   if(E.dark){g.fillStyle=rgb([14,10,16],E.dark);g.fillRect(-2600,-3200,5200,6400)}
   if(S.fondo)S.fondo(f);
   const live=S.fx.filter(e=>f>=e.f&&(!E.world||TOPFX[e.t]||e.t=='blink'||E.world(e.f)===E.world(f)));const wn=E.world?E.world(f):null,ow=e=>!E.world||E.world(e.f)===wn;const pz=e=>e.p&&!Array.isArray(e.p)?0:e.p?e.p[2]:0;for(const e of live)if(DEC[e.t]&&ow(e)&&!(E.holes&&((pz(e)>21.5&&cam.pos[2]<11)||(pz(e)<11&&cam.pos[2]>21.5))))FX[e.t](e,f-e.f,f);
-  for(const F of S.ch)if(!F.hidden(f)){const h=F.joints(f).hip,ps=[],k=clamp(1-h[1]/5);for(let i=0;i<20;i++){const a=i/20*6.283;ps.push([h[0]+Math.cos(a)*.5*(1.4-k*.4),.005,h[2]+Math.sin(a)*.2])}if(poly(ps)){g.fillStyle=rgb([50,42,34],.2*k);g.fill()}}
+  for(const F of S.ch)if(!F.hidden(f)){const h=F.joints(f).hip,ps=[],k=clamp(1-h[1]/5);if(h[1]<-.4)continue;for(let i=0;i<20;i++){const a=i/20*6.283;ps.push([h[0]+Math.cos(a)*.5*(1.4-k*.4),.005,h[2]+Math.sin(a)*.2])}if(poly(ps)){g.fillStyle=rgb([50,42,34],.2*k);g.fill()}}
   for(const e of live)if(e.back||BACKFX[e.t])FX[e.t](e,f-e.f,f);
   figs(S,f,{});for(const e of live)if(!e.back&&!BACKFX[e.t]&&!DEC[e.t]&&!TOPFX[e.t])FX[e.t](e,f-e.f,f);for(const e of live)if(TOPFX[e.t])FX[e.t](e,f-e.f,f);if(S.over)S.over(f);
   // copos y ceniza en el aire del bosque
