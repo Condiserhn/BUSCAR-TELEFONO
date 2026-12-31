@@ -348,5 +348,130 @@
 "voz-nova",
 3.35,
 4.62
+],
+"v_umbrak_hyah": [
+"voz-umbrak",
+0.12,
+0.86
+],
+"v_umbrak_haah": [
+"voz-umbrak",
+1.1,
+1.92
+],
+"v_umbrak_yaah": [
+"voz-umbrak",
+2.13,
+2.96
+],
+"v_umbrak_ugh": [
+"voz-umbrak",
+3.11,
+3.91
+],
+"v_umbrak_aargh": [
+"voz-umbrak",
+3.9,
+5.17
+],
+"v_drako_hyah": [
+"voz-drako",
+0.15,
+0.66
+],
+"v_drako_haah": [
+"voz-drako",
+0.86,
+1.55
+],
+"v_drako_yaah": [
+"voz-drako",
+1.75,
+2.46
+],
+"v_drako_ugh": [
+"voz-drako",
+2.58,
+3.16
+],
+"v_drako_aargh": [
+"voz-drako",
+3.26,
+4.5
+],
+"v_venox_hyah": [
+"voz-venox",
+0.11,
+0.86
+],
+"v_venox_haah": [
+"voz-venox",
+1.07,
+1.9
+],
+"v_venox_yaah": [
+"voz-venox",
+2.09,
+2.93
+],
+"v_venox_ugh": [
+"voz-venox",
+3.05,
+3.86
+],
+"v_venox_aargh": [
+"voz-venox",
+3.84,
+5.1
+],
+"v_sayra_hyah": [
+"voz-sayra",
+0.13,
+0.64
+],
+"v_sayra_haah": [
+"voz-sayra",
+0.85,
+1.53
+],
+"v_sayra_yaah": [
+"voz-sayra",
+1.73,
+2.43
+],
+"v_sayra_ugh": [
+"voz-sayra",
+2.56,
+3.13
+],
+"v_sayra_aargh": [
+"grito-sayra",
+0,
+1.47
+],
+"v_varga_hyah": [
+"voz-varga",
+0.14,
+0.68
+],
+"v_varga_haah": [
+"voz-varga",
+0.9,
+1.62
+],
+"v_varga_yaah": [
+"voz-varga",
+1.84,
+2.58
+],
+"v_varga_ugh": [
+"voz-varga",
+2.72,
+3.32
+],
+"v_varga_aargh": [
+"grito-varga",
+0,
+1.65
 ]
 }

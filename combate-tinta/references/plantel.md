@@ -1,4 +1,4 @@
-# Plantel: ocho luchadores con golpes ya montados
+# Plantel: trece luchadores con golpes ya montados
 
 El usuario los pidio enviando fichas y dibujos de un videojuego conocido. Son **version propia**: nombre, emblema y traje distintos. Nunca uses los nombres, logos ni emblemas originales, tampoco en descripciones o hashtags, ni los acerques mas a los dibujos. MAX es el nombre que eligio el usuario; los otros siete son propuestas mias y el puede cambiarlos (en pantalla: `label`).
 
@@ -12,6 +12,19 @@ El usuario los pidio enviando fichas y dibujos de un videojuego conocido. Son **
 | KRAGOR, emperador del martillo | `kragor.js` | `vest:KRAGOR,tam:1.26,margen:1.7,sword:1,largo:1.5,lanza:1`, `alc` | `kragor` / `mo` / morado | `PoderKragor`: grito, martillo, lanza, embestida, orbes, roba, azote, final |
 | SKARN, salvaje de cuchillas | `skarn.js` | `vest:SKARN` | `skarn` / `rd` / rojo | `PoderSkarn`: saca, tajos, chispa, carga, giro, salto, empala, ruge |
 | NOVA, estrella de cine | `nova.js` | `vest:NOVA` | `nova` / `ve` / verde | `PoderNova`: patada, gancho, bolas, bajo, sombra, acro, final (claqueta) |
+
+Segunda tanda (tambien version propia; nombres propuestos por mi):
+
+| Nombre | Archivo | Voz / color / tono | Helper y golpes |
+|---|---|---|---|
+| UMBRAK, sombra viva | `umbrak.js` | `umbrak` / `mo` / sombra | `PoderUmbrak`: clon, placaje, desliza, portales, garras, orbes, caida, final (eclipse y seis dobles). `FX.doble`, `FX.portal`, `FX.charco`, `FX.brazos` |
+| DRAKO, monje del dragon | `drako.js` | `drako` / `fi` / infierno | `PoderDrako`: bolas, vuelo, bici, shaolin, destello, ascenso, final (dragon gigante). `FX.dragon` con `at(f)` |
+| VENOX, lagarto de acido | `venox.js` | `venox` / `ve` / acido | `PoderVenox`: lengua, latigo, acido, esfera, invisible, garras, desliza, final (fauces). `F.fauce` abre la boca |
+| SAYRA, asesina de los sai | `sayra.js` | `sayra` / `mg` / magenta | `PoderSayra`: sais, cielo, rodar, danza, mordida, clavada, final (boca de colmillos). `F.colmillo` baja la mascara |
+| VARGA, reina de cuatro brazos | `varga.js`, `tam:1.34,margen:1.9` | `varga` / `or` / oro | `PoderVarga`: cuatro, palmada, azote, aplasta, molinete, sismo, final (meteoro) |
+
+Todos estan en `FICHA` (`torneo.js`), listos para `torneo({a,b,...,v:3})`. Presentacion: `presenta.sh salida NOMBRE` o `FILM=presenta Q=NOMBRE node render.mjs sheet ...`; el catalogo esta en `presenta.js`. En `S.hit(f,F,j)`, `j='mid'` significa que F es quien **recibe**; para el atacante usa mano o pie.
+Las voces nuevas salen de otras con el tono cambiado (sin generador de voces en esa sesion): se pueden sustituir.
 
 ## Uso
 ```js

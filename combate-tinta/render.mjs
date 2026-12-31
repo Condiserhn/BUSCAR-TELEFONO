@@ -3,7 +3,7 @@ import {createRequire} from 'module';import {spawn} from 'child_process';import 
 const {chromium}=createRequire(import.meta.url)('playwright');const D=path.dirname(fileURLToPath(import.meta.url));
 const [mode,out,a,b,st,sc]=process.argv.slice(2);// en tu PC: GPU=1 usa la tarjeta grafica; NUCLEOS=n limita los procesos en paralelo
 const GPU=process.env.GPU==='1',br=await chromium.launch(GPU?{args:['--enable-gpu','--ignore-gpu-blocklist']}:{});
-const page=async()=>{const p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>/GPU stall/.test(m.text())||console.log(m.text()));await p.goto(pathToFileURL(path.join(D,(process.env.FILM||'index')+'.html')).href+(process.env.NUM?'?n='+process.env.NUM+(process.env.V?'&v='+process.env.V:'')+(process.env.SEM?'&s='+process.env.SEM:''):''));await p.evaluate(()=>Promise.all([...document.fonts].map(f=>f.load())));return p};
+const page=async()=>{const p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>/GPU stall/.test(m.text())||console.log(m.text()));await p.goto(pathToFileURL(path.join(D,(process.env.FILM||'index')+'.html')).href+(process.env.Q?'?q='+process.env.Q:'')+(process.env.NUM?'?n='+process.env.NUM+(process.env.V?'&v='+process.env.V:'')+(process.env.SEM?'&s='+process.env.SEM:''):''));await p.evaluate(()=>Promise.all([...document.fonts].map(f=>f.load())));return p};
 const grab=(p,f,q=.95)=>p.evaluate(([f,q])=>{seek(f);return document.getElementById('c').toDataURL('image/jpeg',q).slice(23)},[f,q]).then(s=>Buffer.from(s,'base64'));
 const p0=await page(),TOTAL=await p0.evaluate('TOTAL');
 if(mode=='events')fs.writeFileSync(out,JSON.stringify({total:TOTAL/24,ev:await p0.evaluate('EVENTS()')}));
