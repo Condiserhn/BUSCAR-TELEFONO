@@ -44,10 +44,11 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 - **Luz y poderes de nivel profesional.** El usuario sintio que faltaban chispas y efectos de camara. Usa siempre `Luz(S,...)`: fondo oscuro tintado, colores intensos, auras, sellos, chispas en cada golpe y camara que reacciona (seccion "Luz, color y poderes" de `references/coreografia.md`). Toma la tecnica de los videos de ejemplo, no sus personajes.
 - **Sangre solo en el instante del golpe.** Desaparece enseguida y nunca queda en cuerpos ni suelo, para reducir el riesgo de que TikTok retire el video.
 - **Dos escenarios en cada pelea, siempre.** Se empieza en uno y, hacia la mitad, un golpe hace que atraviesen algo (techo, pared, suelo) y salgan en el segundo, donde se quedan hasta el final. Ni cero cambios ni mas de uno. Tiene que verse el momento de traspasar: rotura, camara siguiendolos y llegada con escombros. Faltó en Ares contra Atenea y el usuario lo echó en falta cuando ya la habia publicado; comprueba en las hojas de contacto que ambos escenarios salen antes de entregar. Usa `C.breakTo`.
+- **Pelean con el escenario.** El usuario lo pidio expresamente: que un golpe mande al rival contra la piramide, que rompan estatuas, sarcofagos, paredes o arboles. Pon al menos dos choques grandes en cada escenario, con hueco, escombros que quedan en el suelo y alguien que use un trozo como arma. Herramientas en `entorno.js` (seccion "Romper el escenario" de `references/coreografia.md`).
 - **Contraste de personalidades:** cada luchador con su poder, su arma y su caracter. Zero ataca con rayo, hielo y espada; Alacran es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.
 - **Voces acordes al personaje:** gritos de mujer para ellas y de hombre para ellos.
 - **Los golpes se tienen que ver:** el destello detras del punio, reaccion clara y barra que baja poco con golpes suaves y mucho con los fuertes.
-- **Camara lenta con objetos flotando** y contorno brillante. Un momento gris y en silencio por video tiene fuerza; varios lo gastan.
+- **Camara lenta con objetos flotando** y contorno brillante. No uses tramos grises ni mudos (`g:1` en `C.time`): al usuario le parecio que el video se quedaba "como mudo" justo en los mejores golpes. La camara lenta lleva siempre color y sonido.
 - **Decorados propios.** Nada de edificios amarillos: el usuario no quiere que parezca copiado de otro canal. Si dan un video de referencia, toma ritmo y tecnica, no sus personajes ni sus fondos.
 
 ## Serie Zero contra Alacrán

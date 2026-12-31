@@ -31,7 +31,7 @@ mv(B,330,'stand',{e:'io'});hold(R,430);mv(B,430,'stand',{e:'lin'});
 /* ----- camara: una sola toma ----- */
 cam(0,{on:'mid',d:4.2,yaw:30,p:-3,dy:.35,roll:4});cam(14,{on:'mid',d:3.6,yaw:4,p:-1,dy:.4,roll:-3});cam(40,{on:'mid',d:4.4,yaw:-20,p:2,dy:.35});cam(98,{on:1,d:3.6,yaw:-42,p:-5,dy:.4});cam(122,{on:'mid',d:6,yaw:-10,p:1,dy:.4});cam(142,{on:'mid',d:4.4,yaw:14,p:-3,dy:.4,roll:-3});cam(172,{on:'mid',d:4.4,yaw:36,p:1,dy:.35});cam(210,{on:'mid',d:5.2,yaw:-6,p:7,dy:.4,roll:3});cam(240,{on:0,d:5,yaw:24,p:-5,dy:.9});cam(256,{on:'mid',d:4,yaw:2,p:0,dy:.4});cam(260,{on:1,d:4.4,yaw:4,p:0,dy:.3});cam(272,{on:'mid',d:3.9,yaw:-6,p:0,dy:.4});cam(296,{on:'mid',d:4.2,yaw:-34,p:0,dy:.35,roll:-3});cam(318,{on:'mid',d:5,yaw:-8,p:-5,dy:.4});cam(352,{on:0,d:3.4,yaw:20,p:-2,dy:.4});cam(430,{on:0,d:8,yaw:46,p:16,dy:1});
 /* ----- tiempo, vida y marcador ----- */
-C.time(DUR,[[6,11,8,{y:18}],[99,106,5,{y:14}],[259.4,259.8,162,1],[312.5,317,7,{y:-14}],[318,319.4,18,{g:1}],[350,430,1]]);
+C.time(DUR,[[6,11,8,{y:18}],[99,106,5,{y:14}],[259.4,259.8,162,1],[312.5,317,7,{y:-14}],[318,321,8,{y:10}],[350,430,1]]);
 C.life(.72,1); // danio total de [izquierda, derecha]; 1 = pierde
 const KO=328;S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:32,t:ROUND,size:160},{o:38,d:24,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:KO+34,d:50,t:ROUND,size:92,y:392},{f:KO+37,d:46,t:GANA+' GANA',size:GANA.length>9?96:120,c:GANA===B.label?'#6fb0f0':'#f0606c',y:520}]});
 S.outs=[[5,'__VOZ__',1],[39,'an_fight',1]];S.snd(KO+1,'an_ko',1);

@@ -4,6 +4,7 @@ Corto vertical (1080x1920, 24 fps) de peleas de monigotes, animado por código. 
 
 - `engine.js`: esqueleto, cámara, estelas, rayos, fuego, fotogramas de impacto y escenarios.
 - `luz.js`: color, resplandor, auras, poderes, chispas y golpes de cámara.
+- `entorno.js`: objetos, paredes y bloques que se rompen.
 - `coreo.js`: órdenes de coreografía. `duelo.js`, `ares.js` y `kitanna.js`: peleas terminadas. `plantilla.js`: punto de partida.
 - `traje.js`, `dioses.js`, `hueso.js`: vestuario, dioses y roturas en rayos X.
 - `bg.js`: escenarios pintados (texturas a brocha y tinta sobre WebGL).

@@ -15,7 +15,7 @@ Orden del archivo: personajes → `Scene` y `Coreo` → poderes y gestos → pel
 `C.time(segundos,[[desde,hasta,factor,opciones],...],inicio)`
 
 - Factor mayor que 1 = lento; menor que 1 = agil. Entre tramos el tiempo es normal. Los tramos van ordenados y sin solaparse.
-- `{y:16}` hace girar la camara durante la lentitud; `{g:1}` la deja gris y en silencio total; `1` en vez de opciones marca un plano de rayos X.
+- `{y:16}` hace girar la camara durante la lentitud; `{g:1}` la deja gris y muda (no lo uses: al usuario no le gusta); `1` en vez de opciones marca un plano de rayos X.
 - El **ultimo tramo** se ajusta solo para clavar la duracion. Su factor deberia quedar entre 0.6 y 1.7. Si avisa "faltan N fotogramas", escribe mas pelea; si "sobran", recorta.
 - Tramos de 1 a 5 fotogramas con factor 5 a 18 dan camara lenta de 1 a 2 s. Lo normal son 4 a 6 en 80 s.
 
@@ -93,6 +93,18 @@ Para los que no aparecen en `plantilla.js`, copia una llamada real: `grep -o "S.
 Receta de un poder: primer plano contrapicado del que carga (`d` 3, `yaw` +-35 hacia su cara, `p` -9, `roll` 8) con aura, sello y `X.poder` 8 fotogramas antes; disparo con `X.golpe` y lineas; plano abierto para ver el efecto. Entre poderes deja descansar el color, o ninguno destaca. En los tramos grises usa `retardo:4.1` en `S.slam` para que la onda no tape al luchador.
 
 Medidas de los videos que el usuario puso de ejemplo de color profesional: saturacion media 0,63-0,78 y centro entre 2,4 y 2,6 veces mas claro que los bordes. Sin `luz.js` esto daba 0,35 y 1,3.
+
+## Romper el escenario (`entorno.js`)
+
+| Efecto | Uso |
+|---|---|
+| `S.f('objeto',de,{n,x,z,w,h,rompe,dir,alt,m,back:1})` | una pieza de `bg.js` (`obel`, `anubis`, `sarc`, `sarcm`, `T1`...) que estalla en `rompe` y deja los trozos en el suelo. `m` es el tinte del mundo en `Luz`. Si la pieza ya esta en `PR`, ocultala con `BG.oculta.add(mundo+x)` |
+| `S.f('crater',f,{p,v,s:q=>radio,back:1})` | hueco con grietas en una pared; `v` es la direccion que sube por ella |
+| `S.f('bloques',f,{p,n,sz,s,d,v,col,desde,end})` | piedras con volumen que saltan, ruedan y se quedan |
+| `S.f('bloque',f,{at,an,tam,end})` | un bloque controlado: para lanzarlo o partirlo |
+| `BG.pir={x,z,m,h}` | piramide solida cercana en `egipto` |
+
+`kitanna.js` trae `rompe(...)` (objeto + polvo + chispas + sonido + camara), `choca` (pared) y `sarco`. El luchador vuela con `mv(R,q,'grabbed',{x,y,z,rot,e:'lin'})`, el choque lleva camara lenta desde `q+.3`, y despues vuelve a `z:0` de un salto o una carga. `back` decide si se dibuja detras de los luchadores: cambialo cuando estos cambien de profundidad.
 
 ## Roturas de hueso (`hueso.js`)
 

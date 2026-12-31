@@ -136,13 +136,13 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces
     for n,(fn,a,b) in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces.json'))).items():
         if fn not in FN: sys.exit(f'voces.json: falta sonidos/{fn}.mp3')
         G[n]=(lambda fn=fn,a=a,b=b:raw(fn,a,b))
-BED={'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
+BED={'lento':lambda d:np.clip((bed('thrusterFire_000',d,35,420,.6)*.8+bed('whoosh-slow-hard',d,120,1600,.55)*.6)*np.linspace(.45,1,int(d*SR)),-1,1),'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
 AV=set()
 C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
 LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
 for w in VO:
     for n,v in {'hyah':.5,'haah':.5,'yaah':.62,'ugh':.5,'aargh':.62}.items(): LV[f'v_{w}_{n}']=v
-LB={'elecloop':.42,'fireloop':.5,'grind':.4}
+LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4}
 out=np.zeros((N,2)); last={}
 MUTE=[]
 for t,n,v,*d in sorted(ev['ev']):

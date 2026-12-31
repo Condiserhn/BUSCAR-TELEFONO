@@ -57,7 +57,7 @@ const slam0=S.slam;S.slam=(f,p,x={})=>{slam0(f,p,x);const c=x.tono||'oro',s=x.s|
 /* ----- acabado de cada fotograma ----- */
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')},sm=mk(270,480),sb=mk(270,480),ca=mk(W,H),cb=mk(W,H);
 S.acabado=(f,im)=>{const ray=S.hp>0,C=main.canvas,w=mun(f);let b=0,cr=0;if(!im&&!ray)for(const e of S.golpes){const u=f-e.f;if(u>=0&&u<7){b=Math.max(b,e.b*(1-u/4));cr=Math.max(cr,e.c*(1-u/7))}}g.setTransform(1,0,0,1,0,0);
-  {const q=S.slow>0?.25:1;b*=q;cr*=q}if(b>.18){ca.globalAlpha=1;ca.drawImage(C,0,0);g.save();for(let i=1;i<=6;i++){const z=1+b*.013*i;g.globalAlpha=1/(i+1);g.drawImage(ca.canvas,W/2-W/2*z,H*.5-H*.5*z,W*z,H*z)}g.restore()}
+  {const q=S.slow>0?.1:1;b*=q;cr*=q}if(b>.18){ca.globalAlpha=1;ca.drawImage(C,0,0);g.save();for(let i=1;i<=6;i++){const z=1+b*.013*i;g.globalAlpha=1/(i+1);g.drawImage(ca.canvas,W/2-W/2*z,H*.5-H*.5*z,W*z,H*z)}g.restore()}
   if(cr>.3){const d=cr*8;ca.globalCompositeOperation='source-over';ca.drawImage(C,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,W,H);[['#f00',-d],['#0f0',0],['#00f',d]].forEach(([co,dx])=>{cb.globalCompositeOperation='source-over';cb.drawImage(ca.canvas,0,0);cb.globalCompositeOperation='multiply';cb.fillStyle=co;cb.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';g.drawImage(cb.canvas,dx-d*(dx<0?0:0),0)});g.globalCompositeOperation='source-over'}
   if(!im&&!(S.gray>0)){ca.globalCompositeOperation='source-over';ca.filter=ray?'contrast(1.08) saturate(1.25)':`saturate(${o.sat||1.32}) contrast(${o.con||1.12})`;ca.drawImage(C,0,0);ca.filter='none';g.drawImage(ca.canvas,0,0)}
   // resplandor: solo lo mas luminoso
