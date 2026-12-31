@@ -79,6 +79,12 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 
 
 `hades.js` + `hades.html`: 80 s. Gana Hades, por decision del usuario. Empieza en las puertas del Inframundo (`averno`, fuego rojo), con Cerbero encadenado al fondo; un sol negro revienta el suelo, caen por la garganta (`FX.garganta`) y siguen en el Tartaro (`tartaro`, fuego espectral turquesa). Hades rompe la cadena con el bidente, Cerbero ataca con sus tres cabezas y parte a Zeus en dos (`FX.mitades`: corte de luz, sin visceras ni charcos). Todo en `inframundo.js`: `F.vest=ZEUS` (`F.rayo`), `F.vest=HADES` (`F.sombra`), `FX.cerbero` (su estado se calcula por fotograma: posicion, bocas, a donde mira cada cabeza, cadenas) y `bocaC(estado,i)`, que da el punto de cada boca. `C.xray(...,{mand:1})` rompe el hueso con mandibulas en vez de un punio.
 
+**Segunda version (la buena): `hades2.js` + `hades2.html`** (`FILM=hades2`). Olimpo -> Inframundo con el director de `torneo.js` en `v:3`. Poderes nuevos: Zeus `aguila tormenta relampago jabalina trueno`; Hades `sol almas manos casco cadena`. Opciones del director que estrena y que sirven para cualquier pelea con guion propio: `fijos` (poderes obligatorios de cada escenario, `[quien,nombre]`), `sin` (momentos que se saltan), `hueso1`, `llega` (monta el segundo escenario) y `remate` (final a medida). La semilla ajusta el tiempo: busca una con "tramo final" cerca de x1.
+
+**Cortes de animal, no de espada.** El usuario rechazo `FX.mitades` porque parecia un tajo recto. Para mordiscos y garras usa `FX.desgarro` (borde irregular, columna que se estira y se parte, vertebras) y `FX.aranado` (surcos sobre el cuerpo), con `C.xray(...,{kind:'columna',mand:1,parte:1})`. El borde brilla en dorado (icor), sin sangre que se quede. No pongas `luna`, `cutline` ni sonido de espada en ese golpe.
+
+La cola de Cerbero es una serpiente (Apolodoro, Biblioteca 2.5.12). Tiene que moverse: ondas, balanceo, lengua y mordiscos al aire. La vieja le parecio quieta.
+
 Cuando el usuario pide un remate concreto, ese golpe se tiene que entender: cabeza y victima dentro del cuadro, y despues camara lenta sin un destello que lo tape. Mira ese tramo cada 8 fotogramas.
 
 ## Escala de cine

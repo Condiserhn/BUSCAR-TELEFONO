@@ -69,7 +69,7 @@ FX.xray=(e,u,f)=>{const S=e.S,hp=S.hp||0;if(hp<=0||Math.abs(f-e.f)>1.2)return;co
   g.save();g.globalCompositeOperation='lighter';g.globalAlpha=al*(t1>0?.5*Math.exp(-t1*2.2):.5);g.drawImage(q.glow,0,-OY);g.restore();const C=HU.L;const F1=HU.fly(t1),F2=HU.fly(t2);
   if(t1<=0)g.drawImage(q.img,0,-OY);else for(const s of q.SH){const k1=Math.exp(-Math.pow(s.d/150,1.6)),k2=Math.exp(-Math.pow(s.d/330,1.7)),k3=Math.max(0,1-s.d/700);let D=F1*(150*k1+7*k3)*s.v+F2*(205*k2+16*k3)*s.v,dx=s.ux*D+F1*26*k1+F2*60*k2,dy=s.uy*D+F2*F2*18*k2,ro=s.w*(F1*1.1*k1+F2*2.1*k2);
      // la columna y la pierna se doblan por el golpe
-     if(kind=='columna'||kind=='pierna'){const b=(F1*.05+F2*.13)*(s.p[1]<q.I[1]?1:-1),yy=s.p[1]-q.I[1],xx=s.p[0]-q.I[0];dx+=-Math.sin(b)*yy+F2*30*(1-Math.min(1,Math.abs(yy)/600));dy+=Math.sin(b)*xx-(s.p[1]<q.I[1]?1:-1)*F2*24;ro+=b}
+     if(kind=='columna'||kind=='pierna'){const b=(F1*.05+F2*.13)*(s.p[1]<q.I[1]?1:-1),yy=s.p[1]-q.I[1],xx=s.p[0]-q.I[0];dx+=-Math.sin(b)*yy+F2*30*(1-Math.min(1,Math.abs(yy)/600));dy+=Math.sin(b)*xx-(s.p[1]<q.I[1]?1:-1)*F2*24;ro+=b;if(e.parte&&t2>0)dy-=(s.p[1]<q.I[1]?1:-1)*(95*F2+230*ss(.1,1.25,t2))}
      const z=1+(s.z-.35)*.5*(F1*k1+F2*k2),cl=()=>{g.beginPath();s.q.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath()};
      const put=(im,ox,oy)=>{g.save();g.translate(s.p[0]+dx+ox,s.p[1]+dy+oy);g.rotate(ro);g.scale(z,z);g.translate(-s.p[0],-s.p[1]);cl();g.clip();g.drawImage(im,0,-OY);g.restore()};
      const th=Math.min(15,D*.22+2);if(th>3)for(const o of[1,.5])put(q.dark,th*o*sd,th*o);

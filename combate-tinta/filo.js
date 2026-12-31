@@ -70,7 +70,7 @@ const FILOIMP={
 const acerca=(p,e)=>{fz.setTransform(1,0,0,1,0,0);fz.globalCompositeOperation='copy';fz.drawImage(main.canvas,0,0);fz.globalCompositeOperation='source-over';const z=1.02+.07*p,a=e.sh?e.sh*Math.exp(-p*9):0;g.setTransform(1,0,0,1,0,0);g.drawImage(fz.canvas,W/2-W/2*z+Math.sin(p*90)*a,H/2-H/2*z+Math.cos(p*77)*a,W*z,H*z);setT(g)};
 /* ================= escenas montadas ================= */
 // ctx: {S,C,X,K,PO,WT,fic,D0,pick,q,LZM:()=>LUZ del mundo}
-const Filo=ctx=>{const{S,C,X,K,PO,WT,fic,D0,q,LZM}=ctx,{mv,hold,atk,last,near,cam}=C,J=C.J,otro=F=>F===S.ch[0]?S.ch[1]:S.ch[0],id=F=>S.ch.indexOf(F),lado=A=>last(otro(A)).x>=last(A).x?1:-1,hd=d=>d>0?0:180,to=F=>fic(F).to,conFilo=F=>/ZERO|SKARN|KRAGOR|KITANNA/.test(F.label),SX=new Map(S.ch.map(F=>[F,[]]));
+const Filo=ctx=>{const{S,C,X,K,PO,WT,fic,D0,q,LZM}=ctx,{mv,hold,atk,last,near,cam}=C,J=C.J,otro=F=>F===S.ch[0]?S.ch[1]:S.ch[0],id=F=>S.ch.indexOf(F),lado=A=>last(otro(A)).x>=last(A).x?1:-1,hd=d=>d>0?0:180,to=F=>fic(F).to,conFilo=F=>/ZERO|SKARN|KRAGOR|KITANNA|ZEUS|HADES/.test(F.label),SX=new Map(S.ch.map(F=>[F,[]]));
 for(const F of S.ch){if(F.sword&&F.label=='ZERO'){const o=F.swOn;F.swOn=f=>o(f)||SX.get(F).some(([a,b])=>f>=a&&f<b)}else if(F.label=='SKARN'){const o=F.cuchillas;F.cuchillas=f=>Math.max(o?o(f):0,SX.get(F).reduce((m,[a,b])=>Math.max(m,clamp((f-a)/3)*(1-ss(b,b+4,f))),0))}}
 const saca=(F,a,b,son)=>{const L=SX.get(F),l=L[L.length-1];if(l&&a<=l[1]+20){l[1]=Math.max(l[1],b)}else{L.push([a,b]);if(son!==0&&/ZERO|SKARN/.test(F.label))S.snd(a,'draw',.9)}};
 const imp=(modo,f,p,F,o={})=>S.late.push(()=>S.imp.push({modo,f,n:o.n||1,p:typeof p=='function'?p():p,c:to(F),c2:to(otro(F)),s:1,seed:SEED++*37%997,an:o.an,ola:o.ola,sh:o.sh??10}));
