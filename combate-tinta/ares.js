@@ -14,7 +14,7 @@ FX.rio=(e,u,f)=>{const Z=x=>10.2+Math.sin(x*.16)*1.3+Math.sin(x*.37+2)*.5,wd=3.8
 const DUR=80,TIERRA={dc:[206,182,134],rc:[150,132,108],col:[70,48,30],pit:[96,74,48]};
 function olimpo(){
 const B=new Fighter({name:'atenea',col:hex('#3f83dc'),acc:[120,210,255],seed:1}),R=new Fighter({name:'ares',col:hex('#c81f30'),acc:[255,120,96],seed:2});
-Object.assign(B,{label:'ATENEA',vest:ATENEA,voice:'atenea',color:'or',sword:1,largo:1.36,lanza:1,alc:{jab:1.95,slash:1.75,slashb:1.75,slside:1.85,slup:1.65,slam:1.7},punta:{jab:'tip',slam:'tip'}});
+Object.assign(B,{label:'ATHENA',vest:ATENEA,voice:'atenea',color:'or',sword:1,largo:1.36,lanza:1,alc:{jab:1.95,slash:1.75,slashb:1.75,slside:1.85,slup:1.65,slam:1.7},punta:{jab:'tip',slam:'tip'}});
 Object.assign(R,{label:'ARES',vest:ARES,voice:'ares',color:'fi',sword:1,largo:1.08});
 const S=Scene(0,[B,R],f=>({kind:'city',mix:0,world:()=>'troya'}));const C=Coreo(S),{mv,hold,atk,tp,cam,last}=C;
 const BLK=[],GL=[];const J=C.J;
@@ -109,6 +109,6 @@ cam(cl+4,{on:0,d:3.8,yaw:18,p:-2,dy:.4});cam(t0-6,{on:0,d:4.4,yaw:14,p:-3,dy:.6}
 /* ----- tiempo ----- */
 C.time(DUR,[[1,8.4,8,{y:16}],[f3-1,f3+3,6,{y:14}],[f4+22,f4+28.6,7,{y:-14}],[x1,x1+.4,162,1],[ira+1,ira+5,10,{y:16}],[b0+16,b0+22,5,{y:10}],[fa+1,fa+4,6,{y:-14}],[fc-4,fc-1,5,{y:12}],[s1-9,s1-6,7,{y:12}],[s1+.4,s1+1.4,30,{g:1}],[s1+2,s1+7,5,{y:-12}],[x2,x2+.4,162,1],[x3,x3+.4,162,1],[t1-4,t1+4,6,{y:14}],[t3+2,t4-1,7,{y:-12}],[t4+.4,t4+1.2,34,{g:1}],[t4+2,t4+7,5,{y:12}],[v+96,fin,1]]);
 C.life(.8,1);
-S.hud=makeHud(S,{show:[-20,KO+74],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:38,t:'ARES VS ATENEA',size:110},{o:44,d:26,t:'FIGHT!',fire:1},{f:KO+2,d:26,t:'K.O.',fire:1,size:320},{f:v+66,d:52,t:'ATENEA GANA',size:120,c:'#6fb0f0',y:470}]});
+S.hud=makeHud(S,{show:[-20,KO+74],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:38,t:'ARES VS ATHENA',size:110},{o:44,d:26,t:'FIGHT!',fire:1},{f:KO+2,d:26,t:'K.O.',fire:1,size:320},{f:v+66,d:52,t:'ATHENA WINS',size:120,c:'#6fb0f0',y:470}]});
 S.done();S.len=S.total;return S}
 build([olimpo()]);

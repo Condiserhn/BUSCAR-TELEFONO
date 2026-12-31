@@ -108,6 +108,6 @@ cam(l2+22,{on:'mid',d:4.5,yaw:-24,p:0,dy:.5});cam(w0+4,{on:1,d:5.6,yaw:-10,p:-2,
 /* ----- tiempo ----- */
 C.time(DUR,[[1,2.6,7,{y:16}],[6.8,8.7,9,{y:16}],[f2-3,f2+1,6,{y:14}],[f3,f3+4,5,{y:-12}],[fg+29,fg+33,6.5,{y:14}],[f4+15,f4+19,6,{y:12}],[f5+33,f5+38,5.5,{y:-16}],[x1,x1+.4,162,1],[p0-3,p0-.4,8,{y:12}],[q0+.3,q0+4,6,{y:-12}],[t1-2,t1+1,6,{y:12}],[g2-1,g3-2,6,{y:14}],[g3+3.1,g3+5.6,6,{y:-10}],[gg+1,gg+7,6,{y:-14}],[s1+.3,s1+3.3,6,{y:-12}],[l1+1,l1+6,7,{y:12}],[w1+.3,w1+3,6,{y:12}],[c1-3,c1-.4,9,{y:14}],[c1+.2,c1+4,6,{y:-12}],[x2,x2+.4,162,1],[h1-2,h1+2,6,{y:-12}],[k0-5,k0-1,7,{y:12}],[x3,x3+.4,162,1],[k0+6,k0+10,6,{y:-12}],[v+76,fin,1]]);
 C.life(.86,1);
-S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:40,t:'KITANNA VS MONTARU',size:110},{o:46,d:26,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:v+22,d:54,t:'KITANNA GANA',size:112,c:'#7db8ff',y:470}]});
+S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:40,t:'KITANNA VS MONTARU',size:110},{o:46,d:26,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:v+22,d:54,t:'KITANNA WINS',size:112,c:'#7db8ff',y:470}]});
 S.done();S.len=S.total;return S}
 build([piramides()]);
