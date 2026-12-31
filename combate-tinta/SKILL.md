@@ -38,7 +38,7 @@ Requisitos: Node 20+, Python con numpy y `npm install` en la carpeta (trae Playw
 Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pida otra cosa:
 
 - **Arranque inmediato:** en el primer segundo ya hay un golpe en marcha, en camara lenta. Los rotulos van encima, sin intro.
-- **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narracion y sin ambiente. El locutor (ROUND, FIGHT, K.O.) solo en la serie de rounds. Las voces van sin efectos.
+- **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narracion y sin ambiente. El locutor dice ROUND 1, FIGHT y K.O. en todas las peleas, con su rotulo en ingles al empezar: el usuario quiere que siempre se sepa que round es. Las voces van sin efectos.
 - **Final sin jadeos.** Los jadeos sueltos en el desenlace le sonaron a gemidos. En el ultimo duelo y despues del K.O. deja solo gritos de golpe, el grito del K.O. y el locutor. En el resto, pocos y nunca varios seguidos.
 - **Huesos rotos con peso:** chasquido seco, grave que aguanta y cola de crujidos; en imagen, primerisimo plano tipo radiografia oscura, con particulas y camara lenta (ver `references/sonido.md`).
 - **Luz y poderes de nivel profesional.** El usuario sintio que faltaban chispas y efectos de camara. Usa siempre `Luz(S,...)`: fondo oscuro tintado, colores intensos, auras, sellos, chispas en cada golpe y camara que reacciona (seccion "Luz, color y poderes" de `references/coreografia.md`). Toma la tecnica de los videos de ejemplo, no sus personajes.
@@ -62,11 +62,11 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 
 
 ## Ares contra Atenea
 
-`ares.js` + `ares.html`: batalla de 80 s en la llanura de Troya (mundo `troya`), basada en el canto XXI de la Iliada. Personajes en `dioses.js` (`F.vest=ARES|ATENEA`), con cresta, capa, pelo, vestido, lanza, espada y escudo. `B.esc` levanta la egida, que nunca se rompe; `FX.piedra` es la roca, `FX.lanza` una lanza suelta y `FX.egida` el destello del escudo. En esta serie no hay locutor: solo gritos, de mujer para ella y de hombre para el. Voces en `voces.json`. Atenea lleva coraza y vestido largo; mantenla como guerrera, sin sexualizarla.
+`ares.js` + `ares.html`: batalla de 80 s en la llanura de Troya (mundo `troya`), basada en el canto XXI de la Iliada. Personajes en `dioses.js` (`F.vest=ARES|ATENEA`), con cresta, capa, pelo, vestido, lanza, espada y escudo. `B.esc` levanta la egida, que nunca se rompe; `FX.piedra` es la roca, `FX.lanza` una lanza suelta y `FX.egida` el destello del escudo. Se hizo sin locutor (si se rehace, aniade ROUND 1 y FIGHT): gritos de mujer para ella y de hombre para el. Voces en `voces.json`. Atenea lleva coraza y vestido largo; mantenla como guerrera, sin sexualizarla.
 
 ## Kitanna contra Montaru
 
-`kitanna.js` + `kitanna.html`: 80 s. Piramides de noche (`egipto`) y, cuando la bestia la estrella y hunde el suelo, tumba con sarcofagos y momias (`tumba`). Personajes en `bestias.js` (`F.vest=KITANNA|MONTARU`). El usuario pidio ella azul con abanicos de cuchillas, el naranja con cola y laser rojo por los ojos, y fondos de terror. Los nombres se escriben asi. Gana Kitanna (propuesta de Claude; el usuario no eligio). Las imagenes de referencia eran de personajes conocidos: se conservan mascara, emblemas y armadura propios, y ella va cubierta. Sin locutor.
+`kitanna.js` + `kitanna.html`: 80 s. Piramides de noche (`egipto`) y, cuando la bestia la estrella y hunde el suelo, tumba con sarcofagos y momias (`tumba`). Personajes en `bestias.js` (`F.vest=KITANNA|MONTARU`). El usuario pidio ella azul con abanicos de cuchillas, el naranja con cola y laser rojo por los ojos, y fondos de terror. Los nombres se escriben asi. Gana Kitanna (propuesta de Claude; el usuario no eligio). Las imagenes de referencia eran de personajes conocidos: se conservan mascara, emblemas y armadura propios, y ella va cubierta. Abre con ROUND 1 y FIGHT, dichos por el locutor.
 
 ## Que leer
 

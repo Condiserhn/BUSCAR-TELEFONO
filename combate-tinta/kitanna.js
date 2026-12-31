@@ -24,7 +24,7 @@ const ME=[150,122,206],MT=[150,172,212];
 const rompe=(n,x,z,w,h,q,dir,o={})=>{BG.oculta.add((o.k||'tumba')+x);S.f('objeto',o.de||0,{n,x,z,w,h,rompe:q,dir,alt:o.alt,m:o.m||MT,back:1});S.f('dust',q,{p:[x,h*.25,z-.2],s:1.7,col:T.dc,n:22,back:1});S.f('rocks',q,{p:[x,1.3,z-.2],n:14,s:.8,col:T.rc,vx:dir[0]*2,vz:dir[1]*2});S.f('chispas',q,{p:[x,1.6,z-.3],c:'oro',n:34,v:1.1,d:[dir[0]*.5,.3,dir[1]*.5]});for(const[a,v]of[['crash',1],['boom',.7],['rubble',1]])S.snd(q,a,v);S.snd(q+7,'rubble',.8);S.shake(q,o.sh||20);X.golpe(q,o.g||.6)};
 S.f('murcielagos',0,{p:[1,0,0],n:18});
 /* ===== 1. la bestia embiste y clava la cola: ella cruza los abanicos ===== */
-B.k(0,-1.2,'guard',{h:0});R.k(0,3.0,'start',{h:180});mv(R,8.5,'duck',{x:.95,e:'in2'});mv(B,7,'block',{e:'io'});R.colas.push({f:9,d:12,to:q=>B.joints(9).handA});S.snd(1,'dash',1);S.snd(5,'whoosh',1);S.vox(1,R,'aargh',1);S.hit(9,R,'handA',{p:J(B,'handA',9),c:'st',pw:1.7,blk:1,sh:20});mv(B,12,'block',{x:-1.5,e:'out'});S.impact(9.2,2,B,'handA',{c:'cy',s:1.2});
+B.k(0,-1.2,'guard',{h:0});R.k(0,3.0,'start',{h:180});mv(R,8.5,'duck',{x:.95,e:'in2'});mv(B,7,'block',{e:'io'});R.colas.push({f:9,d:12,to:q=>B.joints(9).handA});S.snd(1,'dash',1);S.snd(5,'whoosh',1);S.vox(1,R,'aargh',.45);S.hit(9,R,'handA',{p:J(B,'handA',9),c:'st',pw:1.7,blk:1,sh:20});mv(B,12,'block',{x:-1.5,e:'out'});S.impact(9.2,2,B,'handA',{c:'cy',s:1.2});
 let f=seq(14,[[7,B,'slash','hhead',{cut:1,pw:1.1}],[6,B,'slashb','hgut',{cut:1}],[6,B,'khigh','hhead',{pw:1.1}],[8,R,'jab','plean',{dodge:1}],[7,R,'cross','pduck',{dodge:1}],[7,B,'slup','hup',{cut:1,pw:1.2,yD:.1}],[9,R,'kmid','block',{pw:1.3,push:.5}]]);
 /* ===== 2. lluvia de aguijonazos ===== */
 f=seq(f,[[12,R,'cola','plean',{dodge:1,push:.7}],[12,R,'cola','tuck',{dodge:1,yD:1.1,push:.9}]]);const f2=f;mv(B,f+6,'land',{y:0,e:'in2'});cae(f+6,B,{sh:5,v:.6});
@@ -108,6 +108,7 @@ cam(l2+22,{on:'mid',d:4.5,yaw:-24,p:0,dy:.5});cam(w0+4,{on:1,d:5.6,yaw:-10,p:-2,
 /* ----- tiempo ----- */
 C.time(DUR,[[1,2.6,7,{y:16}],[6.8,8.7,9,{y:16}],[f2-3,f2+1,6,{y:14}],[f3,f3+4,5,{y:-12}],[fg+29,fg+33,6.5,{y:14}],[f4+15,f4+19,6,{y:12}],[f5+33,f5+38,5.5,{y:-16}],[x1,x1+.4,162,1],[p0-3,p0-.4,8,{y:12}],[q0+.3,q0+4,6,{y:-12}],[t1-2,t1+1,6,{y:12}],[g2-1,g3-2,6,{y:14}],[g3+3.1,g3+5.6,6,{y:-10}],[gg+1,gg+7,6,{y:-14}],[s1+.3,s1+3.3,6,{y:-12}],[l1+1,l1+6,7,{y:12}],[w1+.3,w1+3,6,{y:12}],[c1-3,c1-.4,9,{y:14}],[c1+.2,c1+4,6,{y:-12}],[x2,x2+.4,162,1],[h1-2,h1+2,6,{y:-12}],[k0-5,k0-1,7,{y:12}],[x3,x3+.4,162,1],[k0+6,k0+10,6,{y:-12}],[v+76,fin,1]]);
 C.life(.86,1);
-S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:40,t:'KITANNA VS MONTARU',size:110},{o:46,d:26,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:v+22,d:54,t:'KITANNA WINS',size:112,c:'#7db8ff',y:470}]});
+S.hud=makeHud(S,{show:[-20,KO+70],wins:[[KO+2],[]],from:DUR,clock:[[0,KO]],signs:[{o:4,d:32,t:'ROUND 1',size:160,y:430},{o:7,d:29,t:'KITANNA VS MONTARU',size:84,y:590},{o:38,d:26,t:'FIGHT!',fire:1},{f:KO,d:26,t:'K.O.',fire:1,size:320},{f:v+19,d:57,t:'ROUND 1',size:92,y:392},{f:v+22,d:54,t:'KITANNA WINS',size:112,c:'#7db8ff',y:520}]});
+S.outs=[[5,'an_r1',1],[39,'an_fight',1]];S.snd(KO+1,'an_ko',1);
 S.done();S.len=S.total;return S}
 build([piramides()]);
