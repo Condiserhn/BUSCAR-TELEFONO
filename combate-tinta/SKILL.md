@@ -79,8 +79,13 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 
 
 Cuando el usuario pide un remate concreto, ese golpe se tiene que entender: cabeza y victima dentro del cuadro, y despues camara lenta sin un destello que lo tape. Mira ese tramo cada 8 fotogramas.
 
+## Escala de cine
+
+El usuario pidio aplicar a los proximos videos lo aprendido de dos referencias: montanias que se rompen, suelo que se fractura por anillos, ondas de gas, auras de lenguas, espera suspendida antes del golpe y cortes por golpe. Usa `cine.js` (`const K=Cine(S,C)` tras `Luz`) y lee `references/cine.md` antes de coreografiar. Minimo por pelea: una montania o estructura gigante rota, un crater y tres esperas suspendidas.
+
 ## Que leer
 
 - `references/coreografia.md`: antes de escribir o cambiar cualquier pelea.
 - `references/personajes-y-mundos.md`: para trajes, armas, escudos y escenarios, existentes o nuevos.
 - `references/sonido.md`: para sonidos, voces nuevas, locutor o volumen.
+- `references/cine.md`: ritmo, roturas gigantes, ondas, auras y sonido, con cifras medidas.

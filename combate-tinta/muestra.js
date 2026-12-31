@@ -1,0 +1,25 @@
+'use strict';
+// Muestra de cine.js: 13 s. Sirve de modelo para montar montania, crater, ondas, auras y cortes por golpe.
+function muestra(){const B=new Fighter({name:'zeus',col:hex('#e9b93a'),acc:[150,215,255],seed:1}),R=new Fighter({name:'hades',col:hex('#9145e0'),acc:[200,130,255],seed:2});
+Object.assign(B,{label:'ZEUS',vest:ZEUS,voice:'zeus',color:'cy',sword:1,largo:1.05,swOn:()=>0});Object.assign(R,{label:'HADES',vest:HADES,voice:'hades',color:'mo',sword:1,largo:1.42,swOn:()=>0});
+const S=Scene(0,[B,R],f=>({kind:'city',mix:0,world:()=>'grecia'})),C=Coreo(S),X=Luz(S,{mundos:{grecia:{m:[92,104,166],l:[80,130,230],k:.3,motas:['azul','morado'],n:60,v:[2,4,30]}}}),K=Cine(S,C),{mv,hold,atk,cam,last}=C,J=C.J;S.jumps=[];S.auto=0;
+const ROCA={col:[84,88,128],luz:[160,186,240],polvo:[112,116,150]},SU=[86,86,132];
+B.k(0,-1.7,'stand',{h:0});R.k(0,1.7,'stand',{h:180});
+/* 1. auras */
+S.f('lenguas',0,{F:B,end:34,c:'azul',explota:[10],s:1.1,back:1});S.f('lenguas',0,{F:R,end:46,c:'morado',explota:[16],s:1.1,back:1});mv(B,10,'power',{e:'xo'});mv(R,16,'power',{e:'xo'});for(const[q,F,c]of[[10,B,'azul'],[16,R,'morado']]){S.f('gas',q,{p:()=>pie(F,q),plano:'suelo',s:3.4,c,dur:16});S.snd(q-5,'succion',.7);S.snd(q,'ignite',.9);S.snd(q,'ondagas',1);S.snd(q,'fireloop',.6,20);S.vox(q,F,'yaah',.8);S.shake(q,16)}
+/* 2. intercambio a corte por golpe */
+const G1=[34,40,46,52];mv(B,30,'dash',{x:.2,e:'in2'});S.snd(27,'dash',1);atk(34,B,R,'cross','block',{pw:1.1,c:'cy'});atk(40,R,B,'khigh','plean',{dodge:1});atk(46,B,R,'kmid','hgut',{pw:1.3});atk(52,R,B,'cross','hhead',{pw:1.3});
+K.golpe(46,J(B,'footA',46),{s:1.5,v:.8});K.golpe(52,J(R,'handA',52),{s:1.6,v:.8});
+/* 3. espera suspendida y golpe que lo lanza a la montania */
+const p0=66,m0=p0+9,gx=9.5,gz=17;mv(B,60,'wind',{x:last(R).x-1.35,e:'io'});hold(R,p0-.1);S.f('lenguas',54,{F:B,end:p0+14,c:'azul',explota:[p0],back:1});S.vox(p0-2,B,'aargh',1);atk(p0,B,R,'cross','hgut',{pw:2.2,c:'cy',sh:34,push:.2});K.golpe(p0,J(B,'handA',p0),{s:3.4,doble:1});X.golpe(p0,.8);
+const rx=last(R).x,H=[gx-2.6,4.2,gz-1];S.f('aros',p0+1,{a:[rx+.4,1.3,.2],b:H,viaje:8,n:5,s:.95,vida:30});mv(R,m0,'grabbed',{x:H[0],y:H[1]-1,z:H[2],rot:40,e:'lin'});S.snd(p0+2,'whoosh',1);S.snd(p0+3,'dash',1);S.vox(p0+3,R,'aargh',.8);
+K.montania(m0,{p:[gx,0,gz],w:13,h:11,golpe:[-2.6,4.2],dir:1,c:'morado',end:m0+74,...ROCA});S.dmg.push({f:p0,v:1,w:2},{f:m0,v:1,w:2});R.hid.push([m0,m0+38]);S.f('gas',m0,{p:H,plano:'cam',s:5,dur:18});S.f('lineas',p0+1,{end:m0,at:q=>pr(R.joints(q).mid),c:'azul'});
+/* 4. Hades vuelve por arriba y abre el suelo */
+const v0=m0+44,h0=v0+14,g0=h0+11;hold(B,v0-12);mv(B,v0-3,'raise',{e:'io'});R.cuts.push(v0-6);R.k(v0-6,rx+5,'fly',{y:12,z:3,h:180,rot:0,e:'step'});S.f('lenguas',v0-6,{F:R,end:g0+30,c:'morado',explota:[h0],back:1});mv(R,h0-5,'raise',{x:last(B).x+1.1,y:6.6,z:0,e:'out'});B.cuts.push(v0-2);B.k(v0-2,last(B).x,'dash',{y:3,e:'step'});mv(B,h0-5,'block',{y:5.4,e:'out'});S.snd(v0-2,'dash',1);
+mv(R,h0,'axe',{y:6.3,x:last(B).x+.6,e:'in2'});S.vox(h0-2,R,'yaah',1);S.hit(h0,R,'footA',{p:J(B,'mid',h0),c:'mo',pw:2});K.golpe(h0,J(B,'mid',h0),{plano:'suelo',s:3,doble:1});mv(B,g0,'lie',{y:0,rot:88,e:'in2'});S.vox(h0+2,B,'aargh',1);S.f('aros',h0+1,{a:[last(B).x,5.4,0],b:[last(B).x,.6,0],viaje:9,n:4,s:.9,vida:26});S.snd(h0+2,'whoosh',1);S.dmg.push({f:h0,v:0,w:2},{f:g0,v:0,w:2.4});
+const CP=[last(B).x,0,0];K.crater(g0,CP,{s:5,c:'azul',col:SU});X.golpe(g0,1);X.pilar(g0,g0+10,CP,'azul',{s:.8});S.impact(g0-.4,2,CP.map((v,i)=>i==1?.4:v),0,{c:'cy',s:1.8});mv(R,h0+16,'tuck',{x:CP[0]+2,y:4,e:'out'});mv(R,g0+34,'land',{x:CP[0]+3.4,y:0,e:'in2'});mv(R,g0+44,'stand',{e:'io'});S.snd(g0+34,'thud',1);hold(B,g0+70);hold(R,g0+70);
+const SM=[[31,34,4],[p0-3,p0-.4,9],[p0+.3,p0+1.6,5],[m0+1,m0+4,3],[m0+10,m0+16,2],[h0-3,h0-.4,8],[g0+1,g0+5,3.5]];S.f('lluvia',0,{end:9e3,lento:SM.map(v=>v.slice(0,2))});
+/* camara: un corte por golpe */
+cam(0,{on:0,d:3.1,yaw:22,p:-8,dy:.5});cam(13,{on:0,d:3.5,yaw:16,p:-10,dy:.5});K.plano(14,{on:1,d:3.1,yaw:-22,p:-8,dy:.5});cam(25,{on:1,d:3.5,yaw:-16,p:-10,dy:.5});K.plano(26,{on:'mid',d:6.4,yaw:4,p:-3,dy:.8});cam(36,{on:'mid',d:4.6,yaw:0,p:-3,dy:.7});K.plano(43,{on:'mid',d:4.4,yaw:24,p:-5,dy:.5,roll:5});K.plano(49.5,{on:'mid',d:4.2,yaw:-24,p:-5,dy:.6,roll:-5});K.plano(57,{on:'mid',d:3.7,yaw:-10,p:-6,dy:.6,roll:4});cam(p0,{on:'mid',d:3.4,yaw:-4,p:-6,dy:.6,roll:3});K.plano(p0+2,{on:[4.6,3,8],d:17,yaw:-14,p:-3});cam(m0+3,{on:[8.6,4.8,14],d:17,yaw:-8,p:-5,roll:2});cam(m0+36,{on:[9.6,4.8,14],d:21,yaw:-4,p:-5});K.plano(v0-6,{on:[CP[0],4.6,0],d:9.5,yaw:-8,p:-14,roll:-5});cam(h0-4,{on:[CP[0]+.4,6.6,0],d:5,yaw:6,p:-10,roll:5});cam(h0+1,{on:[CP[0]+.4,6.4,0],d:5.4,yaw:8,p:-8,roll:4});K.plano(h0+4,{on:[CP[0],1.2,0],d:7.5,yaw:6,p:30,roll:-4});cam(g0+2,{on:[CP[0],.4,0],d:9,yaw:2,p:34,roll:3});cam(g0+16,{on:[CP[0],0,0],d:15,yaw:-4,p:38});cam(g0+40,{on:[CP[0]+1,1,0],d:10,yaw:-12,p:14});cam(g0+70,{on:[CP[0]+1,1,0],d:12,yaw:-16,p:12});
+S.jumps.sort((a,b)=>a-b);C.time(13,[...SM.map(([a,b,k])=>[a,b,k,{y:8}]),[g0+30,g0+70,1]]);C.life(1,.6);S.hud=makeHud(S,{show:[-20,g0+70],wins:[[],[]],from:80,clock:[[0,g0+60]],signs:[]});S.done();S.len=S.total;return S}
+build([muestra()]);

@@ -60,6 +60,22 @@ def congela():
     x,p=L(HC,1,.8,lo=110,cut=.3,pre=.01); i=int((.02+T)*SR)-p; x=x[:n-i]; y[i:i+len(x)]+=x*.9
     y=np.tanh(y*1.3); return y/np.abs(y).max(),int(.05*SR)
 # hueso roto, medido en 30 roturas de la referencia: primer chasquido seco y brillante, grave que aguanta 0.2 s y cola de 9-14 crujidos hasta 0.65 s
+# --- escala de cine (ver references/cine.md) ---
+def _banda(x,a,b):
+    X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(X*((f>=a)&(f<b)),len(x))
+def succion():  # aire que se retira justo antes del golpe: crece y se corta en seco
+    n=int(.23*SR); t=np.arange(n)/n; x=_banda(R.standard_normal(n),250,5000)*t**3.2; x[-90:]*=np.linspace(1,0,90); return x/np.abs(x).max()*.8,n-1
+def golpecine():  # grave que baja de 95 a 34 Hz y chasquido agudo encima
+    n=int(.95*SR); t=np.arange(n)/SR; f=34+61*np.exp(-t*16); x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*4.2); x+=.5*np.sin(4*np.pi*np.cumsum(f)/SR)*np.exp(-t*9); k=_banda(R.standard_normal(n),1800,9000)*np.exp(-t*70); x+=k*.9/np.abs(k).max(); x[-800:]*=np.linspace(1,0,800); return np.tanh(x*1.6),60
+def ondagas():  # la onda pasa: soplido que se abre y se va
+    n=int(.8*SR); t=np.arange(n)/SR; r=R.standard_normal(n); e=(1-np.exp(-t*60))*np.exp(-t*5.5); x=_banda(r,120,700)*e*1.6+_banda(r,700,3200)*e*np.exp(-t*5); return x/np.abs(x).max()*.8,int(.04*SR)
+def derrumbe():  # 2,6 s: cama grave y piedras cada vez mas separadas
+    n=int(2.6*SR); t=np.arange(n)/SR; b=_banda(R.standard_normal(n),35,190); x=b/np.abs(b).max()*np.exp(-t*1.15)*(1-np.exp(-t*25))*.8; p=0
+    for i in range(26):
+        p+=R.uniform(.02,.05)+i*.0075
+        z,_=L(['rubble-1','ground_slam-1','ground_slam-2','ground_slam-3','ground_slam-4','ground_slam-5'][1+i%5],1,R.uniform(.7,1.5),lo=110,cut=.3,dec=9); q=int(p*SR); z=z[:max(0,n-q)]
+        if len(z)>10: x[q:q+len(z)]+=z/(np.abs(z).max()+1e-9)*.5*np.exp(-p*.75)*R.uniform(.5,1)
+    x[-4000:]*=np.linspace(1,0,4000); return np.tanh(x*1.2)*.9,int(.05*SR)
 def hueso():
     TW=['twig_snap-1','twig_snap-2']; CR=TW+S('wood_chop-',range(1,6)); CF=S('chop_food-',range(1,8)); n=int(1.15*SR); y=np.zeros(n); P=int(.05*SR)
     def put(l,t,g):
@@ -122,6 +138,7 @@ G.update({
  'jadeo_azul':lambda:L(BR,1,1.06,lo=180),'jadeo_rojo':lambda:L(BR,1,.86,lo=150),
  'rugido':lambda:mixl([L('roar-5',.8,.85,lo=70),L('whoosh-slow-hard',.5,.7,lo=80)],1.2),
  'slowin':lambda:mixl([L('whoosh-slow-hard',.9,.5,lo=40,hi=1400),L('heartbeat-1',.6,.7,lo=35,cut=.8,pre=.04)],1.2),'slowout':lambda:mixl([L('whoosh-fast-hard',.9,.8,lo=120),L('whoosh-medium-hard',.5,1.2,lo=200)],1.2),
+ 'succion':lambda:succion(),'cine':lambda:mixl([golpecine(),L('explosionCrunch_003',.5,.7,lo=60,cut=.5),L('gunshot-3',.45,.7,lo=900,cut=.12,dec=20)],1.8),'ondagas':lambda:ondagas(),'derrumbe':lambda:derrumbe(),
  'cerbero':lambda:mixl([L('roar-5',.9,.62,lo=40),(lambda e:(np.r_[np.zeros(int(.07*SR)),e[0]],0))(L('roar-5',.7,.8,lo=60)),(lambda e:(np.r_[np.zeros(int(.15*SR)),e[0]],0))(L('roar-5',.6,1.02,lo=90)),L('explosionCrunch_003',.35,.5,lo=35)],1.6),'mordida':lambda:mixl([hueso(),L('roar-5',.45,1.1,lo=120,cut=.5),L(['chop','twig_snap-1'],.8,.7,lo=150),L(ML,.35,.8,lo=600,cut=.12)],1.4),'alma':lambda:mixl([L('whoosh-slow-hard',.8,1.25,lo=300),L('roar-5',.3,1.9,lo=500,cut=.6),L('zip-out-hard',.35,.7,lo=700)]),
  'burbuja':lambda:mixl([(lambda n:(np.sin(2*np.pi*np.cumsum(np.linspace(R.uniform(420,520),R.uniform(1300,1600),n))/SR)*np.exp(-np.linspace(0,7,n))*.8,0))(int(.13*SR)),L(S('squish-',range(1,6)),.35,1.6,lo=500,cut=.1),L('swish-hard',.45,1.4,lo=900)]),
  'squish':lambda:mixl([L(S('squish-',range(1,6)),.8,.95,lo=180,cut=.22),L(S('splash-',range(1,6)),.35,1.3,lo=500,cut=.16)]),
@@ -141,7 +158,7 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces
 BED={'lento':lambda d:np.clip((bed('thrusterFire_000',d,35,420,.6)*.8+bed('whoosh-slow-hard',d,120,1600,.55)*.6)*np.linspace(.45,1,int(d*SR)),-1,1),'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
 AV=set()
 C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
-LV={'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
+LV={'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
 for w in VO:
     for n,v in {'hyah':.5,'haah':.5,'yaah':.62,'ugh':.5,'aargh':.62}.items(): LV[f'v_{w}_{n}']=v
 LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4}
