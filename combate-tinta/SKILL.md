@@ -1,6 +1,6 @@
 ---
 name: combate-tinta
-description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
+description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, Afrodita, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
 ---
 
 # Combate de tinta
@@ -67,6 +67,10 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 
 ## Kitanna contra Montaru
 
 `kitanna.js` + `kitanna.html`: 80 s. Piramides de noche (`egipto`) y, cuando la bestia la estrella y hunde el suelo, tumba con sarcofagos y momias (`tumba`). Personajes en `bestias.js` (`F.vest=KITANNA|MONTARU`). El usuario pidio ella azul con abanicos de cuchillas, el naranja con cola y laser rojo por los ojos, y fondos de terror. Los nombres se escriben asi. Gana Kitanna (propuesta de Claude; el usuario no eligio). Las imagenes de referencia eran de personajes conocidos: se conservan mascara, emblemas y armadura propios, y ella va cubierta. Abre con ROUND 1 y FIGHT, dichos por el locutor.
+
+## Atenea contra Afrodita
+
+`olimpo.js` + `olimpo.html`: 80 s. Empieza en el Olimpo (`olimpo`); Afrodita lanza un corazon gigante, rompe el suelo de marmol, caen peleando entre nubes (`FX.caida`) y siguen en Grecia al atardecer (`grecia`). Gana Atenea, por decision del usuario. `afrodita.js` trae `F.vest=AFRODITA` y sus poderes: `burbuja` (corazon burbuja), `pop`, `prision`, `manzana`, `petalos`. Tono `rosa`, golpe `ro`. En esta pelea los corazones son el poder que pidio el usuario; en las descripciones siguen sin usarse. Su ropa cubre mas que la imagen de referencia y el disenio es propio. Ayudas utiles: `amor` (corazon que se bloquea, corta o esquiva), `guerra` (teletransportes por el aire), `rompe` y `cerca`. En pantalla: ATHENA y APHRODITE.
 
 ## Que leer
 

@@ -122,6 +122,7 @@ G.update({
  'jadeo_azul':lambda:L(BR,1,1.06,lo=180),'jadeo_rojo':lambda:L(BR,1,.86,lo=150),
  'rugido':lambda:mixl([L('roar-5',.8,.85,lo=70),L('whoosh-slow-hard',.5,.7,lo=80)],1.2),
  'slowin':lambda:mixl([L('whoosh-slow-hard',.9,.5,lo=40,hi=1400),L('heartbeat-1',.6,.7,lo=35,cut=.8,pre=.04)],1.2),'slowout':lambda:mixl([L('whoosh-fast-hard',.9,.8,lo=120),L('whoosh-medium-hard',.5,1.2,lo=200)],1.2),
+ 'burbuja':lambda:mixl([(lambda n:(np.sin(2*np.pi*np.cumsum(np.linspace(R.uniform(420,520),R.uniform(1300,1600),n))/SR)*np.exp(-np.linspace(0,7,n))*.8,0))(int(.13*SR)),L(S('squish-',range(1,6)),.35,1.6,lo=500,cut=.1),L('swish-hard',.45,1.4,lo=900)]),
  'squish':lambda:mixl([L(S('squish-',range(1,6)),.8,.95,lo=180,cut=.22),L(S('splash-',range(1,6)),.35,1.3,lo=500,cut=.16)]),
  'stab':lambda:mixl([L(['knifeSlice','knifeSlice2'],.8,.8,lo=700,cut=.14,pre=.05),L(S('squish-',range(1,6)),.9,.85,lo=140,cut=.28),L([k for k in FN if k.startswith('chop_food')],.5,.9,lo=300,cut=.14),L(S('splash-',range(1,6)),.4,1.2,lo=500,cut=.2)],1.7),
  'bone':lambda:hueso()})

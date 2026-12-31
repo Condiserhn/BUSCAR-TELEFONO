@@ -73,5 +73,30 @@
 "voz-bestia",
 3.84,
 5.1
+],
+"v_afrodita_hyah": [
+"voz-afrodita",
+0.13,
+0.64
+],
+"v_afrodita_haah": [
+"voz-afrodita",
+0.85,
+1.53
+],
+"v_afrodita_yaah": [
+"voz-afrodita",
+1.73,
+2.43
+],
+"v_afrodita_ugh": [
+"voz-afrodita",
+2.56,
+3.13
+],
+"v_afrodita_aargh": [
+"grito-afrodita",
+0,
+1.47
 ]
 }
