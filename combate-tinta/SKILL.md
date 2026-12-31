@@ -29,7 +29,7 @@ Motor propio que dibuja peleas de monigotes 1080x1920 a 24 fps y les pone sonido
    Mira el arranque, los dos escenarios y el momento de traspasar, cada poder, cada camara lenta, los rayos X, el K.O. y el final. Corrige y repite.
 6. **Video final.** `node crear.mjs --pelicula round2 --prueba` hace 5 s; sin `--prueba`, el video entero en `salida/round2.mp4`. Tarda de 5 a 15 minutos: ejecutalo en segundo plano.
 7. **Comprueba antes de entregar:** ffprobe debe dar 1080x1920, la duracion pedida y **24 x segundos fotogramas** (si faltan, el render se corto y el final queda congelado); saca una hoja a 1 fps del MP4 y mirala entera. Tu no puedes oirlo: di lo que has medido y pide que lo escuchen.
-8. **Entrega** el MP4 y, si va a redes, ofrece una descripcion corta con pregunta para comentar y unos 10 hashtags. No afirmes que son tendencia sin haberlo comprobado.
+8. **Entrega** el MP4 y, si va a redes, ofrece una descripcion corta con pregunta para comentar y exactamente 5 hashtags relacionados con la pelea, en un bloque para copiar y en un `.txt`. El primero es siempre `#combat`: es el nombre del perfil del usuario. No afirmes que son tendencia sin haberlo comprobado.
 
 Requisitos: Node 20+, Python con numpy y `npm install` en la carpeta (trae Playwright con Chromium y ffmpeg). Si Playwright y ffmpeg ya estan en el sistema, no reinstales.
 
