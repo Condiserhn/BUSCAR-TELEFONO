@@ -40,7 +40,7 @@ Decision del usuario: **Atenea, Ares, Afrodita, Zeus y Hades quedan fuera** de e
 - [x] 36. KAO vs NOVA — Tierras desoladas -> Templo oriental · gana NOVA
 - [x] 37. SKARN vs KITANNA — Isla -> Selva · gana SKARN
 - [x] 38. MAX vs ZYRON — Calles -> Piscina de ácido · gana ZYRON
-- [x] 39. TORGAN vs ALACRÁN — Armería -> Inframundo · gana ALACRÁN
+- [x] 39. TORGAN vs ALACRÁN — Armería -> Cámara de almas · gana ALACRÁN
 - [x] 40. KRAGOR vs MONTARU — Cámara de almas -> Foso · gana KRAGOR
 - [x] 41. TORGAN vs RAIKO — Cementerio -> Bosque viviente · gana TORGAN
 - [x] 42. ZERO vs MONTARU — Pirámide -> Templo de nieve · gana MONTARU
@@ -53,7 +53,7 @@ Decision del usuario: **Atenea, Ares, Afrodita, Zeus y Hades quedan fuera** de e
 - [x] 49. SKARN vs ALACRÁN — Selva -> Forja · gana SKARN
 - [x] 50. KAO vs TORGAN — Isla -> Coliseo · gana TORGAN
 - [x] 51. MAX vs KRAGOR — Inframundo -> Piscina de ácido · gana MAX
-- [x] 52. TORGAN vs KITANNA — Metro -> Calles · gana TORGAN
+- [x] 52. TORGAN vs KITANNA — Metro -> Selva · gana TORGAN
 - [x] 53. ZYRON vs MONTARU — Selva -> Pirámide · gana ZYRON
 - [x] 54. RAIKO vs NOVA — Templo oriental -> Patio del emperador · gana NOVA
 - [x] 55. ZERO vs KITANNA — Foso -> Santuario · gana ZERO
