@@ -1,6 +1,6 @@
 ---
 name: combate-tinta
-description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, Afrodita, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
+description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, Afrodita, Zeus y Hades con Cerbero, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
 ---
 
 # Combate de tinta
@@ -72,6 +72,12 @@ Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 
 ## Atenea contra Afrodita
 
 `olimpo.js` + `olimpo.html`: 80 s. Empieza en el Olimpo (`olimpo`); Afrodita lanza un corazon gigante, rompe el suelo de marmol, caen peleando entre nubes (`FX.caida`) y siguen en Grecia de noche (`grecia`). Gana Atenea, por decision del usuario. `afrodita.js` trae `F.vest=AFRODITA` y sus poderes: `burbuja` (corazon burbuja), `pop`, `prision`, `manzana`, `petalos`. Tono `rosa`, golpe `ro`. En esta pelea los corazones son el poder que pidio el usuario; en las descripciones siguen sin usarse. Su ropa cubre mas que la imagen de referencia y el disenio es propio. Ayudas utiles: `amor` (corazon que se bloquea, corta o esquiva), `guerra` (teletransportes por el aire), `rompe` y `cerca`. En pantalla: ATHENA y APHRODITE.
+
+## Zeus contra Hades
+
+`hades.js` + `hades.html`: 80 s. Gana Hades, por decision del usuario. Empieza en las puertas del Inframundo (`averno`, fuego rojo), con Cerbero encadenado al fondo; un sol negro revienta el suelo, caen por la garganta (`FX.garganta`) y siguen en el Tartaro (`tartaro`, fuego espectral turquesa). Hades rompe la cadena con el bidente, Cerbero ataca con sus tres cabezas y parte a Zeus en dos (`FX.mitades`: corte de luz, sin visceras ni charcos). Todo en `inframundo.js`: `F.vest=ZEUS` (`F.rayo`), `F.vest=HADES` (`F.sombra`), `FX.cerbero` (su estado se calcula por fotograma: posicion, bocas, a donde mira cada cabeza, cadenas) y `bocaC(estado,i)`, que da el punto de cada boca. `C.xray(...,{mand:1})` rompe el hueso con mandibulas en vez de un punio.
+
+Cuando el usuario pide un remate concreto, ese golpe se tiene que entender: cabeza y victima dentro del cuadro, y despues camara lenta sin un destello que lo tape. Mira ese tramo cada 8 fotogramas.
 
 ## Que leer
 

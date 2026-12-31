@@ -34,7 +34,7 @@ const time=(sec,TW,start=0)=>{if(!S.jumps)console.log('AVISO: falta el cambio de
   S.inv=q=>{let o=0,f=0;for(const[a,b,k]of TW){if(q<a)return o+q-f;o+=a-f;if(q<b)return o+(q-a)*k;o+=(b-a)*k;f=b}return o+q-f};
   for(const[a,b,k,x]of TW)if(k>2&&x!==1){if(x&&x.g)S.snd(a+.02,'mute',1,b-a);else{S.snd(a,'lento',1,b-a);S.snd(a,'slowin',.8);S.snd(b,'slowout',.7)}}S.fade=q=>ss(story-24,story-3,q);S.story=story;S.total=tot};
 // rotura de hueso en primer plano (necesita [f,f+.4,162,1] en time: 2,7 s). kind: 'craneo','costillas','columna','pierna'; sub inclina el brazo que golpea
-const xray=(f,A,V,o={})=>{const kind=o.kind||(o.skull?'craneo':'costillas');S.late.push(()=>S.fx.push({t:'xray',f,S,A,V,p:V.joints(f)[kind=='craneo'?'head':kind=='pierna'?'knA':'mid'],kind,sub:o.sub,lado:o.lado,dur:o.dur,seed:o.seed||Math.round(f)%97+1}));S.snd(f+.002,'lento',.8,.39);S.snd(f+.01,'whoosh',1);S.snd(f+.12,'bone',1);S.snd(f+.224,'bone',.9)};
+const xray=(f,A,V,o={})=>{const kind=o.kind||(o.skull?'craneo':'costillas');S.late.push(()=>S.fx.push({t:'xray',f,S,A,V,p:V.joints(f)[kind=='craneo'?'head':kind=='pierna'?'knA':'mid'],kind,sub:o.sub,mand:o.mand,lado:o.lado,dur:o.dur,seed:o.seed||Math.round(f)%97+1}));S.snd(f+.002,'lento',.8,.39);S.snd(f+.01,'whoosh',1);S.snd(f+.12,'bone',1);S.snd(f+.224,'bone',.9)};
 const pant=(f,F)=>{S.snd(f,'jadeo_'+((F.voice||F.name)==='rojo'?'rojo':'azul'),.8);F.mouths.push({f,d:14,t:'pant'})};
 // reparte el danio para que cada barra pierda justo ese total (1 = K.O.)
 const life=(l0,l1)=>{[l0,l1].forEach((tot,v)=>{const H=S.dmg.filter(h=>h.v===v);H.forEach(h=>h.k=h.blk?.12:h.w<=1.05?h.w*.55:h.w*h.w*1.25);const s=H.reduce((a,h)=>a+h.k,0)||1;H.forEach(h=>h.d=h.k/s*tot)});S.dmg.sort((a,b)=>a.f-b.f);S.dmg.forEach(h=>h.r=0)};

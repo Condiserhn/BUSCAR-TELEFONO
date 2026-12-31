@@ -11,6 +11,8 @@
 | Kitanna | `F.vest=KITANNA` | dos abanicos de acero, uno por mano: `F.ab=(f,n)=>0..1` apertura; `F.sinAb={A:[[f0,f1]],B:[]}` los oculta mientras vuelan (`FX.abanico`) |
 | Montaru | `F.vest=MONTARU`, `tam:1.3`, `tras:.7`, `margen:2` | cuatro patas, cuernos y cola. `F.colas.push({f,d,to})` latigazo; `F.laser=f=>0..1` brillo de ojos con `FX.laser`; `F.corte=f` corta la cola (`FX.colacortada`) |
 | Afrodita | `F.vest=AFRODITA` | baston de perla, corona de aros, cinta flotante; `F.amor=f=>0..1` enciende un corazon en sus manos. Voz `afrodita` |
+| Zeus | `F.vest=ZEUS` | rayo de los ciclopes en la mano, barba y pelo blancos, laurel; `F.rayo=f=>0..1` electrifica ojos y manos. Voz `zeus` |
+| Hades | `F.vest=HADES` | bidente, corona de puas, capa rota, cinturon de Cerbero; `F.sombra=f=>0..1` enciende fuego morado. Voz `hades` |
 
 Ares y Atenea se crean con `new Fighter({name,col,acc,seed})` como en `ares.js`: ahi estan tambien `largo` (longitud del arma), `alc` (distancia de cada golpe con arma larga), `lanza:1` y `voice`.
 
@@ -34,7 +36,7 @@ Compruebalos antes de coreografiar con una escena corta que recorra poses (`guar
 
 ## Mundos que ya existen
 
-`null` ciudad gris (`mix` 0 dia, 1 noche) · `'forest'` bosque nocturno · `'desert'` desierto rojizo · `'snow'` nevado de noche · `'olimpo'` templos sobre las nubes · `'grecia'` acropolis al atardecer (piezas rompibles `colO colG estO estG`) · `'egipto'` piramides de noche con luna calavera · `'tumba'` sala de sarcofagos y momias (anade `FX.tumbas` y `FX.murcielagos` para que se mueva) · `'troya'` llanura de Troya con murallas, monte Ida y naves (`FX.rio` dibuja el Escamandro).
+`null` ciudad gris (`mix` 0 dia, 1 noche) · `'forest'` bosque nocturno · `'desert'` desierto rojizo · `'snow'` nevado de noche · `'averno'` Inframundo de lava con el palacio de Hades · `'tartaro'` abismo de cristales y titanes encadenados (piezas `pilR pilE criE rocR`) · `'olimpo'` templos sobre las nubes · `'grecia'` acropolis al atardecer (piezas rompibles `colO colG estO estG`) · `'egipto'` piramides de noche con luna calavera · `'tumba'` sala de sarcofagos y momias (anade `FX.tumbas` y `FX.murcielagos` para que se mueva) · `'troya'` llanura de Troya con murallas, monte Ida y naves (`FX.rio` dibuja el Escamandro).
 
 ## Mundo nuevo
 
