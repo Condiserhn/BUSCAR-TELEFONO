@@ -182,14 +182,29 @@ def _roce(d):  # dos hojas que se aprietan
 def _calienta(d):
     n=int(d*SR); t=np.linspace(0,1,n); x=bed('campfire-1',d,300,9000)*.6+bed([k for k in FN if 'sizzle' in k][0],d,1500,12000)*.5*t+bed('thrusterFire_000',d,60,700,.8)*.7*t; x=np.clip(x[:n],-1.5,1.5); return x*(.25+.75*t[:len(x)]**1.5)
 G.update({'acero':lambda:acero(),'acerolargo':lambda:acero(1),'tajazo':lambda:tajazo(),'brillo':lambda:brillo()})
+# --- golpes de cuerpo (ver references/arena.md): 46 % de la energia bajo 120 Hz, 16 % hasta 300, casi nada sobre 3 kHz y cola de 0,4 s ---
+def pum(g=0):
+    n=int((1.15 if g else .6)*SR); t=np.arange(n)/SR; f0=R.uniform(.92,1.1); f=(44+70*np.exp(-t*(18 if g else 26)))*f0; x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*(4.2 if g else 9))*(.68 if g else .5); r=R.standard_normal(n)
+    def m(y,a): return y/np.abs(y).max()*a
+    x+=m(_banda(r,110,320)*np.exp(-t*(9 if g else 20)),1.1)+m(_banda(r,300,1000)*np.exp(-t*(12 if g else 26)),1.2)+m(_banda(r,1000,3200)*np.exp(-t*30),1.15)
+    for nm,a,p in((PH,.55,.8),(['ground_slam-5','ground_slam-2','ground_slam-3'],.5,.75 if g else .95)):
+        l,q=L(nm,a,p,lo=60,hi=2600,cut=.22 if g else .13); k=min(len(l)-q,n); x[:k]+=l[q:q+k]
+    if g: x+=m(_banda(R.standard_normal(n),35,140)*np.exp(-t*3.2)*np.minimum(1,t/.05),.45)
+    x[-900:]*=np.linspace(1,0,900); return np.tanh(x*1.35),40
+def _cruje(d):  # el suelo aguanta y se agrieta antes de reventar
+    n=int(d*SR); y=np.zeros(n); t=0
+    while t<d*.98:
+        x,p=L(['twig_snap-1','twig_snap-2','hielo-grieta-1','hielo-grieta-2','wood_chop-2','ice-2'],1,R.uniform(.45,.9),lo=90,hi=5000,cut=.12,pre=.004); i=int(t*SR); x=x[:n-i]; y[i:i+len(x)]+=x*R.uniform(.3,1)*(.35+.65*t/d); t+=R.uniform(.03,.11)*(1.3-t/d)
+    y+=_banda(R.standard_normal(n),30,110)/9*np.linspace(.3,1,n); return y/np.abs(y).max()
+G.update({'pum':lambda:pum(),'pumazo':lambda:pum(1),'pisada':lambda:mixl([L(S('footstep_concrete_00',range(5)),.8,.8,lo=70),L(['rubble-1','ground_slam-4'] if 'rubble-1' in FN else ['ground_slam-4'],.4,1.3,lo=200,cut=.12)])})
 BED={'lento':lambda d:np.clip((bed('thrusterFire_000',d,35,420,.6)*.8+bed('whoosh-slow-hard',d,120,1600,.55)*.6)*np.linspace(.45,1,int(d*SR)),-1,1),'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
-BED.update({'tension':_tension,'roce':_roce,'calienta':_calienta})
+BED.update({'tension':_tension,'roce':_roce,'calienta':_calienta,'cruje':_cruje})
 AV=set()
 C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
-LV={'acero':.8,'acerolargo':.7,'tajazo':.72,'brillo':.22,'foto':.4,'pitido':.34,'servo':.3,'sierra':.5,'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
+LV={'pum':.78,'pumazo':1.0,'pisada':.42,'acero':.8,'acerolargo':.7,'tajazo':.72,'brillo':.22,'foto':.4,'pitido':.34,'servo':.3,'sierra':.5,'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
 for w in VO:
     for n,v in {'hyah':.5,'haah':.5,'yaah':.62,'ugh':.5,'aargh':.62}.items(): LV[f'v_{w}_{n}']=v
-LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4,'tension':.42,'roce':.26,'calienta':.5}
+LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4,'tension':.42,'roce':.26,'calienta':.5,'cruje':.7}
 out=np.zeros((N,2)); last={}
 MUTE=[]
 for t,n,v,*d in sorted(ev['ev']):
