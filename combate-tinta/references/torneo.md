@@ -8,3 +8,5 @@
 Estructura de cada pelea: golpe en el primer segundo, ROUND 1 / FIGHT, primer escenario donde manda el que va a perder, rotura del decorado, rayos X, paso al segundo escenario peleando en el aire, remontada, choque de energias, rayos X distintos, remate propio del ganador, K.O. y victoria. Los momentos fuertes caen en segundos distintos segun la semilla. Si una pelea sale floja, cambia su semilla antes de tocar el codigo comun.
 
 Para un combate especial (final, revancha importante) escribe la coreografia a mano, como `hades.js`.
+
+Los dos escenarios de una pelea tienen que contrastar en color y luz (rojo a azul, verde a rojo, oro a nieve). Dos verdes, dos rojos o dos dorados hacen que el cambio no se note, y el usuario lo echa en falta. Compruebalo al elegir la pareja en `peleas.js`.
