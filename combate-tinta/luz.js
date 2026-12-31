@@ -42,7 +42,7 @@ FX.lineas=(e,u,f)=>{if(f>=e.end)return;const k=vive(e,f,2,4),q=pr(typeof e.at=='
 const motas=(tonos,n=70)=>{const t=OUTF/24,r=rng(77),m=(v,q)=>((v%q)+q)%q;g.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const c=tono(tonos[i%tonos.length]),X=cam.T[0]+m(r()*12+Math.sin(t*.7+i)*.5+t*.25-cam.T[0],12)-6,Y=m(r()*7+t*(.25+r()*.55),7),Z=cam.T[2]+m(r()*12-cam.T[2],12)-6,sz=.014+r()*.03,ph=r()*6,q=pr([X,Y,Z]);if(!q||q[3]<.7)continue;const tw=.45+.55*Math.sin(t*5+ph),al=Math.max(.12,tw)*Math.min(1,(7-Y)/2);if(q[3]<cam.d*.55){glow(q[0],q[1],Math.min(46,sz*2.4*q[2]),c.c,.34*al);continue}const s=Math.min(15,sz*q[2]),w=s*(.35+.3*Math.abs(Math.sin(t*3+ph)));glow(q[0],q[1],s*3,c.m,.5*al);forma([[q[0],q[1]-s],[q[0]+w,q[1]],[q[0],q[1]+s],[q[0]-w,q[1]]],c.w,al)}g.globalCompositeOperation='source-over'};
 /* ================= montaje ================= */
 // mundos:{nombre:{m:[r,g,b] tinte que multiplica el fondo, l:[r,g,b] luz detras de los luchadores, k fuerza, motas:[tonos], v:[r,g,b] color de la vinieta}}
-function Luz(S,o={}){const M=o.mundos||{},DEF={m:[150,140,190],l:[120,110,220],k:.4,motas:['oro','azul'],v:[14,8,40]},mun=f=>M[(S.env(f).world&&S.env(f).world(f))||'ciudad']||DEF,PO=[];S.golpes=[];S.duo=1;
+function Luz(S,o={}){const M=o.mundos||{},DEF={m:[150,140,190],l:[120,110,220],k:.4,motas:['oro','azul'],v:[14,8,40]},mun=f=>{const q=M[(S.env(f).world&&S.env(f).world(f))||'ciudad'];return typeof q=='function'?q(f):q||DEF},PO=[];S.golpes=[];S.duo=1;
 // poder encendido: oscurece y tinie el fondo. poder(desde,hasta,tono,luchador o punto,fuerza)
 const poder=(a,b,c,p,k=1)=>PO.push({f:a,end:b,c,p,k});
 // golpe de camara: a zoom (0..1), r giro en grados, b desenfoque radial, c separacion de color

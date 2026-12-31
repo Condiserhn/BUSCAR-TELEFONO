@@ -55,6 +55,8 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 
 Son los nombres definitivos que el usuario dio a Azul y Rojo (en pantalla ZERO y ALACRÁN; antes fueron Zero Asoluto y Alakram, ya no se usan): **Zero**, ninja azul de hielo y rayo; **Alacrán**, ninja oro y negro con brazos y bufanda rojos, fuego y cadena. En el codigo siguen siendo `B`/`azul` y `R`/`rojo`. El traje se activa con `F.traje='zero'` o `'alakram'` (`traje.js`). Los disenios se inspiran en ninjas clasicos de juegos de lucha que envio el usuario, pero con emblemas y mascaras propios: no los acerques mas a los originales ni uses sus nombres.
 
+`duelo.js` ya lleva luces: ciudad azul mientras domina Zero, fuego cuando Alacran se enfada, bosque turquesa, y un bloque "LUCES Y PODERES" que sirve de ejemplo para aniadir `Luz` a una pelea terminada sin tocar la coreografia. Zero siempre `azul`, Alacran siempre `naranja`.
+
 Cada round es un video aparte, de 80 s, al mejor de tres. Alacran gano el Round 1. En el Round 2 arranca con esa victoria encendida: en `makeHud`, `wins:[[...],[-1]]` (primero Zero, luego Alacran). Si gana Zero hay empate y el Round 3 decide. Pregunta quien gana el Round 2; no lo decidas tu.
 
 ## Ares contra Atenea

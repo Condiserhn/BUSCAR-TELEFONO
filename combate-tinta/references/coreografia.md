@@ -76,7 +76,7 @@ Para los que no aparecen en `plantilla.js`, copia una llamada real: `grep -o "S.
 
 ## Luz, color y poderes (`luz.js`)
 
-`const X=Luz(S,{mundos:{nombre:{m,l,k,motas,v}}})` va justo despues de `Coreo(S)`. `m` tinta el fondo, `l` y `k` son la luz detras de los luchadores, `motas` los tonos del aire y `v` la vinieta. Desde ahi todo `S.hit` y `S.slam` lleva chispas, fogonazo, onda y golpe de camara segun su fuerza (`pw`), y cada fotograma sale con color, resplandor y vinieta. Tonos: `azul naranja rojo morado verde oro`. Usa un tono por luchador.
+`const X=Luz(S,{mundos:{nombre:{m,l,k,motas,v}}})` va justo despues de `Coreo(S)`. `m` tinta el fondo, `l` y `k` son la luz detras de los luchadores, `motas` los tonos del aire y `v` la vinieta. Un mundo puede ser una funcion del fotograma para que el color cambie con la historia; la ciudad se llama `ciudad`. Desde ahi todo `S.hit` y `S.slam` lleva chispas, fogonazo, onda y golpe de camara segun su fuerza (`pw`), y cada fotograma sale con color, resplandor y vinieta. Tonos: `azul naranja rojo morado verde oro`. Usa un tono por luchador.
 
 | Orden | Que hace |
 |---|---|
