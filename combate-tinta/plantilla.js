@@ -6,7 +6,7 @@ function pelea(){
 const B=mkB(),R=mkR(2);B.label='ZERO';R.label='ALACRÁN';B.traje='zero';R.traje='alakram';R.scarf=hex('#b01a2c');B.color='cy';R.color='fi';B.sword=1;B.swOn=()=>false;
 // dos escenarios siempre: se empieza en uno y un golpe atraviesa al otro. Mundos: 'forest','desert','snow','troya' o null = ciudad gris
 let W=()=>null;const S=Scene(0,[B,R],f=>({kind:'city',mix:.5,world:(q=f)=>W(q)}));
-const C=Coreo(S),{mv,hold,atk,tp,shield,chain,float,xray,pant,cam}=C;
+const C=Coreo(S),X=Luz(S),{mv,hold,atk,tp,shield,chain,float,xray,pant,cam}=C;
 /* ----- poderes y gestos por fotograma ----- */
 B.ice=f=>f<60||(f>150&&f<200)?1:0;B.el=f=>f>215&&f<262?1:.15;R.fire=f=>ss(96,106,f)*(1-ss(314,326,f));
 B.face=f=>f<300?'grit':'smirk';R.face=f=>f<96?'calm':f<318?'grit':'pain';

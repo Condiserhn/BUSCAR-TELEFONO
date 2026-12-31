@@ -19,7 +19,7 @@ Motor propio que dibuja peleas de monigotes 1080x1920 a 24 fps y les pone sonido
    ```
    Crea `round2.js` (una pelea completa de ejemplo que ya funciona, con dos escenarios) y `round2.html`, y copia el motor. Conserva los cortos que ya hubiera. La plantilla tiene unos 26 s de historia: para 80 s escribe mas pelea, no la estires.
 3. **Personajes y escenarios.** Si hacen falta nuevos, lee `references/personajes-y-mundos.md` y miralos en una hoja de prueba antes de coreografiar.
-4. **Escribe la pelea.** Lee `references/coreografia.md`. Ejemplos terminados de 80 s: `duelo.js` (Zero contra Alacran), `kitanna.js` (Kitanna contra la bestia Montaru, con cola, laser y abanicos lanzados) y `ares.js` (Ares contra Atenea; el mejor ejemplo de `C`, con ayudas `seq` y `egida`).
+4. **Escribe la pelea.** Lee `references/coreografia.md`. Ejemplos terminados de 80 s: `duelo.js` (Zero contra Alacran), `kitanna.js` (Kitanna contra la bestia Montaru; el mejor ejemplo de `Luz`, cola, laser y abanicos lanzados) y `ares.js` (Ares contra Atenea; el mejor ejemplo de `C`, con ayudas `seq` y `egida`).
 5. **Mira antes de renderizar:**
    ```sh
    export FILM=round2
@@ -41,6 +41,7 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 - **Sonido solo de la accion:** golpes secos sin eco, silbido en cada espadazo, electricidad, fuego, hielo, cadenas, objetos que se rompen, gritos y jadeos. Sin musica, sin narracion y sin ambiente. El locutor (ROUND, FIGHT, K.O.) solo en la serie de rounds. Las voces van sin efectos.
 - **Final sin jadeos.** Los jadeos sueltos en el desenlace le sonaron a gemidos. En el ultimo duelo y despues del K.O. deja solo gritos de golpe, el grito del K.O. y el locutor. En el resto, pocos y nunca varios seguidos.
 - **Huesos rotos con peso:** chasquido seco, grave que aguanta y cola de crujidos; en imagen, primerisimo plano tipo radiografia oscura, con particulas y camara lenta (ver `references/sonido.md`).
+- **Luz y poderes de nivel profesional.** El usuario sintio que faltaban chispas y efectos de camara. Usa siempre `Luz(S,...)`: fondo oscuro tintado, colores intensos, auras, sellos, chispas en cada golpe y camara que reacciona (seccion "Luz, color y poderes" de `references/coreografia.md`). Toma la tecnica de los videos de ejemplo, no sus personajes.
 - **Sangre solo en el instante del golpe.** Desaparece enseguida y nunca queda en cuerpos ni suelo, para reducir el riesgo de que TikTok retire el video.
 - **Dos escenarios en cada pelea, siempre.** Se empieza en uno y, hacia la mitad, un golpe hace que atraviesen algo (techo, pared, suelo) y salgan en el segundo, donde se quedan hasta el final. Ni cero cambios ni mas de uno. Tiene que verse el momento de traspasar: rotura, camara siguiendolos y llegada con escombros. Faltó en Ares contra Atenea y el usuario lo echó en falta cuando ya la habia publicado; comprueba en las hojas de contacto que ambos escenarios salen antes de entregar. Usa `C.breakTo`.
 - **Contraste de personalidades:** cada luchador con su poder, su arma y su caracter. Zero ataca con rayo, hielo y espada; Alacran es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.

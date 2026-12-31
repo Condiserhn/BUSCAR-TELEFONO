@@ -132,7 +132,8 @@ function camAt(S,f,shake=true){const K=S.cam;let i=0;while(i<K.length-1&&K[i+1].
   const y=yaw*D2R,p=pi*D2R;let pos=[T[0]-d*Math.sin(y)*Math.cos(p),T[1]+d*Math.sin(p),T[2]-d*Math.cos(y)*Math.cos(p)];if(pos[1]<.18)pos[1]=.18;
   let F=[T[0]-pos[0],T[1]-pos[1],T[2]-pos[2]];const l=Math.hypot(...F);F=F.map(v=>v/l);const R=[Math.cos(y),0,-Math.sin(y)];
   const U=[F[1]*R[2]-F[2]*R[1],F[2]*R[0]-F[0]*R[2],F[0]*R[1]-F[1]*R[0]];
-  Object.assign(cam,{pos,F,R,U,roll,fl:1450*lens,sx,sy,T,d})}
+  let zg=1;if(shake&&S.golpes)for(const e of S.golpes){const u=f-e.f;if(u>=0&&u<16){const k=Math.exp(-u*.3)*Math.cos(u*.75);zg+=e.a*.2*k;roll+=e.r*k}}
+  Object.assign(cam,{pos,F,R,U,roll,fl:1450*lens*zg,sx,sy,T,d})}
 const toC=p=>{const a=p[0]-cam.pos[0],b=p[1]-cam.pos[1],c=p[2]-cam.pos[2];return[a*cam.R[0]+b*cam.R[1]+c*cam.R[2],a*cam.U[0]+b*cam.U[1]+c*cam.U[2],a*cam.F[0]+b*cam.F[1]+c*cam.F[2]]};
 const NEAR=.25;
 const pr=p=>{const c=toC(p);if(c[2]<NEAR)return null;const s=cam.fl/c[2];return[c[0]*s,-c[1]*s,s,c[2]]};
@@ -342,6 +343,7 @@ const TOPFX={xray:1};
 const DEC={rio:1,stain:1,crack:1,hole:1,frost:1,wcrack:1};
 function world(S,f){camAt(S,f);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);setT(g);const E=S.env(f);E.kind=='void'?voidBG(E):city(E,f);
   if(E.dark){g.fillStyle=rgb([14,10,16],E.dark);g.fillRect(-2600,-3200,5200,6400)}
+  if(S.fondo)S.fondo(f);
   const live=S.fx.filter(e=>f>=e.f&&(!E.world||TOPFX[e.t]||e.t=='blink'||E.world(e.f)===E.world(f)));const wn=E.world?E.world(f):null,ow=e=>!E.world||E.world(e.f)===wn;const pz=e=>e.p&&!Array.isArray(e.p)?0:e.p?e.p[2]:0;for(const e of live)if(DEC[e.t]&&ow(e)&&!(E.holes&&((pz(e)>21.5&&cam.pos[2]<11)||(pz(e)<11&&cam.pos[2]>21.5))))FX[e.t](e,f-e.f,f);
   for(const F of S.ch)if(!F.hidden(f)){const h=F.joints(f).hip,ps=[],k=clamp(1-h[1]/5);for(let i=0;i<20;i++){const a=i/20*6.283;ps.push([h[0]+Math.cos(a)*.5*(1.4-k*.4),.005,h[2]+Math.sin(a)*.2])}if(poly(ps)){g.fillStyle=rgb([50,42,34],.2*k);g.fill()}}
   for(const e of live)if(e.back||BACKFX[e.t])FX[e.t](e,f-e.f,f);
@@ -358,8 +360,8 @@ function impact(S,f,e){camAt(S,f);const sv=g;g=maskc;g.setTransform(1,0,0,1,0,0)
   if(e.gd)needles(q[0],q[1],q[2]*e.s,40,.6,1.8,.05,[[0,0,0]],r,1,-Math.PI/2,1.5);S.ch.forEach((F,i)=>{[F.col,F.acc]=cols[i]});
   const c=Math.cos(cam.roll*D2R),s=Math.sin(cam.roll*D2R),cx=W/2+cam.sx+q[0]*c-q[1]*s,cy=H*.53+cam.sy+q[0]*s+q[1]*c;
   const src=maskc.getImageData(0,0,W,H).data,out=outc.createImageData(W,H),d=out.data,N=1500,ns=new Float32Array(N+1),n2=new Float32Array(N+1);const r3=rng(e.seed*3+f);for(let i=0;i<N;i++){ns[i]=Math.pow(r3(),5);n2[i]=r3()}ns[N]=ns[0];n2[N]=n2[0];
-  const bg=e.inv?0:255,fg=255-bg;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=x-cx,dy=y-cy,R=Math.hypot(dx,dy),a=(Math.atan2(dy,dx)/6.28319+.5)*N,i=a|0,k=ns[i],st=k*(.12+.3*Math.min(1,R/500));const m=1-st;let sx=(cx+dx*m)|0,sy=(cy+dy*m)|0;let on=sx>=0&&sx<W&&sy>=0&&sy<H&&src[(sy*W+sx)*4+3]>120;
-    if(on&&n2[i]>.86&&((R*.02+n2[i]*50)%3)<1.1)on=false;const o=(y*W+x)*4,v=on?fg:bg;d[o]=d[o+1]=d[o+2]=v;d[o+3]=255}
+  const bg=e.inv?0:255,fg=255-bg,DT=S.duo&&{fi:[255,132,8],or:[255,132,8],cy:[26,104,255],ice:[26,104,255],rd:[232,12,30]}[e.c],cb=bg?DT||[255,255,255]:[0,0,0],cf=bg?[0,0,0]:DT||[255,255,255];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=x-cx,dy=y-cy,R=Math.hypot(dx,dy),a=(Math.atan2(dy,dx)/6.28319+.5)*N,i=a|0,k=ns[i],st=k*(.12+.3*Math.min(1,R/500));const m=1-st;let sx=(cx+dx*m)|0,sy=(cy+dy*m)|0;let on=sx>=0&&sx<W&&sy>=0&&sy<H&&src[(sy*W+sx)*4+3]>120;
+    if(on&&n2[i]>.86&&((R*.02+n2[i]*50)%3)<1.1)on=false;const o=(y*W+x)*4,v=on?cf:cb;d[o]=v[0];d[o+1]=v[1];d[o+2]=v[2];d[o+3]=255}
   outc.putImageData(out,0,0);g=sv;g.setTransform(1,0,0,1,0,0);g.drawImage(outc.canvas,0,0);setT(g);
   if(e.c=='fi'){for(const F of S.ch)if(F.fire&&F.fire(f)>.4)trail(F,'footA',f,{kind:'fire',dur:9,w:.2,min:.3});needles(q[0],q[1],q[2]*e.s*.7,22,.3,1.2,.05,PAL.fi,r)}
   if(e.c=='cy'){for(let i=0;i<5;i++){const a=r()*6.28,l=q[2]*e.s*(1+r()*1.4);bolt2(q,[q[0]+Math.cos(a)*l,q[1]+Math.sin(a)*l],e.seed+i*77+f,.03*q[2],1,2)}if(e.v)bolt2([q[0],q[1]-1900],[q[0],q[1]+q[2]],e.seed+f,.07*q[2],1,5)}
@@ -375,5 +377,6 @@ function render(S,f){if(!S.map)OUTF=f;const im=S.imp.find(e=>f>=e.f&&f<e.f+e.n);
   else if(S.slow>0){const q=g.createRadialGradient(W/2,H*.5,420,W/2,H*.5,1150);q.addColorStop(0,'rgba(20,40,70,0)');q.addColorStop(1,`rgba(14,26,52,${.42*S.slow})`);g.fillStyle=q;g.fillRect(0,0,W,H)}
   for(const e of S.fla){const u=f-e.f;if(u>=0&&u<e.d){g.fillStyle=rgb(e.c||[255,255,255],(e.a||.8)*Math.pow(1-u/e.d,1.6));g.fillRect(0,0,W,H)}}
   if(!im){const q=g.createRadialGradient(W/2,H*.5,500,W/2,H*.5,1250);q.addColorStop(0,'rgba(16,20,32,0)');q.addColorStop(1,'rgba(16,20,32,.24)');g.fillStyle=q;g.fillRect(0,0,W,H);g.globalCompositeOperation='overlay';g.globalAlpha=.55;const j=Math.floor(f/2)%4;g.drawImage(paper,-j*13,-j*17,W+80,H+80);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  if(S.acabado)S.acabado(f,im);
   if(S.hud)S.hud(f);
   const b=S.fade?S.fade(f):0;if(b>0){g.fillStyle=`rgba(0,0,0,${b})`;g.fillRect(0,0,W,H)}}

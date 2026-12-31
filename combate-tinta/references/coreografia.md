@@ -74,6 +74,26 @@ Para los que no aparecen en `plantilla.js`, copia una llamada real: `grep -o "S.
 
 `S.slam(f,p,{s,col,rc,dc})` golpe contra el suelo; `S.impact(f,n,F,articulacion,{c,s,inv})` fotograma de impacto en blanco y negro (2 a 5 por video); `S.shake(f,fuerza)`; `S.snd(f,nombre,volumen)`.
 
+## Luz, color y poderes (`luz.js`)
+
+`const X=Luz(S,{mundos:{nombre:{m,l,k,motas,v}}})` va justo despues de `Coreo(S)`. `m` tinta el fondo, `l` y `k` son la luz detras de los luchadores, `motas` los tonos del aire y `v` la vinieta. Desde ahi todo `S.hit` y `S.slam` lleva chispas, fogonazo, onda y golpe de camara segun su fuerza (`pw`), y cada fotograma sale con color, resplandor y vinieta. Tonos: `azul naranja rojo morado verde oro`. Usa un tono por luchador.
+
+| Orden | Que hace |
+|---|---|
+| `X.poder(a,b,tono,F,k)` | apaga y tinta el mundo mientras dura un poder. Es lo que mas se nota |
+| `X.aura(a,b,F,tono,{s,al})` | llamas de picos por capas detras del luchador |
+| `X.sello(a,b,F,tono,{s,n,dir})` | circulo de poder que gira en el suelo |
+| `X.pilar(a,b,F o [x,0,z],tono,{s})` | columna de energia con anillos; 2 o 3 por video |
+| `X.luna(f,A,B,tono,{s,dur})` | media luna de energia que vuela de A a B |
+| `X.golpe(f,fuerza)` | zoom, giro, desenfoque radial y separacion de color |
+| `S.f('choque',a,{end,at,c,c2,s})` | dos poderes empujandose |
+| `S.f('lineas',a,{end,at,c})` | lineas de velocidad; `at` devuelve un punto de pantalla (`pr(...)`) |
+| `S.f('llamas',a,{pts,c,s,vida})`, `'chispas'`, `'fogonazo'`, `'onda'`, `'brasa'` | sueltos, para rematar |
+
+Receta de un poder: primer plano contrapicado del que carga (`d` 3, `yaw` +-35 hacia su cara, `p` -9, `roll` 8) con aura, sello y `X.poder` 8 fotogramas antes; disparo con `X.golpe` y lineas; plano abierto para ver el efecto. Entre poderes deja descansar el color, o ninguno destaca. En los tramos grises usa `retardo:4.1` en `S.slam` para que la onda no tape al luchador.
+
+Medidas de los videos que el usuario puso de ejemplo de color profesional: saturacion media 0,63-0,78 y centro entre 2,4 y 2,6 veces mas claro que los bordes. Sin `luz.js` esto daba 0,35 y 1,3.
+
 ## Roturas de hueso (`hueso.js`)
 
 Al usuario le importa que se vea bien la parte que se quiebra. La camara entra en el cuerpo, el hueso llena la pantalla y se ve entero un instante; cruje a 0.30 del tramo y se rompe del todo a 0.56, con astillas, polvo y trozos flotando en camara lenta. Pon 2 a 4 por video de 80 s, cada una con un hueso distinto, y solo tras golpes muy fuertes. El estilo es de radiografia: fondo negro azulado, hueso translucido con borde luminoso, grano de placa y sin sangre; el usuario pidio colores oscuros, no hueso color crema. El lado del golpe se calcula solo; `sub` negativo hace que el brazo venga desde arriba.
