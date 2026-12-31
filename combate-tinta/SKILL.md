@@ -95,3 +95,4 @@ Ocho luchadores nuevos con todos sus poderes montados: MAX, KAO, TORGAN, ZYRON, 
 - `references/cine.md`: ritmo, roturas gigantes, ondas, auras y sonido, con cifras medidas.
 - `references/plantel.md`: los ocho luchadores, sus golpes y como llamarlos.
 - `references/calendario.md`: las 64 peleas de Round 1 previstas, con sus dos escenarios. Sin dioses del Olimpo.
+- `references/torneo.md`: fabricar peleas en serie con el director, los veinte escenarios y las doce fichas.

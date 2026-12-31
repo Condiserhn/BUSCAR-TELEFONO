@@ -39,6 +39,6 @@ const pant=(f,F)=>{S.snd(f,'jadeo_'+((F.voice||F.name)==='rojo'?'rojo':'azul'),.
 // reparte el danio para que cada barra pierda justo ese total (1 = K.O.)
 const life=(l0,l1)=>{[l0,l1].forEach((tot,v)=>{const H=S.dmg.filter(h=>h.v===v);H.forEach(h=>h.k=h.blk?.12:h.w<=1.05?h.w*.55:h.w*h.w*1.25);const s=H.reduce((a,h)=>a+h.k,0)||1;H.forEach(h=>h.d=h.k/s*tot)});S.dmg.sort((a,b)=>a.f-b.f);S.dmg.forEach(h=>h.r=0)};
 // un solo cambio de escenario: capa de tierra desde f, mundo nuevo en g. Devuelve la funcion world
-const breakTo=(f,g,from,to,fx='tunnel')=>{S.jumps=[...(S.jumps||[]),g];S.f(fx,f,{end:g+(fx=='tunnel'?.6:.2),back:1});S.snd(f,'crash',.9);S.snd(f+3,'rubble',.9);S.snd(g+.5,'boom',1);return q=>q>=g?to:from};
+const breakTo=(f,g,from,to,fx='tunnel',o={})=>{S.jumps=[...(S.jumps||[]),g];S.f(fx,f,{...o,end:g+(fx=='tunnel'?.6:.2),back:1});S.snd(f,'crash',.9);S.snd(f+3,'rubble',.9);S.snd(g+.5,'boom',1);return q=>q>=g?to:from};
 const cam=(f,o)=>S.c(f,{sm:12,...o});
 return{last,near,mv,hold,face,atk,tp,arc,J,shield,chain,float,time,xray,pant,life,breakTo,cam}}

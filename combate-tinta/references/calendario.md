@@ -1,68 +1,68 @@
 # Calendario de Round 1
 
-Decision del usuario: **Atenea, Ares, Afrodita, Zeus y Hades quedan fuera** de esta serie. Pelean los otros doce. Ya hechas: Zero contra Alacran y Kitanna contra Montaru. Antes de cada pelea pregunta quien gana. Los veinte escenarios los describio el usuario (documento de escenarios); hay que dibujarlos con nombre y disenio propios, sin emblemas ni nombres del videojuego. Marca aqui las hechas.
+Decision del usuario: **Atenea, Ares, Afrodita, Zeus y Hades quedan fuera** de esta serie. Pelean los otros doce. Ya hechas: Zero contra Alacran y Kitanna contra Montaru. El usuario pidio hacerlas todas de una vez sin decir ganadores: los puse yo, repartidos (4 a 6 victorias por personaje). Si pide otro ganador, cambia el ultimo numero en `peleas.js` y vuelve a renderizar esa pelea. Los veinte escenarios los describio el usuario (documento de escenarios); ya estan dibujados en `mundos.js` (mas `averno` y `olimpo`), con disenio propio. Marca aqui las hechas.
 
-- [ ] 1. MAX vs TORGAN — Calles -> Tierras desoladas
-- [ ] 2. RAIKO vs KRAGOR — Patio del emperador -> Metro
-- [ ] 3. ZYRON vs NOVA — Bosque viviente -> Forja
-- [ ] 4. KAO vs SKARN — Inframundo -> Isla
-- [ ] 5. TORGAN vs MONTARU — Armería -> Cementerio
-- [ ] 6. ZYRON vs KRAGOR — Templo de nieve -> Selva
-- [ ] 7. MAX vs NOVA — Piscina de ácido -> Cámara de almas
-- [ ] 8. KAO vs ZERO — Santuario -> Templo oriental
-- [ ] 9. RAIKO vs SKARN — Pirámide -> Templo celestial
-- [ ] 10. ALACRÁN vs KITANNA — Coliseo -> Foso
-- [ ] 11. ZYRON vs RAIKO — Isla -> Santuario
-- [ ] 12. MAX vs ZERO — Cámara de almas -> Coliseo
-- [ ] 13. TORGAN vs SKARN — Bosque viviente -> Templo de nieve
-- [ ] 14. KAO vs KITANNA — Inframundo -> Selva
-- [ ] 15. KRAGOR vs NOVA — Tierras desoladas -> Pirámide
-- [ ] 16. ALACRÁN vs MONTARU — Templo oriental -> Forja
-- [ ] 17. TORGAN vs ZYRON — Templo celestial -> Foso
-- [ ] 18. KRAGOR vs SKARN — Armería -> Calles
-- [ ] 19. RAIKO vs ALACRÁN — Metro -> Cementerio
-- [ ] 20. KAO vs MONTARU — Piscina de ácido -> Patio del emperador
-- [ ] 21. NOVA vs ZERO — Foso -> Calles
-- [ ] 22. RAIKO vs KITANNA — Templo oriental -> Inframundo
-- [ ] 23. MAX vs MONTARU — Bosque viviente -> Cámara de almas
-- [ ] 24. KAO vs ALACRÁN — Piscina de ácido -> Isla
-- [ ] 25. ZYRON vs KITANNA — Armería -> Templo celestial
-- [ ] 26. TORGAN vs ZERO — Templo de nieve -> Coliseo
-- [ ] 27. MAX vs SKARN — Pirámide -> Santuario
-- [ ] 28. KRAGOR vs ZERO — Tierras desoladas -> Forja
-- [ ] 29. NOVA vs ALACRÁN — Cementerio -> Patio del emperador
-- [ ] 30. ZYRON vs SKARN — Selva -> Metro
-- [ ] 31. RAIKO vs MONTARU — Forja -> Cementerio
-- [ ] 32. TORGAN vs NOVA — Patio del emperador -> Santuario
-- [ ] 33. MAX vs KAO — Metro -> Pirámide
-- [ ] 34. KRAGOR vs KITANNA — Templo celestial -> Templo de nieve
-- [ ] 35. RAIKO vs ZERO — Coliseo -> Bosque viviente
-- [ ] 36. KAO vs NOVA — Tierras desoladas -> Templo oriental
-- [ ] 37. SKARN vs KITANNA — Isla -> Selva
-- [ ] 38. MAX vs ZYRON — Calles -> Piscina de ácido
-- [ ] 39. TORGAN vs ALACRÁN — Armería -> Inframundo
-- [ ] 40. KRAGOR vs MONTARU — Cámara de almas -> Foso
-- [ ] 41. TORGAN vs RAIKO — Cementerio -> Bosque viviente
-- [ ] 42. ZERO vs MONTARU — Pirámide -> Templo de nieve
-- [ ] 43. NOVA vs KITANNA — Calles -> Cámara de almas
-- [ ] 44. KAO vs KRAGOR — Piscina de ácido -> Santuario
-- [ ] 45. MAX vs ALACRÁN — Inframundo -> Coliseo
-- [ ] 46. SKARN vs MONTARU — Foso -> Patio del emperador
-- [ ] 47. ZYRON vs ZERO — Armería -> Tierras desoladas
-- [ ] 48. MAX vs RAIKO — Metro -> Templo oriental
-- [ ] 49. SKARN vs ALACRÁN — Selva -> Forja
-- [ ] 50. KAO vs TORGAN — Isla -> Templo celestial
-- [ ] 51. MAX vs KRAGOR — Inframundo -> Piscina de ácido
-- [ ] 52. TORGAN vs KITANNA — Metro -> Calles
-- [ ] 53. ZYRON vs MONTARU — Selva -> Pirámide
-- [ ] 54. RAIKO vs NOVA — Templo oriental -> Patio del emperador
-- [ ] 55. ZERO vs KITANNA — Foso -> Santuario
-- [ ] 56. ZYRON vs ALACRÁN — Cementerio -> Cámara de almas
-- [ ] 57. KAO vs RAIKO — Bosque viviente -> Isla
-- [ ] 58. NOVA vs MONTARU — Tierras desoladas -> Templo celestial
-- [ ] 59. TORGAN vs KRAGOR — Armería -> Templo de nieve
-- [ ] 60. SKARN vs ZERO — Forja -> Coliseo
-- [ ] 61. KRAGOR vs ALACRÁN — Templo oriental -> Templo celestial
-- [ ] 62. KAO vs ZYRON — Forja -> Pirámide
-- [ ] 63. SKARN vs NOVA — Tierras desoladas -> Foso
-- [ ] 64. MAX vs KITANNA — Templo de nieve -> Calles
+- [ ] 1. MAX vs TORGAN — Calles -> Tierras desoladas · gana TORGAN
+- [ ] 2. RAIKO vs KRAGOR — Patio del emperador -> Metro · gana RAIKO
+- [ ] 3. ZYRON vs NOVA — Bosque viviente -> Forja · gana ZYRON
+- [ ] 4. KAO vs SKARN — Inframundo -> Isla · gana KAO
+- [ ] 5. TORGAN vs MONTARU — Armería -> Cementerio · gana MONTARU
+- [ ] 6. ZYRON vs KRAGOR — Templo de nieve -> Selva · gana KRAGOR
+- [ ] 7. MAX vs NOVA — Piscina de ácido -> Cámara de almas · gana MAX
+- [ ] 8. KAO vs ZERO — Santuario -> Templo oriental · gana KAO
+- [ ] 9. RAIKO vs SKARN — Pirámide -> Templo celestial · gana SKARN
+- [ ] 10. ALACRÁN vs KITANNA — Coliseo -> Foso · gana KITANNA
+- [ ] 11. ZYRON vs RAIKO — Isla -> Santuario · gana ZYRON
+- [ ] 12. MAX vs ZERO — Cámara de almas -> Coliseo · gana ZERO
+- [ ] 13. TORGAN vs SKARN — Bosque viviente -> Templo de nieve · gana TORGAN
+- [ ] 14. KAO vs KITANNA — Inframundo -> Selva · gana KITANNA
+- [ ] 15. KRAGOR vs NOVA — Tierras desoladas -> Pirámide · gana NOVA
+- [ ] 16. ALACRÁN vs MONTARU — Templo oriental -> Forja · gana MONTARU
+- [ ] 17. TORGAN vs ZYRON — Templo celestial -> Foso · gana TORGAN
+- [ ] 18. KRAGOR vs SKARN — Armería -> Calles · gana KRAGOR
+- [ ] 19. RAIKO vs ALACRÁN — Metro -> Cementerio · gana ALACRÁN
+- [ ] 20. KAO vs MONTARU — Piscina de ácido -> Patio del emperador · gana MONTARU
+- [ ] 21. NOVA vs ZERO — Foso -> Calles · gana ZERO
+- [ ] 22. RAIKO vs KITANNA — Templo oriental -> Inframundo · gana KITANNA
+- [ ] 23. MAX vs MONTARU — Bosque viviente -> Cámara de almas · gana MAX
+- [ ] 24. KAO vs ALACRÁN — Piscina de ácido -> Isla · gana KAO
+- [ ] 25. ZYRON vs KITANNA — Armería -> Templo celestial · gana KITANNA
+- [ ] 26. TORGAN vs ZERO — Templo de nieve -> Coliseo · gana ZERO
+- [ ] 27. MAX vs SKARN — Pirámide -> Santuario · gana MAX
+- [ ] 28. KRAGOR vs ZERO — Tierras desoladas -> Forja · gana KRAGOR
+- [ ] 29. NOVA vs ALACRÁN — Cementerio -> Patio del emperador · gana NOVA
+- [ ] 30. ZYRON vs SKARN — Selva -> Metro · gana ZYRON
+- [ ] 31. RAIKO vs MONTARU — Forja -> Cementerio · gana MONTARU
+- [ ] 32. TORGAN vs NOVA — Patio del emperador -> Santuario · gana NOVA
+- [ ] 33. MAX vs KAO — Metro -> Pirámide · gana KAO
+- [ ] 34. KRAGOR vs KITANNA — Templo celestial -> Templo de nieve · gana KRAGOR
+- [ ] 35. RAIKO vs ZERO — Coliseo -> Bosque viviente · gana RAIKO
+- [ ] 36. KAO vs NOVA — Tierras desoladas -> Templo oriental · gana NOVA
+- [ ] 37. SKARN vs KITANNA — Isla -> Selva · gana SKARN
+- [ ] 38. MAX vs ZYRON — Calles -> Piscina de ácido · gana ZYRON
+- [ ] 39. TORGAN vs ALACRÁN — Armería -> Inframundo · gana ALACRÁN
+- [ ] 40. KRAGOR vs MONTARU — Cámara de almas -> Foso · gana KRAGOR
+- [ ] 41. TORGAN vs RAIKO — Cementerio -> Bosque viviente · gana TORGAN
+- [ ] 42. ZERO vs MONTARU — Pirámide -> Templo de nieve · gana MONTARU
+- [ ] 43. NOVA vs KITANNA — Calles -> Cámara de almas · gana KITANNA
+- [ ] 44. KAO vs KRAGOR — Piscina de ácido -> Santuario · gana KAO
+- [ ] 45. MAX vs ALACRÁN — Inframundo -> Coliseo · gana MAX
+- [ ] 46. SKARN vs MONTARU — Foso -> Patio del emperador · gana SKARN
+- [ ] 47. ZYRON vs ZERO — Armería -> Tierras desoladas · gana ZYRON
+- [ ] 48. MAX vs RAIKO — Metro -> Templo oriental · gana RAIKO
+- [ ] 49. SKARN vs ALACRÁN — Selva -> Forja · gana SKARN
+- [ ] 50. KAO vs TORGAN — Isla -> Templo celestial · gana TORGAN
+- [ ] 51. MAX vs KRAGOR — Inframundo -> Piscina de ácido · gana MAX
+- [ ] 52. TORGAN vs KITANNA — Metro -> Calles · gana TORGAN
+- [ ] 53. ZYRON vs MONTARU — Selva -> Pirámide · gana ZYRON
+- [ ] 54. RAIKO vs NOVA — Templo oriental -> Patio del emperador · gana NOVA
+- [ ] 55. ZERO vs KITANNA — Foso -> Santuario · gana ZERO
+- [ ] 56. ZYRON vs ALACRÁN — Cementerio -> Cámara de almas · gana ALACRÁN
+- [ ] 57. KAO vs RAIKO — Bosque viviente -> Isla · gana RAIKO
+- [ ] 58. NOVA vs MONTARU — Tierras desoladas -> Templo celestial · gana NOVA
+- [ ] 59. TORGAN vs KRAGOR — Armería -> Templo de nieve · gana KRAGOR
+- [ ] 60. SKARN vs ZERO — Forja -> Coliseo · gana ZERO
+- [ ] 61. KRAGOR vs ALACRÁN — Templo oriental -> Templo celestial · gana ALACRÁN
+- [ ] 62. KAO vs ZYRON — Forja -> Pirámide · gana KAO
+- [ ] 63. SKARN vs NOVA — Tierras desoladas -> Foso · gana SKARN
+- [ ] 64. MAX vs KITANNA — Templo de nieve -> Calles · gana MAX
