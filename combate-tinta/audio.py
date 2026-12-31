@@ -60,6 +60,13 @@ def congela():
     x,p=L(HC,1,.8,lo=110,cut=.3,pre=.01); i=int((.02+T)*SR)-p; x=x[:n-i]; y[i:i+len(x)]+=x*.9
     y=np.tanh(y*1.3); return y/np.abs(y).max(),int(.05*SR)
 # hueso roto, medido en 30 roturas de la referencia: primer chasquido seco y brillante, grave que aguanta 0.2 s y cola de 9-14 crujidos hasta 0.65 s
+# --- maquina ---
+def pitido():  # cuenta atras o fijado de objetivo
+    n=int(.09*SR); t=np.arange(n)/SR; x=(np.sin(2*np.pi*1760*t)+.4*np.sin(2*np.pi*3520*t))*np.minimum(1,t*400)*np.exp(-t*26); return x*.7,100
+def foto():  # disparador y destello de camara
+    n=int(.2*SR); t=np.arange(n)/SR; x=R.standard_normal(n)*(np.exp(-t*260)+.7*np.where(t>.055,np.exp(-(t-.055)*220),0)); x=_banda(x,1500,12000); return x/np.abs(x).max()*.6,40
+def servo(k=0):  # motor electrico que sube (k=1: disco girando)
+    n=int((.5 if k else .26)*SR); t=np.arange(n)/SR; f=(420 if k else 180)+(900 if k else 520)*t/t[-1]; x=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*.4+R.standard_normal(n)*.15; x=_banda(x,250,5200)*np.sin(np.pi*t/t[-1])**.6; return x/np.abs(x).max()*.6,int(.05*SR)
 # --- escala de cine (ver references/cine.md) ---
 def _banda(x,a,b):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(X*((f>=a)&(f<b)),len(x))
@@ -138,7 +145,7 @@ G.update({
  'jadeo_azul':lambda:L(BR,1,1.06,lo=180),'jadeo_rojo':lambda:L(BR,1,.86,lo=150),
  'rugido':lambda:mixl([L('roar-5',.8,.85,lo=70),L('whoosh-slow-hard',.5,.7,lo=80)],1.2),
  'slowin':lambda:mixl([L('whoosh-slow-hard',.9,.5,lo=40,hi=1400),L('heartbeat-1',.6,.7,lo=35,cut=.8,pre=.04)],1.2),'slowout':lambda:mixl([L('whoosh-fast-hard',.9,.8,lo=120),L('whoosh-medium-hard',.5,1.2,lo=200)],1.2),
- 'succion':lambda:succion(),'cine':lambda:mixl([golpecine(),L('explosionCrunch_003',.5,.7,lo=60,cut=.5),L('gunshot-3',.45,.7,lo=900,cut=.12,dec=20)],1.8),'ondagas':lambda:ondagas(),'derrumbe':lambda:derrumbe(),
+ 'pitido':lambda:pitido(),'servo':lambda:servo(),'foto':lambda:foto(),'sierra':lambda:mixl([servo(1),L('drawKnife1',.8,1.3,lo=900),L('zip-out-hard',.4,.8,lo=700)]),'succion':lambda:succion(),'cine':lambda:mixl([golpecine(),L('explosionCrunch_003',.5,.7,lo=60,cut=.5),L('gunshot-3',.45,.7,lo=900,cut=.12,dec=20)],1.8),'ondagas':lambda:ondagas(),'derrumbe':lambda:derrumbe(),
  'cerbero':lambda:mixl([L('roar-5',.9,.62,lo=40),(lambda e:(np.r_[np.zeros(int(.07*SR)),e[0]],0))(L('roar-5',.7,.8,lo=60)),(lambda e:(np.r_[np.zeros(int(.15*SR)),e[0]],0))(L('roar-5',.6,1.02,lo=90)),L('explosionCrunch_003',.35,.5,lo=35)],1.6),'mordida':lambda:mixl([hueso(),L('roar-5',.45,1.1,lo=120,cut=.5),L(['chop','twig_snap-1'],.8,.7,lo=150),L(ML,.35,.8,lo=600,cut=.12)],1.4),'alma':lambda:mixl([L('whoosh-slow-hard',.8,1.25,lo=300),L('roar-5',.3,1.9,lo=500,cut=.6),L('zip-out-hard',.35,.7,lo=700)]),
  'burbuja':lambda:mixl([(lambda n:(np.sin(2*np.pi*np.cumsum(np.linspace(R.uniform(420,520),R.uniform(1300,1600),n))/SR)*np.exp(-np.linspace(0,7,n))*.8,0))(int(.13*SR)),L(S('squish-',range(1,6)),.35,1.6,lo=500,cut=.1),L('swish-hard',.45,1.4,lo=900)]),
  'squish':lambda:mixl([L(S('squish-',range(1,6)),.8,.95,lo=180,cut=.22),L(S('splash-',range(1,6)),.35,1.3,lo=500,cut=.16)]),
@@ -158,7 +165,7 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces
 BED={'lento':lambda d:np.clip((bed('thrusterFire_000',d,35,420,.6)*.8+bed('whoosh-slow-hard',d,120,1600,.55)*.6)*np.linspace(.45,1,int(d*SR)),-1,1),'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
 AV=set()
 C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
-LV={'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
+LV={'foto':.4,'pitido':.34,'servo':.3,'sierra':.5,'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
 for w in VO:
     for n,v in {'hyah':.5,'haah':.5,'yaah':.62,'ugh':.5,'aargh':.62}.items(): LV[f'v_{w}_{n}']=v
 LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4}

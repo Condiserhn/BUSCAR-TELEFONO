@@ -1,6 +1,6 @@
 ---
 name: combate-tinta
-description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, Afrodita, Zeus y Hades con Cerbero, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
+description: Crea videos verticales de peleas de monigotes (stick figures) estilo anime y juego de lucha, animados por codigo y con sonido - golpes, poderes, armas, trajes, camara lenta, roturas de hueso en rayos X, barras de vida, combos, K.O., efectos y gritos. Usala siempre que pidan un video de pelea, batalla, combate, duelo o versus entre dos personajes (ninjas, dioses como Ares y Atenea, Afrodita, Zeus y Hades con Cerbero, Max, Kao, Torgan, Zyron, Raiko, Kragor, Skarn, Nova, monstruos, Kitanna contra Montaru, guerreros, "Azul contra Rojo", Zero contra Alacran), un Round 2, Round 3 o revancha, un corto de lucha para TikTok, Reels o Shorts, crear un personaje o escenario para esas peleas, o cambiar, mejorar o volver a sonorizar uno de estos videos, aunque no nombren la skill ni digan "monigotes". No sirve para video realista o con actores, para editar grabaciones ni para reels de producto.
 ---
 
 # Combate de tinta
@@ -83,9 +83,14 @@ Cuando el usuario pide un remate concreto, ese golpe se tiene que entender: cabe
 
 El usuario pidio aplicar a los proximos videos lo aprendido de dos referencias: montanias que se rompen, suelo que se fractura por anillos, ondas de gas, auras de lenguas, espera suspendida antes del golpe y cortes por golpe. Usa `cine.js` (`const K=Cine(S,C)` tras `Luz`) y lee `references/cine.md` antes de coreografiar. Minimo por pelea: una montania o estructura gigante rota, un crater y tres esperas suspendidas.
 
+## Plantel
+
+Ocho luchadores nuevos con todos sus poderes montados: MAX, KAO, TORGAN, ZYRON, RAIKO, KRAGOR, SKARN y NOVA. Lee `references/plantel.md` antes de usarlos. Son disenios y nombres propios; no uses los del videojuego en el que se inspiran.
+
 ## Que leer
 
 - `references/coreografia.md`: antes de escribir o cambiar cualquier pelea.
 - `references/personajes-y-mundos.md`: para trajes, armas, escudos y escenarios, existentes o nuevos.
 - `references/sonido.md`: para sonidos, voces nuevas, locutor o volumen.
 - `references/cine.md`: ritmo, roturas gigantes, ondas, auras y sonido, con cifras medidas.
+- `references/plantel.md`: los ocho luchadores, sus golpes y como llamarlos.

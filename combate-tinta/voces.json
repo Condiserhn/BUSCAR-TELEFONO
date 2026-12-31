@@ -148,5 +148,205 @@
 "voz-hades",
 3.9,
 5.17
+],
+"v_max_hyah": [
+"voz-max",
+0.12,
+0.82
+],
+"v_max_haah": [
+"voz-max",
+1.04,
+1.82
+],
+"v_max_yaah": [
+"voz-max",
+2.02,
+2.81
+],
+"v_max_ugh": [
+"voz-max",
+2.95,
+3.71
+],
+"v_max_aargh": [
+"voz-max",
+3.7,
+4.9
+],
+"v_kao_hyah": [
+"voz-kao",
+0.15,
+0.66
+],
+"v_kao_haah": [
+"voz-kao",
+0.86,
+1.55
+],
+"v_kao_yaah": [
+"voz-kao",
+1.75,
+2.46
+],
+"v_kao_ugh": [
+"voz-kao",
+2.58,
+3.16
+],
+"v_kao_aargh": [
+"voz-kao",
+3.26,
+4.5
+],
+"v_torgan_hyah": [
+"voz-torgan",
+0.13,
+0.92
+],
+"v_torgan_haah": [
+"voz-torgan",
+1.18,
+2.06
+],
+"v_torgan_yaah": [
+"voz-torgan",
+2.29,
+3.17
+],
+"v_torgan_ugh": [
+"voz-torgan",
+3.33,
+4.19
+],
+"v_torgan_aargh": [
+"voz-torgan",
+4.19,
+5.54
+],
+"v_zyron_hyah": [
+"voz-zyron",
+0.17,
+0.72
+],
+"v_zyron_haah": [
+"voz-zyron",
+0.94,
+1.7
+],
+"v_zyron_yaah": [
+"voz-zyron",
+1.92,
+2.69
+],
+"v_zyron_ugh": [
+"voz-zyron",
+2.83,
+3.46
+],
+"v_zyron_aargh": [
+"voz-zyron",
+3.57,
+4.93
+],
+"v_raiko_hyah": [
+"voz-raiko",
+0.17,
+0.73
+],
+"v_raiko_haah": [
+"voz-raiko",
+0.96,
+1.72
+],
+"v_raiko_yaah": [
+"voz-raiko",
+1.95,
+2.73
+],
+"v_raiko_ugh": [
+"voz-raiko",
+2.87,
+3.51
+],
+"v_raiko_aargh": [
+"voz-raiko",
+3.63,
+5.01
+],
+"v_kragor_hyah": [
+"voz-kragor",
+0.13,
+0.88
+],
+"v_kragor_haah": [
+"voz-kragor",
+1.13,
+1.98
+],
+"v_kragor_yaah": [
+"voz-kragor",
+2.2,
+3.05
+],
+"v_kragor_ugh": [
+"voz-kragor",
+3.21,
+4.04
+],
+"v_kragor_aargh": [
+"voz-kragor",
+4.03,
+5.34
+],
+"v_skarn_hyah": [
+"voz-skarn",
+0.11,
+0.77
+],
+"v_skarn_haah": [
+"voz-skarn",
+0.97,
+1.71
+],
+"v_skarn_yaah": [
+"voz-skarn",
+1.89,
+2.63
+],
+"v_skarn_ugh": [
+"voz-skarn",
+2.75,
+3.47
+],
+"v_skarn_aargh": [
+"voz-skarn",
+3.46,
+4.59
+],
+"v_nova_hyah": [
+"voz-nova",
+0.16,
+0.68
+],
+"v_nova_haah": [
+"voz-nova",
+0.88,
+1.59
+],
+"v_nova_yaah": [
+"voz-nova",
+1.8,
+2.53
+],
+"v_nova_ugh": [
+"voz-nova",
+2.65,
+3.24
+],
+"v_nova_aargh": [
+"voz-nova",
+3.35,
+4.62
 ]
 }
