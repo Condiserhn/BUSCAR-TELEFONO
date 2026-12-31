@@ -65,4 +65,4 @@ const PELEAS=[[1,'MAX','TORGAN','calles','paramo',1],
 [63,'SKARN','NOVA','paramo','calles',0],
 [64,'MAX','KITANNA','nevado','foso',0]];
 // ?n=12 en la direccion, o FILM=pelea NUM=12
-{const n=+(new URLSearchParams(location.search).get('n')||1),p=PELEAS.find(q=>q[0]===n);build([torneo({a:p[1],b:p[2],w0:p[3],w1:p[4],gana:p[5],semilla:n})])}
+{const n=+(new URLSearchParams(location.search).get('n')||1),p=PELEAS.find(q=>q[0]===n);build([torneo({a:p[1],b:p[2],w0:p[3],w1:p[4],gana:p[5],semilla:+(new URLSearchParams(location.search).get('s')||n),v:p[6]||+(new URLSearchParams(location.search).get('v')||1)})])}

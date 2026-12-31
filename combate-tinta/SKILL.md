@@ -47,6 +47,7 @@ Son correcciones del usuario sobre versiones anteriores. Aplicalas salvo que pid
 - **Dos escenarios en cada pelea, siempre.** Se empieza en uno y, hacia la mitad, un golpe hace que atraviesen algo (techo, pared, suelo) y salgan en el segundo, donde se quedan hasta el final. Ni cero cambios ni mas de uno. Tiene que verse el momento de traspasar: rotura, camara siguiendolos y llegada con escombros. Faltó en Ares contra Atenea y el usuario lo echó en falta cuando ya la habia publicado; comprueba en las hojas de contacto que ambos escenarios salen antes de entregar. Usa `C.breakTo`.
 - **Pelean con el escenario.** El usuario lo pidio expresamente: que un golpe mande al rival contra la piramide, que rompan estatuas, sarcofagos, paredes o arboles. Pon al menos dos choques grandes en cada escenario, con hueco, escombros que quedan en el suelo y alguien que use un trozo como arma. Herramientas en `entorno.js` (seccion "Romper el escenario" de `references/coreografia.md`).
 - **El cambio de escenario se tiene que notar.** Dos reglas que el usuario pidio tras no verlo en Atenea contra Afrodita: (1) la luz cambia de golpe entre un mundo y otro, por ejemplo dia claro y dorado arriba y noche azul abajo (`m`, `l`, `v` de `Luz`); (2) se cuenta en tres planos claros: el suelo o la pared se abre y se ve el hueco, el trayecto muestra lo que dejan atras y lo que se acerca, y la llegada es un golpe grande. Modelo: `boquete`, `losas`, `caida` y `cometa` en `afrodita.js`, usados en `olimpo.js`. Un destello y un corte no bastan.
+- **Miradas y filo de cine (version 2):** toda pelea nueva lleva pausas en las que los rivales se miran, el arma que se enciende en primer plano, losas que se parten en el aire, plano cenital, traba de aceros y fotogramas de tinta. Lee `references/filo.md`. En las pausas el sonido baja pero no desaparece.
 - **Contraste de personalidades:** cada luchador con su poder, su arma y su caracter. Zero ataca con rayo, hielo y espada; Alacran es tranquilo, fuma, y cuando se enfada usa fuego y cadenas.
 - **Voces acordes al personaje:** gritos de mujer para ellas y de hombre para ellos.
 - **Los golpes se tienen que ver:** el destello detras del punio, reaccion clara y barra que baja poco con golpes suaves y mucho con los fuertes.
@@ -91,6 +92,7 @@ Ocho luchadores nuevos con todos sus poderes montados: MAX, KAO, TORGAN, ZYRON, 
 
 - `references/coreografia.md`: antes de escribir o cambiar cualquier pelea.
 - `references/personajes-y-mundos.md`: para trajes, armas, escudos y escenarios, existentes o nuevos.
+- `references/filo.md`: tecnicas de duelo de espadas y como activarlas.
 - `references/sonido.md`: para sonidos, voces nuevas, locutor o volumen.
 - `references/cine.md`: ritmo, roturas gigantes, ondas, auras y sonido, con cifras medidas.
 - `references/plantel.md`: los ocho luchadores, sus golpes y como llamarlos.

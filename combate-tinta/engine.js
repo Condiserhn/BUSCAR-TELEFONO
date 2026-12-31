@@ -368,13 +368,14 @@ function impact(S,f,e){camAt(S,f);const sv=g;g=maskc;g.setTransform(1,0,0,1,0,0)
   if(e.c=='rd')for(let i=0;i<3;i++){g.strokeStyle=rgb([226,40,56],.85);g.lineWidth=6;g.beginPath();g.ellipse(q[0],q[1],q[2]*(.4+i*.3),q[2]*(.7+i*.5),.3,0,7);g.stroke()}}
 function camSpeed(S,f){const o=(q)=>{camAt(S,q,false);return{T:cam.T,F:cam.F,d:cam.d}};const a=o(f),b=o(f+.5);for(const k of S.cam)if(k.cut&&k.f>f&&k.f<=f+.5)return 0;return Math.hypot(a.F[0]-b.F[0],a.F[1]-b.F[1],a.F[2]-b.F[2])*1450+Math.hypot(...a.T.map((v,i)=>v-b.T[i]))*1450/a.d}
 function render(S,f){if(!S.map)OUTF=f;const im=S.imp.find(e=>f>=e.f&&f<e.f+e.n);
-  if(im){g=main;impact(S,f,{...im,inv:(Math.floor((f-im.f)/(im.each||1))+(im.inv?1:0))%2})}
+  if(im&&im.modo){g=main;FILOIMP[im.modo](S,f,im)}
+  else if(im){g=main;impact(S,f,{...im,inv:(Math.floor((f-im.f)/(im.each||1))+(im.inv?1:0))%2})}
   else{const v=camSpeed(S,f)*(S.rate&&S.rate<1?S.rate:1),n=v<5?1:clamp(Math.ceil(v/5),2,12);main.setTransform(1,0,0,1,0,0);
     bgQ=n>3?.5:n>1?.7:1;for(let i=0;i<n;i++){g=layer;world(S,f+(n>1?i/n*.38*(S.rate&&S.rate<1?S.rate:1):0));main.globalAlpha=1/(i+1);main.drawImage(layer.canvas,0,0)}main.globalAlpha=1}
   g=main;g.setTransform(1,0,0,1,0,0);
   // tiempo congelado: todo en gris y oscuro. Camara lenta: borde frio
   if(S.gray>0){outc.setTransform(1,0,0,1,0,0);outc.filter=`grayscale(${S.gray}) brightness(${1+.35*S.gray}) contrast(${1+.1*S.gray})`;outc.drawImage(main.canvas,0,0);outc.filter='none';g.drawImage(outc.canvas,0,0)}
-  else if(S.slow>0){const q=g.createRadialGradient(W/2,H*.5,420,W/2,H*.5,1150);q.addColorStop(0,'rgba(20,40,70,0)');q.addColorStop(1,`rgba(14,26,52,${.42*S.slow})`);g.fillStyle=q;g.fillRect(0,0,W,H)}
+  else if(S.slow>0&&!(im&&im.modo)){const q=g.createRadialGradient(W/2,H*.5,420,W/2,H*.5,1150);q.addColorStop(0,'rgba(20,40,70,0)');q.addColorStop(1,`rgba(14,26,52,${.42*S.slow})`);g.fillStyle=q;g.fillRect(0,0,W,H)}
   for(const e of S.fla){const u=f-e.f;if(u>=0&&u<e.d){g.fillStyle=rgb(e.c||[255,255,255],(e.a||.8)*Math.pow(1-u/e.d,1.6));g.fillRect(0,0,W,H)}}
   if(!im){const q=g.createRadialGradient(W/2,H*.5,500,W/2,H*.5,1250);q.addColorStop(0,'rgba(16,20,32,0)');q.addColorStop(1,'rgba(16,20,32,.24)');g.fillStyle=q;g.fillRect(0,0,W,H);g.globalCompositeOperation='overlay';g.globalAlpha=.55;const j=Math.floor(f/2)%4;g.drawImage(paper,-j*13,-j*17,W+80,H+80);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   if(S.acabado)S.acabado(f,im);

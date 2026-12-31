@@ -162,13 +162,34 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces
     for n,(fn,a,b) in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voces.json'))).items():
         if fn not in FN: sys.exit(f'voces.json: falta sonidos/{fn}.mp3')
         G[n]=(lambda fn=fn,a=a,b=b:raw(fn,a,b))
+# --- filo (ver references/filo.md): choque de aceros medido en la referencia: parciales entre 2,5 y 6,7 kHz, cola de 160-220 ms y grave seco debajo ---
+def acero(largo=0):
+    n=int((1.1 if largo else .5)*SR); t=np.arange(n)/SR; k=R.uniform(.93,1.08); x=np.zeros(n)
+    for f,a in((1810,.35),(2480,.8),(2870,.7),(3050,.55),(3310,.6),(4070,1),(4155,.9),(4780,.55),(5250,.5),(6050,.6),(6720,.4),(8900,.2)):
+        f=f*k*R.uniform(.995,1.005); a*=R.uniform(.55,1); x+=a*(np.sin(2*np.pi*f*t+R.uniform(0,6))+.5*np.sin(2*np.pi*(f+R.uniform(4,13))*t))*np.exp(-t*(3000/f)**-.35*(2.6 if largo else 6.5))
+    x/=np.abs(x).max(); c=_banda(R.standard_normal(n),1500,14000)*np.exp(-t*190); x=x*.62+c/np.abs(c).max()*.6
+    b=np.sin(2*np.pi*np.cumsum(70+120*np.exp(-t*40))/SR)*np.exp(-t*24); x+=b*.42
+    l,p=L(ML,.35,1,lo=900,cut=.2); m=min(len(l)-p,n); x[:m]+=l[p:p+m]; x[-600:]*=np.linspace(1,0,600); return np.tanh(x*1.5),20
+def tajazo():  # la hoja abre el aire: soplido que barre de agudo a grave con cuerpo por debajo
+    n=int(.62*SR); t=np.arange(n)/SR; r=R.standard_normal(n); e=np.minimum(1,t/.045)*np.exp(-np.maximum(0,t-.045)*8.5); y=_banda(r,900,5200)*e*np.exp(-t*9)*.6+_banda(r,260,1100)*e*1.1+_banda(r,45,200)*e*6
+    s,p=L(['knifeSlice','knifeSlice2'],.5,.72,lo=700,cut=.22,pre=.06); q=max(0,int(.045*SR)-p); m=min(len(s),n-q); y=y/np.abs(y).max(); y[q:q+m]+=s[:m]; return np.tanh(y*1.4),int(.045*SR)
+def brillo():
+    n=int(.55*SR); t=np.arange(n)/SR; x=sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*d) for f,a,d in((5230,1,9),(7040,.6,11),(8790,.4,14)))*np.minimum(1,t/.03); return x/np.abs(x).max()*.6,int(.03*SR)
+def _tension(d):  # viento bajo y roce de metal que crece; sin notas musicales
+    n=int(d*SR); r=R.standard_normal(n); t=np.linspace(0,1,n); w=.6+.4*np.sin(2*np.pi*(np.arange(n)/SR*.9+.2)); x=_banda(r,90,420)*w*1.2+_banda(r,420,1500)*(1-w*.6)*.35+_banda(r,30,75)*(.5+.9*t); x=x/np.abs(x).max()*(.55+.45*t); k=min(n//4,int(.12*SR)); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); return x
+def _roce(d):  # dos hojas que se aprietan
+    n=int(d*SR); t=np.arange(n)/SR; r=R.standard_normal(n); m=.45+.55*np.abs(np.sin(2*np.pi*(5.2*t+.6*np.sin(3*t)))); x=_banda(r,2300,2600)+_banda(r,3950,4250)*1.2+_banda(r,5800,6900)*.7+_banda(r,1000,9000)*.35; x=x/np.abs(x).max()*m; k=min(n//4,900); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); return x
+def _calienta(d):
+    n=int(d*SR); t=np.linspace(0,1,n); x=bed('campfire-1',d,300,9000)*.6+bed([k for k in FN if 'sizzle' in k][0],d,1500,12000)*.5*t+bed('thrusterFire_000',d,60,700,.8)*.7*t; x=np.clip(x[:n],-1.5,1.5); return x*(.25+.75*t[:len(x)]**1.5)
+G.update({'acero':lambda:acero(),'acerolargo':lambda:acero(1),'tajazo':lambda:tajazo(),'brillo':lambda:brillo()})
 BED={'lento':lambda d:np.clip((bed('thrusterFire_000',d,35,420,.6)*.8+bed('whoosh-slow-hard',d,120,1600,.55)*.6)*np.linspace(.45,1,int(d*SR)),-1,1),'elecloop':lambda d:bed('electric-1',d,500,0),'fireloop':lambda d:np.clip(bed('campfire-1',d,150,9000)*.8+bed('thrusterFire_000',d,90,1800,1.4)*.45,-1,1),'grind':lambda d:np.clip(bed('drawKnife1' if 'sawing-1' not in FN else 'sawing-1',d,900,0,1.3)*.7+bed('electric-1',d,2500,0)*.4,-1,1)}
+BED.update({'tension':_tension,'roce':_roce,'calienta':_calienta})
 AV=set()
 C={k:[g() for _ in range(1 if k.startswith('an_') or k=='rugido' else 2 if k in('mega','thunder') else 7)] for k,g in G.items()}
-LV={'foto':.4,'pitido':.34,'servo':.3,'sierra':.5,'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
+LV={'acero':.8,'acerolargo':.7,'tajazo':.72,'brillo':.22,'foto':.4,'pitido':.34,'servo':.3,'sierra':.5,'succion':.4,'cine':1.0,'ondagas':.42,'derrumbe':.6,'punch':.62,'heavy':.85,'boom':.9,'mega':1.05,'thunder':.8,'crash':.6,'rubble':.42,'glass':.42,'clang':.5,'slash':.62,'draw':.6,'whoosh':.2,'dash':.34,'zap':.42,'fire':.34,'ignite':.62,'step':.34,'thud':.5,'orb':.5,'bolt':.72,'blink':.4,'freeze':.75,'icebreak':.8,'chain':.62,'chaintug':.7,'bigcut':.8,'sizzle':.5,'lighter':.6,'charge2':.4,'heart':.6,'slowin':.6,'slowout':.42,'squish':.5,'stab':.8,'bone':1.0,'rugido':.7,'jadeo_azul':.42,'jadeo_rojo':.42,'an_r1':.95,'an_r2':.95,'an_fight':1.05,'an_ko':1.05}
 for w in VO:
     for n,v in {'hyah':.5,'haah':.5,'yaah':.62,'ugh':.5,'aargh':.62}.items(): LV[f'v_{w}_{n}']=v
-LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4}
+LB={'lento':.34,'elecloop':.42,'fireloop':.5,'grind':.4,'tension':.42,'roce':.26,'calienta':.5}
 out=np.zeros((N,2)); last={}
 MUTE=[]
 for t,n,v,*d in sorted(ev['ev']):
