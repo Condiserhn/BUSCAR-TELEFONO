@@ -2,9 +2,9 @@
 // [numero, izquierda, derecha, primer mundo, segundo mundo, gana (0 izquierda, 1 derecha)]. Reparto de victorias equilibrado; cambia el ultimo numero para cambiar al ganador
 const PELEAS=[[1,'MAX','TORGAN','calles','paramo',1],
 [2,'RAIKO','KRAGOR','trono','metro',0],
-[3,'ZYRON','NOVA','viviente','forja',0],
-[4,'KAO','SKARN','averno','isla',0],
-[5,'TORGAN','MONTARU','armeria','cementerio',1],
+[3,'ZYRON','NOVA','viviente','forja',0,3],
+[4,'KAO','SKARN','averno','isla',0,3],
+[5,'TORGAN','MONTARU','armeria','cementerio',1,3],
 [6,'ZYRON','KRAGOR','nevado','selva',1],
 [7,'MAX','NOVA','acido','nevado',0],
 [8,'KAO','ZERO','santuario','monasterio',0],
