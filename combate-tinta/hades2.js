@@ -44,7 +44,7 @@ const Perro=()=>{const E={MAN:[],RUG:[],MOR:[],OBJ:[],FUE:[],KC:[],roto:1e9,dir:
  E.at=(q,sg=1)=>{const KC=E.KC;let i=0;while(i<KC.length-1&&KC[i+1][0]<=q)i++;const A=KC[i],Z=KC[i+1]||A,u=Z===A?0:clamp((q-A[0])/(Z[0]-A[0])),e=u*u*(3-2*u),m=k=>lerp(A[k],Z[k],e),lib=q>=E.roto,x0=KC[0][1];return cara(q,{p:[m(1),m(3),m(2)],dir:lib?E.dir:-1,H:m(4),amp:m(5),ph:q*.72,inc:m(6),salto:m(7),luz:lib?1:.62,rim:[255,120,50],cad:lib?null:[[0,[x0+5.2,7,12.4]],[1,[x0+6.8,3.4,12.4]],[2,[x0+5.6,.3,12.4]]],tenso:E.RUG.some(([a,b])=>q>a&&q<b)},sg)};return E};
 /* ================= la pelea ================= */
 const DOG=()=>window.__perro;
-const PELEA_H={a:'ZEUS',b:'HADES',w0:'olimpo',w1:'averno',gana:1,fijos:[[[0,'aguila'],[1,'almas']],[[1,'sol'],[0,'relampago'],[1,'manos']]],hueso1:'costillas',sin:['contra1','contra2','rayosx2','cenital'],semilla:+(new URLSearchParams(location.search).get('s')||11),v:3,
+const PELEA_H={a:'ZEUS',b:'HADES',w0:'olimpo',w1:'averno',gana:1,fijos:[[[0,'aguila'],[1,'almas']],[[1,'sol'],[0,'relampago'],[1,'manos']]],hueso1:'costillas',sin:['contra1','contra2','rayosx2','cenital'],marco:1,semilla:+(new URLSearchParams(location.search).get('s')||11),v:3,
  // al llegar al Inframundo: hogueras y Cerbero encadenado al fondo
  llega({S,B,R,GG}){const P=window.__perro=Perro();P.V=B;P.KC=[[GG,1.4,11,0,4.7,0,0,0]];const HG=[[-7.4,6.4,1.7],[-4.4,8.6,1.4],[4.6,8.8,1.4],[7.4,6.4,1.8],[10.5,4,1.6],[-10.5,4,1.6],[-13,2,1.8],[13,2,1.8]];S.f('hogueras',GG,{pts:HG,c:'infierno',end:1e9,back:1});S.f('cerbero',GG,{end:1e9,back:1,at:q=>P.at(q)});for(const z of[GG+22,GG+120,GG+250]){P.RUG.push([z-3,z+20]);S.snd(z,'cerbero',.6)}},
  // remate: rompe la cadena, Cerbero salta, lo atrapa, lo lanza y lo parte en dos en el aire
